@@ -55,6 +55,8 @@ Works with Claude, Codex and other assistants that can read this repository and 
 
 One script takes about 15 to 25 seconds, all 975 take several hours. Start with the categories you need. Keep the tab in the foreground, because browsers slow down background tabs a lot. If a run stops, start it again: names that already exist are skipped.
 
+**Test status of the importer (2026-12-30):** filling the editor and comparing a saved script were tested in a real NinjaOne console. Creating categories, saving and the file window have not been tested with this version yet, so start with one small category.
+
 ## Limits
 
 - Microsoft 365 Apps for business ignores most Office policies. They need Microsoft 365 Apps for enterprise or a volume licence.
