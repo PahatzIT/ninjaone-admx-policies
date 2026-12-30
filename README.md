@@ -3,7 +3,7 @@
 975 PowerShell scripts for the NinjaOne automation library. They set the policies of Windows, Microsoft Office, browsers and other apps through form fields, without a domain, Intune or LGPO.exe.
 
 > [!WARNING]
-> **Status: private preview, not tested on real devices yet.** All scripts pass a syntax check, and their logic was tested against a simulated registry. Test every script on a test device before you use it in production. The scripts run as System and change policy settings.
+> **Status: early version, not tested on real devices yet.** All scripts pass a syntax check, and their logic was tested against a simulated registry. Test every script on a test device before you use it in production. The scripts run as System and change policy settings.
 
 ## What you get
 
@@ -79,8 +79,12 @@ One script takes about 15 to 25 seconds, all 975 take several hours. Start with 
 
 Check the repository after changes with `.\tools\Test-Repository.ps1`.
 
-## Legal
+## Licence and credits
 
-This is not an official NinjaOne product and is not connected to NinjaOne, Microsoft or the other vendors. Names are trademarks of their owners. There is no warranty. **No licence has been granted yet**, see [NOTICE.md](NOTICE.md).
+Licensed under the [GNU General Public License v2.0](LICENSE). There is no warranty.
+
+The scripts were generated from the administrative templates (ADMX) of the vendors. The ADMX files themselves are not part of this repository. Most of them were read from the collection [pl4nty/web-admx-tool](https://github.com/pl4nty/web-admx-tool) (GPL-2.0), thank you.
+
+This is not an official NinjaOne product and is not connected to NinjaOne, Microsoft or the other vendors. All names are trademarks of their owners.
 
 Author: Nico Pahatz, [PahatzIT](https://github.com/PahatzIT)
