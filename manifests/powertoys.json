@@ -1,0 +1,965 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - PowerToys",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys Advanced Paste",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys Advanced Paste.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys Advanced Paste. Settings: Allow using online AI models, Advanced Paste: Allow OpenAI endpoint, Advanced Paste: Allow Azure OpenAI endpoint, Advanced Paste: Allow Azure AI Inference endpoint, Advanced Paste: Allow Mistral endpoint, Advanced Paste: Allow Google endpoint, Advanced Paste: Allow Anthropic endpoint, Advanced Paste: Allow Ollama endpoint, Advanced Paste: Allow Foundry Local endpoint. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "17a477cec562929caaf0a492c03880fcbcee91ca70e3c74d58f03282fef5dcc4",
+   "variables": [
+    {
+     "name": "Allow using online AI models",
+     "parameter": "AllowUsingOnlineAIModels",
+     "type": "Dropdown",
+     "description": "Allow using online AI models. Registry: AllowPowerToysAdvancedPasteOnlineAIModels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow OpenAI endpoint",
+     "parameter": "AdvancedPasteAllowOpenAIEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow OpenAI endpoint. Registry: AllowAdvancedPasteOpenAI, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Azure OpenAI endpoint",
+     "parameter": "AdvancedPasteAllowAzureOpenAIEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Azure OpenAI endpoint. Registry: AllowAdvancedPasteAzureOpenAI, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Azure AI Inference endpoint",
+     "parameter": "AdvancedPasteAllowAzureAIInferenceEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Azure AI Inference endpoint. Registry: AllowAdvancedPasteAzureAIInference, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Mistral endpoint",
+     "parameter": "AdvancedPasteAllowMistralEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Mistral endpoint. Registry: AllowAdvancedPasteMistral, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Google endpoint",
+     "parameter": "AdvancedPasteAllowGoogleEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Google endpoint. Registry: AllowAdvancedPasteGoogle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Anthropic endpoint",
+     "parameter": "AdvancedPasteAllowAnthropicEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Anthropic endpoint. Registry: AllowAdvancedPasteAnthropic, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Ollama endpoint",
+     "parameter": "AdvancedPasteAllowOllamaEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Ollama endpoint. Registry: AllowAdvancedPasteOllama, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Allow Foundry Local endpoint",
+     "parameter": "AdvancedPasteAllowFoundryLocalEndpoint",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Allow Foundry Local endpoint. Registry: AllowAdvancedPasteFoundryLocal, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys General 1",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys General 1.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys General 1. Settings: Configure global utility enabled state, Advanced Paste: Configure enabled state, Always On Top: Configure enabled state, Window Hopper: Configure enabled state, Awake: Configure enabled state, Command Not Found: Configure enabled state, CmdPal: Configure enabled state, Color Picker: Configure enabled state, Crop And Lock: Configure enabled state, Light Switch: Configure enabled state,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8ff7610c6861c96c7e65641fba98581c8190c5ab88d4f2e4b3011b81fc76747a",
+   "variables": [
+    {
+     "name": "Configure global utility enabled state",
+     "parameter": "ConfigureGlobalUtilityEnabledState",
+     "type": "Dropdown",
+     "description": "Configure global utility enabled state. Registry: ConfigureGlobalUtilityEnabledState, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Advanced Paste Configure enabled state",
+     "parameter": "AdvancedPasteConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Advanced Paste: Configure enabled state. Registry: ConfigureEnabledUtilityAdvancedPaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always On Top Configure enabled state",
+     "parameter": "AlwaysOnTopConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Always On Top: Configure enabled state. Registry: ConfigureEnabledUtilityAlwaysOnTop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Window Hopper Configure enabled state",
+     "parameter": "WindowHopperConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Window Hopper: Configure enabled state. Registry: ConfigureEnabledUtilityAltWindowCycle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Awake Configure enabled state",
+     "parameter": "AwakeConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Awake: Configure enabled state. Registry: ConfigureEnabledUtilityAwake, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Command Not Found Configure enabled state",
+     "parameter": "CommandNotFoundConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Command Not Found: Configure enabled state. Registry: ConfigureEnabledUtilityCmdNotFound, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "CmdPal Configure enabled state",
+     "parameter": "CmdPalConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "CmdPal: Configure enabled state. Registry: ConfigureEnabledUtilityCmdPal, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Color Picker Configure enabled state",
+     "parameter": "ColorPickerConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Color Picker: Configure enabled state. Registry: ConfigureEnabledUtilityColorPicker, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Crop And Lock Configure enabled state",
+     "parameter": "CropAndLockConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Crop And Lock: Configure enabled state. Registry: ConfigureEnabledUtilityCropAndLock, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Light Switch Configure enabled state",
+     "parameter": "LightSwitchConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Light Switch: Configure enabled state. Registry: ConfigureEnabledUtilityLightSwitch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerDisplay Configure enabled state",
+     "parameter": "PowerDisplayConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "PowerDisplay: Configure enabled state. Registry: ConfigureEnabledUtilityPowerDisplay, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Environment Variables Configure enabled state",
+     "parameter": "EnvironmentVariablesConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Environment Variables: Configure enabled state. Registry: ConfigureEnabledUtilityEnvironmentVariables, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "FancyZones Configure enabled state",
+     "parameter": "FancyZonesConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "FancyZones: Configure enabled state. Registry: ConfigureEnabledUtilityFancyZones, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "File Locksmith Configure enabled state",
+     "parameter": "FileLocksmithConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "File Locksmith: Configure enabled state. Registry: ConfigureEnabledUtilityFileLocksmith, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SVG file preview Configure enabled state",
+     "parameter": "SVGFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "SVG file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerSVGPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Markdown file preview Configure enabled state",
+     "parameter": "MarkdownFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Markdown file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerMarkdownPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Source code file preview Configure enabled state",
+     "parameter": "SourceCodeFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Source code file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerMonacoPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PDF file preview Configure enabled state",
+     "parameter": "PDFFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "PDF file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerPDFPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Gcode file preview Configure enabled state",
+     "parameter": "GcodeFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Gcode file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerGcodePreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "BGcode file preview Configure enabled state",
+     "parameter": "BGcodeFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "BGcode file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerBgcodePreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys General 2",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys General 2.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys General 2. Settings: SVG file thumbnail: Configure enabled state, PDF file thumbnail: Configure enabled state, Gcode file thumbnail: Configure enabled state, BGcode file thumbnail: Configure enabled state, QOI file preview: Configure enabled state, QOI file thumbnail: Configure enabled state, STL file thumbnail: Configure enabled state, Hosts file editor: Configure enabled state, Image Resizer: Configure enabled. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "80ad53c7fcd2ea3af32921c77d573df0c1508764bf15b5ab9d0be3a7190e8ad9",
+   "variables": [
+    {
+     "name": "SVG file thumbnail Configure enabled state",
+     "parameter": "SVGFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "SVG file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerSVGThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PDF file thumbnail Configure enabled state",
+     "parameter": "PDFFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "PDF file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerPDFThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Gcode file thumbnail Configure enabled state",
+     "parameter": "GcodeFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Gcode file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerGcodeThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "BGcode file thumbnail Configure enabled state",
+     "parameter": "BGcodeFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "BGcode file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerBgcodeThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "QOI file preview Configure enabled state",
+     "parameter": "QOIFilePreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "QOI file preview: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerQOIPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "QOI file thumbnail Configure enabled state",
+     "parameter": "QOIFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "QOI file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerQOIThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "STL file thumbnail Configure enabled state",
+     "parameter": "STLFileThumbnailConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "STL file thumbnail: Configure enabled state. Registry: ConfigureEnabledUtilityFileExplorerSTLThumbnails, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hosts file editor Configure enabled state",
+     "parameter": "HostsFileEditorConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Hosts file editor: Configure enabled state. Registry: ConfigureEnabledUtilityHostsFileEditor, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Image Resizer Configure enabled state",
+     "parameter": "ImageResizerConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Image Resizer: Configure enabled state. Registry: ConfigureEnabledUtilityImageResizer, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard Manager Configure enabled state",
+     "parameter": "KeyboardManagerConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Keyboard Manager: Configure enabled state. Registry: ConfigureEnabledUtilityKeyboardManager, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "CursorHide Configure enabled state",
+     "parameter": "CursorHideConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "CursorHide: Configure enabled state. Registry: ConfigureEnabledUtilityAutoHideCursor, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "CursorWrap Configure enabled state",
+     "parameter": "CursorWrapConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "CursorWrap: Configure enabled state. Registry: ConfigureEnabledUtilityCursorWrap, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Button Lock Configure enabled state",
+     "parameter": "MouseButtonLockConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Mouse Button Lock: Configure enabled state. Registry: ConfigureEnabledUtilityMouseButtonLock, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Find My Mouse Configure enabled state",
+     "parameter": "FindMyMouseConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Find My Mouse: Configure enabled state. Registry: ConfigureEnabledUtilityFindMyMouse, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Highlighter Configure enabled state",
+     "parameter": "MouseHighlighterConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Mouse Highlighter: Configure enabled state. Registry: ConfigureEnabledUtilityMouseHighlighter, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Pointer Crosshairs Configure enabled state",
+     "parameter": "MousePointerCrosshairsConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Mouse Pointer Crosshairs: Configure enabled state. Registry: ConfigureEnabledUtilityMousePointerCrosshairs, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Jump Configure enabled state",
+     "parameter": "MouseJumpConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Mouse Jump: Configure enabled state. Registry: ConfigureEnabledUtilityMouseJump, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Without Borders Configure enabled state",
+     "parameter": "MouseWithoutBordersConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Mouse Without Borders: Configure enabled state. Registry: ConfigureEnabledUtilityMouseWithoutBorders, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Configure enabled state",
+     "parameter": "NewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "New+: Configure enabled state. Registry: ConfigureEnabledUtilityNewPlus, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Peek Configure enabled state",
+     "parameter": "PeekConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Peek: Configure enabled state. Registry: ConfigureEnabledUtilityPeek, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys General 3",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys General 3.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys General 3. Settings: Power Rename: Configure enabled state, PowerToys Run: Configure enabled state, PowerToys Workspaces: Configure enabled state, Quick Accent: Configure enabled state, Registry Preview: Configure enabled state, Screen Ruler: Configure enabled state, Shortcut Guide: Configure enabled state, Text Extractor: Configure enabled state, Zoom It: Configure enabled state, Markdown preview: Show images. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8a4f79f0fef9e967fa6b8c29288593304346561905b105e874ad8be5c785e69f",
+   "variables": [
+    {
+     "name": "Power Rename Configure enabled state",
+     "parameter": "PowerRenameConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Power Rename: Configure enabled state. Registry: ConfigureEnabledUtilityPowerRename, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerToys Run Configure enabled state",
+     "parameter": "PowerToysRunConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "PowerToys Run: Configure enabled state. Registry: ConfigureEnabledUtilityPowerLauncher, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerToys Workspaces Configure enabled state",
+     "parameter": "PowerToysWorkspacesConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "PowerToys Workspaces: Configure enabled state. Registry: ConfigureEnabledUtilityWorkspaces, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick Accent Configure enabled state",
+     "parameter": "QuickAccentConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Quick Accent: Configure enabled state. Registry: ConfigureEnabledUtilityQuickAccent, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Registry Preview Configure enabled state",
+     "parameter": "RegistryPreviewConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Registry Preview: Configure enabled state. Registry: ConfigureEnabledUtilityRegistryPreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Screen Ruler Configure enabled state",
+     "parameter": "ScreenRulerConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Screen Ruler: Configure enabled state. Registry: ConfigureEnabledUtilityScreenRuler, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Shortcut Guide Configure enabled state",
+     "parameter": "ShortcutGuideConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Shortcut Guide: Configure enabled state. Registry: ConfigureEnabledUtilityShortcutGuide, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Text Extractor Configure enabled state",
+     "parameter": "TextExtractorConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Text Extractor: Configure enabled state. Registry: ConfigureEnabledUtilityTextExtractor, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Zoom It Configure enabled state",
+     "parameter": "ZoomItConfigureEnabledState",
+     "type": "Dropdown",
+     "description": "Zoom It: Configure enabled state. Registry: ConfigureEnabledUtilityZoomIt, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Markdown preview Show images from local and network sources",
+     "parameter": "MarkdownPreviewShowImagesFromLocalAndNetworkSources",
+     "type": "Dropdown",
+     "description": "Markdown preview: Show images from local and network sources. Registry: MarkdownAllowLocalImages, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Experimentation",
+     "parameter": "AllowExperimentation",
+     "type": "Dropdown",
+     "description": "Allow Experimentation. Registry: AllowExperimentation, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow sending diagnostic data",
+     "parameter": "AllowSendingDiagnosticData",
+     "type": "Dropdown",
+     "description": "Allow sending diagnostic data. Registry: AllowDataDiagnostics, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure the run at startup setting",
+     "parameter": "ConfigureTheRunAtStartupSetting",
+     "type": "Dropdown",
+     "description": "Configure the run at startup setting. Registry: ConfigureRunAtStartup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure enabled state for all plugins",
+     "parameter": "ConfigureEnabledStateForAllPlugins",
+     "type": "Dropdown",
+     "description": "Configure enabled state for all plugins. Registry: PowerLauncherAllPluginsEnabledState, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure enabled state for individual plugins",
+     "parameter": "ConfigureEnabledStateForIndividualPlugins",
+     "type": "String/Text",
+     "description": "Configure enabled state for individual plugins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide template filename extension",
+     "parameter": "HideTemplateFilenameExtension",
+     "type": "Dropdown",
+     "description": "Hide template filename extension. Registry: NewPlusHideTemplateFilenameExtension, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Replace variables in template filenames",
+     "parameter": "ReplaceVariablesInTemplateFilenames",
+     "type": "Dropdown",
+     "description": "Replace variables in template filenames. Registry: NewPlusReplaceVariablesInTemplateFilenames, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide the built in New context menu",
+     "parameter": "HideTheBuiltInNewContextMenu",
+     "type": "Dropdown",
+     "description": "Hide the built-in \"New\" context menu. Registry: NewPlusHideBuiltInNewContextMenu, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys Installer and Updates",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys Installer and Updates.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys Installer and Updates. Settings: Disable per-user installation, Disable automatic downloads, Disable preview build updates, Suspend Action Center notification for new updates, Disable Action Center notification for new updates, Do not show the release notes after updates. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3a88ecaf72cfe6c8238766d8d4e4ecd2e12d3dd230ee8d252722bef53ecb2be4",
+   "variables": [
+    {
+     "name": "Disable per user installation",
+     "parameter": "DisablePerUserInstallation",
+     "type": "Dropdown",
+     "description": "Disable per-user installation. Registry: PerUserInstallationDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable automatic downloads",
+     "parameter": "DisableAutomaticDownloads",
+     "type": "Dropdown",
+     "description": "Disable automatic downloads. Registry: AutomaticUpdateDownloadDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable preview build updates",
+     "parameter": "DisablePreviewBuildUpdates",
+     "type": "Dropdown",
+     "description": "Disable preview build updates. Registry: PreviewUpdatesDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Suspend Action Center notification for new updates",
+     "parameter": "SuspendActionCenterNotificationForNewUpdates",
+     "type": "Dropdown",
+     "description": "Suspend Action Center notification for new updates. Registry: SuspendNewUpdateAvailableToast, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Action Center notification for new updates",
+     "parameter": "DisableActionCenterNotificationForNewUpdates",
+     "type": "Dropdown",
+     "description": "Disable Action Center notification for new updates. Registry: DisableNewUpdateAvailableToast, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not show the release notes after updates",
+     "parameter": "DoNotShowTheReleaseNotesAfterUpdates",
+     "type": "Dropdown",
+     "description": "Do not show the release notes after updates. Registry: DoNotShowWhatsNewAfterUpdates, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PowerToys - Microsoft PowerToys Mouse Without Borders",
+   "file": "scripts/PowerToys/Windows - Computer - PowerToys - Microsoft PowerToys Mouse Without Borders.ps1",
+   "scope": "Computer",
+   "app": "PowerToys",
+   "description": "Sets PowerToys policies for the computer. Topic: Microsoft PowerToys Mouse Without Borders. Settings: Clipboard sharing enabled, File transfer enabled, Original user interface is available, Disallow blocking screensaver on other machines, Allow Service Mode, Connect only in same subnet, Validate remote machine IP Address, Disable user defined IP Address mapping rules, Predefined IP Address mapping rules. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9893da427c825d2e2d515bddf28c3fb74970363b61cf4bb09a2d37ae8a1e277d",
+   "variables": [
+    {
+     "name": "Clipboard sharing enabled",
+     "parameter": "ClipboardSharingEnabled",
+     "type": "Dropdown",
+     "description": "Clipboard sharing enabled. Registry: MwbClipboardSharingEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "File transfer enabled",
+     "parameter": "FileTransferEnabled",
+     "type": "Dropdown",
+     "description": "File transfer enabled. Registry: MwbFileTransferEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Original user interface is available",
+     "parameter": "OriginalUserInterfaceIsAvailable",
+     "type": "Dropdown",
+     "description": "Original user interface is available. Registry: MwbUseOriginalUserInterface, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disallow blocking screensaver on other machines",
+     "parameter": "DisallowBlockingScreensaverOnOtherMachines",
+     "type": "Dropdown",
+     "description": "Disallow blocking screensaver on other machines. Registry: MwbDisallowBlockingScreensaver, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Service Mode",
+     "parameter": "AllowServiceMode",
+     "type": "Dropdown",
+     "description": "Allow Service Mode. Registry: MwbAllowServiceMode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Connect only in same subnet",
+     "parameter": "ConnectOnlyInSameSubnet",
+     "type": "Dropdown",
+     "description": "Connect only in same subnet. Registry: MwbSameSubnetOnly, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Validate remote machine IP Address",
+     "parameter": "ValidateRemoteMachineIPAddress",
+     "type": "Dropdown",
+     "description": "Validate remote machine IP Address. Registry: MwbValidateRemoteIp, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user defined IP Address mapping rules",
+     "parameter": "DisableUserDefinedIPAddressMappingRules",
+     "type": "Dropdown",
+     "description": "Disable user defined IP Address mapping rules. Registry: MwbDisableUserDefinedIpMappingRules, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Predefined IP Address mapping rules",
+     "parameter": "PredefinedIPAddressMappingRules",
+     "type": "String/Text",
+     "description": "Predefined IP Address mapping rules. List, separate entries with a comma. Registry: MwbPolicyDefinedIpMappingRules. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

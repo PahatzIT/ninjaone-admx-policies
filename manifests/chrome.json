@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Chrome",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Chrome - Remote Access Host",
+   "file": "scripts/Chrome/Windows - Computer - Chrome - Remote Access Host.ps1",
+   "scope": "Computer",
+   "app": "Chrome",
+   "description": "Sets Google Chrome policies: Remote Access Host. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "77b684c3d7ba37b15659bc4e8853fd247ab1618051f9ae2b020bf6ab27ba8050",
+   "variables": [
+    {
+     "name": "Remote Access Host Allow Client Pairing",
+     "parameter": "RemoteAccessHostAllowClientPairing",
+     "type": "Dropdown",
+     "description": "Enable or disable PIN-less authentication for remote access hosts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow File Transfer",
+     "parameter": "RemoteAccessHostAllowFileTransfer",
+     "type": "Dropdown",
+     "description": "Allow remote access users to transfer files to/from the host.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Pin Authentication",
+     "parameter": "RemoteAccessHostAllowPinAuthentication",
+     "type": "Dropdown",
+     "description": "Allow PIN and pairing authentication methods for remote access hosts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Relayed Connection",
+     "parameter": "RemoteAccessHostAllowRelayedConnection",
+     "type": "Dropdown",
+     "description": "Enable the use of relay servers by the remote access host.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Remote Access Connections",
+     "parameter": "RemoteAccessHostAllowRemoteAccessConnections",
+     "type": "Dropdown",
+     "description": "Allow remote access connections to this machine.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Remote Support Connections",
+     "parameter": "RemoteAccessHostAllowRemoteSupportConnections",
+     "type": "Dropdown",
+     "description": "Allow remote support connections to this machine.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Ui Access For Remote Assistance",
+     "parameter": "RemoteAccessHostAllowUiAccessForRemoteAssistance",
+     "type": "Dropdown",
+     "description": "Allow remote users to interact with elevated windows in remote assistance sessions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Allow Url Forwarding",
+     "parameter": "RemoteAccessHostAllowUrlForwarding",
+     "type": "Dropdown",
+     "description": "Allow remote access users to open host-side URLs in their local client browser.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Client Domain List",
+     "parameter": "RemoteAccessHostClientDomainList",
+     "type": "String/Text",
+     "description": "Configure the required domain names for remote access clients. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Remote Access Host Clipboard Size Bytes",
+     "parameter": "RemoteAccessHostClipboardSizeBytes",
+     "type": "String/Text",
+     "description": "The maximum size, in bytes, that can be transferred between client and host via clipboard synchronization. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Remote Access Host Domain List",
+     "parameter": "RemoteAccessHostDomainList",
+     "type": "String/Text",
+     "description": "Configure the required domain names for remote access hosts. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Remote Access Host Firewall Traversal",
+     "parameter": "RemoteAccessHostFirewallTraversal",
+     "type": "Dropdown",
+     "description": "Enable firewall traversal from remote access host.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Maximum Session Duration Minutes",
+     "parameter": "RemoteAccessHostMaximumSessionDurationMinutes",
+     "type": "String/Text",
+     "description": "Maximum session duration allowed for remote access connections. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Remote Access Host Require Curtain",
+     "parameter": "RemoteAccessHostRequireCurtain",
+     "type": "Dropdown",
+     "description": "Enable curtaining of remote access hosts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote Access Host Udp Port Range",
+     "parameter": "RemoteAccessHostUdpPortRange",
+     "type": "String/Text",
+     "description": "Restrict the UDP port range used by the remote access host. Text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

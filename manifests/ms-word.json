@@ -1,0 +1,4377 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Word",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Word - Word Advanced General 1",
+   "file": "scripts/MS Word/Windows - User - Word - Word Advanced General 1.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Advanced General 1. Settings: Typing replaces selected text, Number of folders in the Recent Folders list, When selecting, automatically select entire word, Allow text to be dragged and dropped, Use CTRL + Click to follow hyperlinks, Automatically create drawing canvas when inserting AutoShapes, Use smart paragraph selection, Add double quote for Hebrew alphabet numbering, Prompt to update style, Enable click and type,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "63a2a55314079aec7903eef19e5c86b8aa3f2ef9cd3f9a08384a6775c21aca99",
+   "variables": [
+    {
+     "name": "Typing replaces selected text",
+     "parameter": "TypingReplacesSelectedText",
+     "type": "Dropdown",
+     "description": "Typing replaces selected text. Registry: autotextdelete, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "When selecting automatically select entire word",
+     "parameter": "WhenSelectingAutomaticallySelectEntireWord",
+     "type": "Dropdown",
+     "description": "When selecting, automatically select entire word. Registry: autowordselect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow text to be dragged and dropped",
+     "parameter": "AllowTextToBeDraggedAndDropped",
+     "type": "Dropdown",
+     "description": "Allow text to be dragged and dropped. Registry: draganddroptext, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use CTRL Click to follow hyperlinks",
+     "parameter": "UseCTRLClickToFollowHyperlinks",
+     "type": "Dropdown",
+     "description": "Use CTRL + Click to follow hyperlinks. Registry: ctrlclickhyperlink, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically create drawing canvas when inserting AutoShapes",
+     "parameter": "AutomaticallyCreateDrawingCanvasWhenInsertingAutoShapes",
+     "type": "Dropdown",
+     "description": "Automatically create drawing canvas when inserting AutoShapes. Registry: autocreatecanvas, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use smart paragraph selection",
+     "parameter": "UseSmartParagraphSelection",
+     "type": "Dropdown",
+     "description": "Use smart paragraph selection. Registry: smartparagraphselect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add double quote for Hebrew alphabet numbering",
+     "parameter": "AddDoubleQuoteForHebrewAlphabetNumbering",
+     "type": "Dropdown",
+     "description": "Add double quote for Hebrew alphabet numbering. Registry: hebdoublequote, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt to update style",
+     "parameter": "PromptToUpdateStyle",
+     "type": "Dropdown",
+     "description": "Prompt to update style. Registry: promptupdatestyle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable click and type",
+     "parameter": "EnableClickAndType",
+     "type": "Dropdown",
+     "description": "Enable click and type. Registry: clickandtype, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cursor movement",
+     "parameter": "CursorMovement",
+     "type": "Dropdown",
+     "description": "Cursor movement. Registry: cursormovement.",
+     "options": [
+      "0 - Logical",
+      "1 - Visual",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cursor visual selection",
+     "parameter": "CursorVisualSelection",
+     "type": "Dropdown",
+     "description": "Cursor visual selection. Registry: cursorselection.",
+     "options": [
+      "0 - Block",
+      "1 - Continuous",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use sequence checking",
+     "parameter": "UseSequenceChecking",
+     "type": "Dropdown",
+     "description": "Use sequence checking. Registry: seqcheck, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Type and replace",
+     "parameter": "TypeAndReplace",
+     "type": "Dropdown",
+     "description": "Type and replace. Registry: typenrepl, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Asian fonts also apply to Latin text",
+     "parameter": "AsianFontsAlsoApplyToLatinText",
+     "type": "Dropdown",
+     "description": "Asian fonts also apply to Latin text. Registry: separateasianlatinfonts, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "IME Control Active",
+     "parameter": "IMEControlActive",
+     "type": "Dropdown",
+     "description": "IME Control Active. Registry: imecontrolactive, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "IME TrueInLine",
+     "parameter": "IMETrueInLine",
+     "type": "Dropdown",
+     "description": "IME TrueInLine. Registry: imetrueinline, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add control characters in Cut and Copy",
+     "parameter": "AddControlCharactersInCutAndCopy",
+     "type": "Dropdown",
+     "description": "Add control characters in Cut and Copy. Registry: addctrlcharscopy, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use the Insert key for paste",
+     "parameter": "UseTheInsertKeyForPaste",
+     "type": "Dropdown",
+     "description": "Use the Insert key for paste. Registry: insforpaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show text wrapped within the document window",
+     "parameter": "ShowTextWrappedWithinTheDocumentWindow",
+     "type": "Dropdown",
+     "description": "Show text wrapped within the document window. Registry: wraptowwd, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Advanced General 2",
+   "file": "scripts/MS Word/Windows - User - Word - Word Advanced General 2.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Advanced General 2. Settings: Show picture placeholders, Show drawings and text boxes on screen, Show control characters, Show bookmarks, Show text boundaries, Show field codes instead of their values, Field shading, Diacritics, Use this color for diacritics, Use draft font in Draft and Outline views, Document view, Number of documents in the Recent Documents list, Show measurements in units of, Style area pane width in. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cf76f578eaf9f4ef1f39db73e3f05e94b1cf49c37b96e9151aecfa1056e7ac50",
+   "variables": [
+    {
+     "name": "Show picture placeholders",
+     "parameter": "ShowPicturePlaceholders",
+     "type": "Dropdown",
+     "description": "Show picture placeholders. Registry: showpictureplaceholders, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show drawings and text boxes on screen",
+     "parameter": "ShowDrawingsAndTextBoxesOnScreen",
+     "type": "Dropdown",
+     "description": "Show drawings and text boxes on screen. Registry: showdrawings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show control characters",
+     "parameter": "ShowControlCharacters",
+     "type": "Dropdown",
+     "description": "Show control characters. Registry: showctrlchars, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show bookmarks",
+     "parameter": "ShowBookmarks",
+     "type": "Dropdown",
+     "description": "Show bookmarks. Registry: showbookmarks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show text boundaries",
+     "parameter": "ShowTextBoundaries",
+     "type": "Dropdown",
+     "description": "Show text boundaries. Registry: showtextboundaries, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show field codes instead of their values",
+     "parameter": "ShowFieldCodesInsteadOfTheirValues",
+     "type": "Dropdown",
+     "description": "Show field codes instead of their values. Registry: showfieldvalues, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Field shading",
+     "parameter": "FieldShading",
+     "type": "Dropdown",
+     "description": "Field shading. Registry: shadefields.",
+     "options": [
+      "0 - Never",
+      "1 - Always",
+      "2 - When selected",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Diacritics",
+     "parameter": "Diacritics",
+     "type": "Dropdown",
+     "description": "Diacritics. Registry: showdiac, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use this color for diacritics",
+     "parameter": "UseThisColorForDiacritics",
+     "type": "Dropdown",
+     "description": "Use this color for diacritics. Registry: usecolordiac, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use draft font in Draft and Outline views",
+     "parameter": "UseDraftFontInDraftAndOutlineViews",
+     "type": "Dropdown",
+     "description": "Use draft font in Draft and Outline views. Registry: draftfont, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Document view",
+     "parameter": "DocumentView",
+     "type": "Dropdown",
+     "description": "Document view. Registry: docviewdir.",
+     "options": [
+      "1 - Right-to-left",
+      "0 - Left-to-Right",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of documents in the Recent Documents list",
+     "parameter": "NumberOfDocumentsInTheRecentDocumentsList",
+     "type": "String/Text",
+     "description": "Number of documents in the Recent Documents list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show measurements in units of",
+     "parameter": "ShowMeasurementsInUnitsOf",
+     "type": "Dropdown",
+     "description": "Show measurements in units of. Registry: measurementunits.",
+     "options": [
+      "0 - Inches",
+      "2 - Centimeters",
+      "4 - Millimeters",
+      "1 - Points",
+      "3 - Picas",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Style area pane width in Draft and Outline views",
+     "parameter": "StyleAreaPaneWidthInDraftAndOutlineViews",
+     "type": "Dropdown",
+     "description": "Style area pane width in Draft and Outline views. Registry: selbar.",
+     "options": [
+      "0 - 0''",
+      "24 - 0.25''",
+      "48 - 0.5''",
+      "72 - 0.75''",
+      "96 - 1''",
+      "120 - 1.25''",
+      "144 - 1.5''",
+      "168 - 1.75''",
+      "192 - 2''",
+      "216 - 2.25''",
+      "240 - 2.5''",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show measurements in width of characters",
+     "parameter": "ShowMeasurementsInWidthOfCharacters",
+     "type": "Dropdown",
+     "description": "Show measurements in width of characters. Registry: measurementinchars, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show pixels for HTML features",
+     "parameter": "ShowPixelsForHTMLFeatures",
+     "type": "Dropdown",
+     "description": "Show pixels for HTML features. Registry: pixelsindialogs, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show horizontal scroll bar",
+     "parameter": "ShowHorizontalScrollBar",
+     "type": "Dropdown",
+     "description": "Show horizontal scroll bar. Registry: horizontalscrollbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show vertical scroll bar",
+     "parameter": "ShowVerticalScrollBar",
+     "type": "Dropdown",
+     "description": "Show vertical scroll bar. Registry: verticalscrollbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Left scroll bar",
+     "parameter": "LeftScrollBar",
+     "type": "Dropdown",
+     "description": "Left scroll bar. Registry: bidicontrols, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show vertical ruler in Print Layout view",
+     "parameter": "ShowVerticalRulerInPrintLayoutView",
+     "type": "Dropdown",
+     "description": "Show vertical ruler in Print Layout view. Registry: verticalruler, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Advanced General 3",
+   "file": "scripts/MS Word/Windows - User - Word - Word Advanced General 3.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Advanced General 3. Settings: Use draft quality, Print in background, Print pages in reverse order, Print on front of the sheet for duplex printing, Print on back of the sheet for duplex printing, Scale content for A4 or 8.5'' x 11'' paper sizes, Always create backup copy, Copy remotely stored files onto your computer, and update the remote file when saving, Allow background saves, Provide feedback with animation, Confirm. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b773da1fc6e651a7f67b2c3fcc56f63f60f7ad429aca83fa27953644d33da06f",
+   "variables": [
+    {
+     "name": "Use draft quality",
+     "parameter": "UseDraftQuality",
+     "type": "Dropdown",
+     "description": "Use draft quality. Registry: draftoutput_2_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print in background",
+     "parameter": "PrintInBackground",
+     "type": "Dropdown",
+     "description": "Print in background. Registry: backgroundprint, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print pages in reverse order",
+     "parameter": "PrintPagesInReverseOrder",
+     "type": "Dropdown",
+     "description": "Print pages in reverse order. Registry: reverseprint_6_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print on front of the sheet for duplex printing",
+     "parameter": "PrintOnFrontOfTheSheetForDuplexPrinting",
+     "type": "Dropdown",
+     "description": "Print on front of the sheet for duplex printing. Registry: fprorder1_21_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print on back of the sheet for duplex printing",
+     "parameter": "PrintOnBackOfTheSheetForDuplexPrinting",
+     "type": "Dropdown",
+     "description": "Print on back of the sheet for duplex printing. Registry: fprorder2_22_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scale content for A4 or 8 5 x 11 paper sizes",
+     "parameter": "ScaleContentForA4Or85X11PaperSizes",
+     "type": "Dropdown",
+     "description": "Scale content for A4 or 8.5'' x 11'' paper sizes. Registry: mapstdsizes, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always create backup copy",
+     "parameter": "AlwaysCreateBackupCopy",
+     "type": "Dropdown",
+     "description": "Always create backup copy. Registry: backupduringsave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copy remotely stored files onto your computer and update the remote file when",
+     "parameter": "CopyRemotelyStoredFilesOntoYourComputerAndUpdateTheRemoteFileWhen",
+     "type": "Dropdown",
+     "description": "Copy remotely stored files onto your computer, and update the remote file when saving. Registry: makelocalcopy, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow background saves",
+     "parameter": "AllowBackgroundSaves",
+     "type": "Dropdown",
+     "description": "Allow background saves. Registry: backgroundsave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Provide feedback with animation",
+     "parameter": "ProvideFeedbackWithAnimation",
+     "type": "Dropdown",
+     "description": "Provide feedback with animation. Registry: animatescreenmove, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Confirm file format conversion on open",
+     "parameter": "ConfirmFileFormatConversionOnOpen",
+     "type": "Dropdown",
+     "description": "Confirm file format conversion on open. Registry: confirmfileconversion, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update automatic links at Open",
+     "parameter": "UpdateAutomaticLinksAtOpen",
+     "type": "Dropdown",
+     "description": "Update automatic links at Open. Registry: dontupdatelinks, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "English Word 6 0 95 documents",
+     "parameter": "EnglishWord6095Documents",
+     "type": "Dropdown",
+     "description": "English Word 6.0/95 documents. Registry: asiantext.",
+     "options": [
+      "0 - Contain Asian text",
+      "1 - Open normally",
+      "2 - Automatically detect Asian text",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add Bi Directional Marks when saving Text files",
+     "parameter": "AddBiDirectionalMarksWhenSavingTextFiles",
+     "type": "Dropdown",
+     "description": "Add Bi-Directional Marks when saving Text files. Registry: addctrlcharssave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt before saving Normal template",
+     "parameter": "PromptBeforeSavingNormalTemplate",
+     "type": "Dropdown",
+     "description": "Prompt before saving Normal template. Registry: promptsavenormal, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Numeral",
+     "parameter": "Numeral",
+     "type": "Dropdown",
+     "description": "Numeral. Registry: numform.",
+     "options": [
+      "0 - Arabic",
+      "1 - Hindi",
+      "2 - Context",
+      "3 - System",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Month names",
+     "parameter": "MonthNames",
+     "type": "Dropdown",
+     "description": "Month names. Registry: aradate.",
+     "options": [
+      "0 - Arabic",
+      "1 - English transliterated",
+      "2 - French transliterated",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow accented uppercase in French",
+     "parameter": "AllowAccentedUppercaseInFrench",
+     "type": "Dropdown",
+     "description": "Allow accented uppercase in French. Registry: accentonupper, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keep track of formatting",
+     "parameter": "KeepTrackOfFormatting",
+     "type": "Dropdown",
+     "description": "Keep track of formatting. Registry: trackformatting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Advanced General 4",
+   "file": "scripts/MS Word/Windows - User - Word - Word Advanced General 4.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Advanced General 4. Settings: Mark formatting inconsistencies, Auto-Keyboard switching, Custom markup warning, Allow formatting and labels to track data points, Set the minimum zoom level for expand / collapse on-object UI, Set the maximum zoom level for expand / collapse on-object UI, Skip Opening Local Files with Long Paths, Disable features not supported by specified browsers, Check if Word is the default editor for all. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6da7683b6c77ae35fd7f9438d7e8c3cd671df138f401fd328fb8af46590b7e8a",
+   "variables": [
+    {
+     "name": "Mark formatting inconsistencies Check to enforce setting on uncheck to enforce",
+     "parameter": "MarkFormattingInconsistenciesCheckToEnforceSettingOnUncheckToEnforce",
+     "type": "Dropdown",
+     "description": "Mark formatting inconsistencies - Check to enforce setting on, uncheck to enforce setting off. Registry: markformatting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mark formatting inconsistencies Color for marking formatting inconsistencies",
+     "parameter": "MarkFormattingInconsistenciesColorForMarkingFormattingInconsistencies",
+     "type": "Dropdown",
+     "description": "Mark formatting inconsistencies - Color for marking formatting inconsistencies. Registry: formatconsistencywavyunderlinecolor.",
+     "options": [
+      "1 - Black",
+      "2 - Blue",
+      "3 - Dark Blue",
+      "4 - Light Blue",
+      "5 - Sky Blue",
+      "6 - Pale Blue",
+      "7 - Blue Gray",
+      "8 - Green",
+      "9 - Dark Green",
+      "10 - Darker Green",
+      "11 - Light Green",
+      "12 - Olive Green",
+      "13 - Sea Green",
+      "14 - Red",
+      "15 - Dark Red",
+      "16 - Yellow",
+      "17 - Dark Yellow",
+      "18 - Light Yellow",
+      "19 - White",
+      "20 - Brown",
+      "21 - Orange",
+      "22 - Light Orange",
+      "23 - Cyan",
+      "24 - Dark Cyan",
+      "25 - Light Cyan",
+      "26 - Magenta",
+      "27 - Dark Magenta",
+      "28 - Dark Teal",
+      "29 - Indigo",
+      "30 - Lime",
+      "31 - Aqua",
+      "32 - Gold",
+      "33 - Plum",
+      "34 - Rose",
+      "35 - Tan",
+      "36 - Lavender",
+      "37 - Gray",
+      "38 - Gray 25%",
+      "39 - Gray 50%",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Keyboard switching",
+     "parameter": "AutoKeyboardSwitching",
+     "type": "Dropdown",
+     "description": "Auto-Keyboard switching. Registry: autokey, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Custom markup warning",
+     "parameter": "CustomMarkupWarning",
+     "type": "Dropdown",
+     "description": "Custom markup warning. Registry: custommarkupwarning.",
+     "options": [
+      "0 - Do not prompt",
+      "1 - Prompt",
+      "2 - Always prompt",
+      "3 - Prompt and open the file read-only",
+      "4 - Always prompt and open the file read-only",
+      "5 - Do not prompt and open the file read-only",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow formatting and labels to track data points",
+     "parameter": "AllowFormattingAndLabelsToTrackDataPoints",
+     "type": "Dropdown",
+     "description": "Allow formatting and labels to track data points. Registry: charttrackingrefbased, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set the minimum zoom level for expand collapse on object UI",
+     "parameter": "SetTheMinimumZoomLevelForExpandCollapseOnObjectUI",
+     "type": "String/Text",
+     "description": "Set the minimum zoom level for expand / collapse on-object UI. Whole number from 0 to 500. Registry: mineczoom. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set the maximum zoom level for expand collapse on object UI",
+     "parameter": "SetTheMaximumZoomLevelForExpandCollapseOnObjectUI",
+     "type": "String/Text",
+     "description": "Set the maximum zoom level for expand / collapse on-object UI. Whole number from 0 to 500. Registry: maxeczoom. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Skip Opening Local Files with Long Paths",
+     "parameter": "SkipOpeningLocalFilesWithLongPaths",
+     "type": "Dropdown",
+     "description": "Skip Opening Local Files with Long Paths. Registry: skipopenduetolonglocalpath, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable features not supported by specified browsers",
+     "parameter": "DisableFeaturesNotSupportedBySpecifiedBrowsers",
+     "type": "Dropdown",
+     "description": "Disable features not supported by specified browsers. Registry: donotoptimizeforbrowser, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check if Word is the default editor for all other Web pages",
+     "parameter": "CheckIfWordIsTheDefaultEditorForAllOtherWebPages",
+     "type": "Dropdown",
+     "description": "Check if Word is the default editor for all other Web pages. Registry: donotcheckifwordisdefaulthtmleditor, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Rely on CSS for font formatting",
+     "parameter": "RelyOnCSSForFontFormatting",
+     "type": "Dropdown",
+     "description": "Rely on CSS for font formatting. Registry: usecssinhtml, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not compress the inlined images inserted in Outlook",
+     "parameter": "DoNotCompressTheInlinedImagesInsertedInOutlook",
+     "type": "Dropdown",
+     "description": "Do not compress the inlined images inserted in Outlook. Registry: outlookdonotcompressimages, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify default quality of compression done on inlined images inserted in",
+     "parameter": "SpecifyDefaultQualityOfCompressionDoneOnInlinedImagesInsertedIn",
+     "type": "Dropdown",
+     "description": "Specify default quality of compression done on inlined images inserted in Outlook. Registry: oulookimagedpiindex.",
+     "options": [
+      "0 - High Fidelity",
+      "1 - 330 ppi",
+      "2 - 220 ppi",
+      "3 - 150 ppi",
+      "4 - 96 ppi",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Advanced Typography features for Outlook",
+     "parameter": "AllowAdvancedTypographyFeaturesForOutlook",
+     "type": "Dropdown",
+     "description": "Allow Advanced Typography features for Outlook. Registry: advancedtypographyall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default File Location",
+     "parameter": "DefaultFileLocation",
+     "type": "String/Text",
+     "description": "Default File Location. Text. Registry: doc-path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Clipart pictures",
+     "parameter": "ClipartPictures",
+     "type": "String/Text",
+     "description": "Clipart pictures. Text. Registry: picture-path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "AutoRecover files",
+     "parameter": "AutoRecoverFiles",
+     "type": "String/Text",
+     "description": "AutoRecover files. Text. Registry: autosave-path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Tools",
+     "parameter": "Tools",
+     "type": "String/Text",
+     "description": "Tools. Text. Registry: tools-path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Startup",
+     "parameter": "Startup",
+     "type": "String/Text",
+     "description": "Startup. Text. Registry: startup-path. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Apply as you type",
+   "file": "scripts/MS Word/Windows - User - Word - Word Apply as you type.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Apply as you type. Settings: Headings, Border lines, Tables, Date style, Automatic bulleted lists, Automatic numbered lists, Closing style to letter closings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1bc2825ab6ec836002ce03328d4da1fa4018162b1bf52aea3bf2e5a9a13f1b51",
+   "variables": [
+    {
+     "name": "Headings",
+     "parameter": "Headings",
+     "type": "Dropdown",
+     "description": "Headings. Registry: fheading_280_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Border lines",
+     "parameter": "BorderLines",
+     "type": "Dropdown",
+     "description": "Border lines. Registry: fbotbord_328_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tables",
+     "parameter": "Tables",
+     "type": "Dropdown",
+     "description": "Tables. Registry: ftable_392_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Date style",
+     "parameter": "DateStyle",
+     "type": "Dropdown",
+     "description": "Date style. Registry: fdate_376_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatic bulleted lists",
+     "parameter": "AutomaticBulletedLists",
+     "type": "Dropdown",
+     "description": "Automatic bulleted lists. Registry: fbulletlist_296_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatic numbered lists",
+     "parameter": "AutomaticNumberedLists",
+     "type": "Dropdown",
+     "description": "Automatic numbered lists. Registry: fnumberedlist_312_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Closing style to letter closings",
+     "parameter": "ClosingStyleToLetterClosings",
+     "type": "Dropdown",
+     "description": "Closing style to letter closings. Registry: fclosing_360_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word AutoCorrect",
+   "file": "scripts/MS Word/Windows - User - Word - Word AutoCorrect.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word AutoCorrect. Settings: Correct TWo INitial CApitals, Capitalize first letter of sentence, Capitalize names of days, Correct accidental usage of cAPS LOCK key, Replace text as you type, Correct keyboard setting. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "298c75b2f0fac6378ba10a5329f45f36bdbe9ed35883fa22befb4bbb8226bdd5",
+   "variables": [
+    {
+     "name": "Correct TWo INitial CApitals",
+     "parameter": "CorrectTWoINitialCApitals",
+     "type": "Dropdown",
+     "description": "Correct TWo INitial CApitals. Registry: ftwoinitialcaps_24_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Capitalize first letter of sentence",
+     "parameter": "CapitalizeFirstLetterOfSentence",
+     "type": "Dropdown",
+     "description": "Capitalize first letter of sentence. Registry: finitialcap_32_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Capitalize names of days",
+     "parameter": "CapitalizeNamesOfDays",
+     "type": "Dropdown",
+     "description": "Capitalize names of days. Registry: fcapdaynames_48_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Correct accidental usage of cAPS LOCK key",
+     "parameter": "CorrectAccidentalUsageOfCAPSLOCKKey",
+     "type": "Dropdown",
+     "description": "Correct accidental usage of cAPS LOCK key. Registry: fcapslock_40_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Replace text as you type",
+     "parameter": "ReplaceTextAsYouType",
+     "type": "Dropdown",
+     "description": "Replace text as you type. Registry: fcorrecttyping_16_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Correct keyboard setting",
+     "parameter": "CorrectKeyboardSetting",
+     "type": "Dropdown",
+     "description": "Correct keyboard setting. Registry: fcorrectkeyboard_64_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Automatically as you type",
+   "file": "scripts/MS Word/Windows - User - Word - Word Automatically as you type.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Automatically as you type. Settings: Auto space, Match parentheses, Format beginning of list item like the one before it, Set left indent on tabs and backspace, Define styles based on your formatting, Insert closing phrase to match memo style, Insert closing phrase to match Japanese salutation. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8d1f628600f936d63250af6b69e6598474d426bd8fa61c23b7b7c23195c5daa3",
+   "variables": [
+    {
+     "name": "Auto space",
+     "parameter": "AutoSpace",
+     "type": "Dropdown",
+     "description": "Auto space. Registry: fsbdbspace_152_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match parentheses",
+     "parameter": "MatchParentheses",
+     "type": "Dropdown",
+     "description": "Match parentheses. Registry: fautopair_144_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Format beginning of list item like the one before it",
+     "parameter": "FormatBeginningOfListItemLikeTheOneBeforeIt",
+     "type": "Dropdown",
+     "description": "Format beginning of list item like the one before it. Registry: fleadinemph_176_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set left indent on tabs and backspace",
+     "parameter": "SetLeftIndentOnTabsAndBackspace",
+     "type": "Dropdown",
+     "description": "Set left indent on tabs and backspace. Registry: ftabindent_128_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Define styles based on your formatting",
+     "parameter": "DefineStylesBasedOnYourFormatting",
+     "type": "Dropdown",
+     "description": "Define styles based on your formatting. Registry: fautostyledef_184_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Insert closing phrase to match memo style",
+     "parameter": "InsertClosingPhraseToMatchMemoStyle",
+     "type": "Dropdown",
+     "description": "Insert closing phrase to match memo style. Registry: finsertover_424_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Insert closing phrase to match Japanese salutation",
+     "parameter": "InsertClosingPhraseToMatchJapaneseSalutation",
+     "type": "Dropdown",
+     "description": "Insert closing phrase to match Japanese salutation. Registry: finsertclosing_408_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Cryptography",
+   "file": "scripts/MS Word/Windows - User - Word - Word Cryptography.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Cryptography. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Specify encryption compatibility, Set parameters for CNG context, Specify CNG hash algorithm, Use new key on password change, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ee2f6e18a2a37418f72904febaa86e5aae750eab44b97d863e6943fa219a62a6",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify encryption compatibility",
+     "parameter": "SpecifyEncryptionCompatibility",
+     "type": "Dropdown",
+     "description": "Specify encryption compatibility. Registry: compatmode.",
+     "options": [
+      "0 - Use legacy format",
+      "1 - Use next generation format",
+      "2 - All files save with next generation format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use new key on password change",
+     "parameter": "UseNewKeyOnPasswordChange",
+     "type": "Dropdown",
+     "description": "Use new key on password change. Registry: newkeyonpwdchange, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Disable Items in User Interface",
+   "file": "scripts/MS Word/Windows - User - Word - Word Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Disable Items in User Interface. Settings: Disable predefined commands, Disable shortcut keys, Disable commands. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6d42739d4a3aae769891ace9ea656c4fe28158c99f5b69962327783758c96a62",
+   "variables": [
+    {
+     "name": "Disable predefined commands",
+     "parameter": "DisablePredefinedCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon or Quick Access",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonOrQuickAccess",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / (\"Customize Ribbon\" or \"Quick Access Toolbar\") / All Commands / Web Page Preview. Registry: filewebpagepreview.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Share Email",
+     "parameter": "DisablePredefinedCommandsFileTabShareEmail",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Share / Email. Registry: sendtomailrecipient.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Insert tab Links Hyperlink",
+     "parameter": "DisablePredefinedCommandsInsertTabLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Insert tab / Links / Hyperlink. Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Info Protect Document",
+     "parameter": "DisablePredefinedCommandsFileTabInfoProtectDocument",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Info / Protect Document. Registry: flyoutanchorprotectdocumentmenu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands View tab Macros Macros",
+     "parameter": "DisablePredefinedCommandsViewTabMacrosMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - View tab / Macros / Macros. Registry: toolsmacro.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macros",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macros. Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Record Macro",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeRecordMacro",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Record Macro. Registry: toolsmacrorecord.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macro Security",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacroSecurity",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macro Security. Registry: toolsmacrosecurity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Visual Basic",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Visual Basic. Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Templates Document Template",
+     "parameter": "DisablePredefinedCommandsDeveloperTabTemplatesDocumentTemplate",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Templates / Document Template. Registry: toolstemplateaddins.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon or Quick Access 2",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonOrQuickAccess2",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / (\"Customize Ribbon\" or \"Quick Access Toolbar\") / All Commands / Document Location. Registry: webaddress.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl F Home Editing Find",
+     "parameter": "DisableShortcutKeysCtrlFHomeEditingFind",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+F (Home / Editing / Find). Registry: find.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl K Insert Links Hyperlink",
+     "parameter": "DisableShortcutKeysCtrlKInsertLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+K (Insert / Links / Hyperlink). Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F8 Developer Code Macros",
+     "parameter": "DisableShortcutKeysAltF8DeveloperCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F8 (Developer / Code / Macros). Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F11 Developer Code Visual Basic",
+     "parameter": "DisableShortcutKeysAltF11DeveloperCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F11 (Developer / Code / Visual Basic). Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Display",
+   "file": "scripts/MS Word/Windows - User - Word - Word Display.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Display. Settings: Show highlighter marks, Show document tooltips on hover, Show white space between pages in Print Layout view, Print document properties, Print drawings created in Word, Update fields before printing, Update linked data before printing, Hidden text, Tab characters, Spaces, Paragraph marks, Optional hyphens, Optional breaks, Object anchors. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "69bd4756c10db059bbb10f0526b4dda594bc293020b4b2f6c447ab2832ac35bc",
+   "variables": [
+    {
+     "name": "Show highlighter marks",
+     "parameter": "ShowHighlighterMarks",
+     "type": "Dropdown",
+     "description": "Show highlighter marks. Registry: showhighlight, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show document tooltips on hover",
+     "parameter": "ShowDocumentTooltipsOnHover",
+     "type": "Dropdown",
+     "description": "Show document tooltips on hover. Registry: showscreentips, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show white space between pages in Print Layout view",
+     "parameter": "ShowWhiteSpaceBetweenPagesInPrintLayoutView",
+     "type": "Dropdown",
+     "description": "Show white space between pages in Print Layout view. Registry: nomargpageview, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print document properties",
+     "parameter": "PrintDocumentProperties",
+     "type": "Dropdown",
+     "description": "Print document properties. Registry: summary_1_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print drawings created in Word",
+     "parameter": "PrintDrawingsCreatedInWord",
+     "type": "Dropdown",
+     "description": "Print drawings created in Word. Registry: disabledrawnobj_14_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update fields before printing",
+     "parameter": "UpdateFieldsBeforePrinting",
+     "type": "Dropdown",
+     "description": "Update fields before printing. Registry: refresh_5_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update linked data before printing",
+     "parameter": "UpdateLinkedDataBeforePrinting",
+     "type": "Dropdown",
+     "description": "Update linked data before printing. Registry: updatelinks_13_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hidden text",
+     "parameter": "HiddenText",
+     "type": "Dropdown",
+     "description": "Hidden text. Registry: showhiddentext, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tab characters",
+     "parameter": "TabCharacters",
+     "type": "Dropdown",
+     "description": "Tab characters. Registry: showtabs, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Spaces",
+     "parameter": "Spaces",
+     "type": "Dropdown",
+     "description": "Spaces. Registry: showspaces, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Paragraph marks",
+     "parameter": "ParagraphMarks",
+     "type": "Dropdown",
+     "description": "Paragraph marks. Registry: showparamarks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Optional hyphens",
+     "parameter": "OptionalHyphens",
+     "type": "Dropdown",
+     "description": "Optional hyphens. Registry: showcondhyphens, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Optional breaks",
+     "parameter": "OptionalBreaks",
+     "type": "Dropdown",
+     "description": "Optional breaks. Registry: showoptbreaks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object anchors",
+     "parameter": "ObjectAnchors",
+     "type": "Dropdown",
+     "description": "Object anchors. Registry: showanchors, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word File Block Settings",
+   "file": "scripts/MS Word/Windows - User - Word - Word File Block Settings.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word File Block Settings. Settings: Set default file block behavior, Word 2007 and later documents and templates, OpenDocument Text files, Word 2007 and later binary documents and templates, Word 2003 binary documents and templates, Word 2003 and plain XML documents, Word XP binary documents and templates, Word 2000 binary documents and templates, Word 97 binary documents and templates, Word 95 binary documents and templates,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "28bbdae81fe74dc105933964c8e0f1089f458415bcd14afe85cf6b323b470891",
+   "variables": [
+    {
+     "name": "Set default file block behavior",
+     "parameter": "SetDefaultFileBlockBehavior",
+     "type": "Dropdown",
+     "description": "Set default file block behavior. Registry: openinprotectedview.",
+     "options": [
+      "0 - Blocked files are not opened",
+      "1 - Blocked files open in Protected View and can not be edited",
+      "2 - Blocked files open in Protected View and can be edited",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2007 and later documents and templates",
+     "parameter": "Word2007AndLaterDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 2007 and later documents and templates. Registry: openxmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OpenDocument Text files",
+     "parameter": "OpenDocumentTextFiles",
+     "type": "Dropdown",
+     "description": "OpenDocument Text files. Registry: opendocumenttext.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2007 and later binary documents and templates",
+     "parameter": "Word2007AndLaterBinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 2007 and later binary documents and templates. Registry: word2007files.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2003 binary documents and templates",
+     "parameter": "Word2003BinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 2003 binary documents and templates. Registry: word2003files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2003 and plain XML documents",
+     "parameter": "Word2003AndPlainXMLDocuments",
+     "type": "Dropdown",
+     "description": "Word 2003 and plain XML documents. Registry: wordxmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word XP binary documents and templates",
+     "parameter": "WordXPBinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word XP binary documents and templates. Registry: wordxpfiles.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2000 binary documents and templates",
+     "parameter": "Word2000BinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 2000 binary documents and templates. Registry: word2000files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 97 binary documents and templates",
+     "parameter": "Word97BinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 97 binary documents and templates. Registry: word97files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 95 binary documents and templates",
+     "parameter": "Word95BinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 95 binary documents and templates. Registry: word95files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 6 0 binary documents and templates",
+     "parameter": "Word60BinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 6.0 binary documents and templates. Registry: word60files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Word 2 and earlier binary documents and templates",
+     "parameter": "Word2AndEarlierBinaryDocumentsAndTemplates",
+     "type": "Dropdown",
+     "description": "Word 2 and earlier binary documents and templates. Registry: word2files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web pages",
+     "parameter": "WebPages",
+     "type": "Dropdown",
+     "description": "Web pages. Registry: htmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "RTF files",
+     "parameter": "RTFFiles",
+     "type": "Dropdown",
+     "description": "RTF files. Registry: rtffiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Plain text files",
+     "parameter": "PlainTextFiles",
+     "type": "Dropdown",
+     "description": "Plain text files. Registry: textfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy converters for Word",
+     "parameter": "LegacyConvertersForWord",
+     "type": "Dropdown",
+     "description": "Legacy converters for Word. Registry: converters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Office Open XML converters for Word",
+     "parameter": "OfficeOpenXMLConvertersForWord",
+     "type": "Dropdown",
+     "description": "Office Open XML converters for Word. Registry: ooxmlconverters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word File Tab",
+   "file": "scripts/MS Word/Windows - User - Word - Word File Tab.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word File Tab. Settings: Stop checking for alt text accessibility information, Stop checking for table alt text accessibility information, Stop checking to ensure hyperlink text is meaningful, Stop checking to ensure hyperlink text extension is meaningful if they include extensions, Stop checking for table header accessibility information, Stop checking for blank table rows and columns, Stop checking for merged and. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "63efdcdc2a81715ea324ce915609d6c8f8fcf785f309d63c4fa650827855103e",
+   "variables": [
+    {
+     "name": "Stop checking for alt text accessibility information",
+     "parameter": "StopCheckingForAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for alt text accessibility information. Registry: alttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table alt text accessibility information",
+     "parameter": "StopCheckingForTableAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table alt text accessibility information. Registry: tablealttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure hyperlink text is meaningful",
+     "parameter": "StopCheckingToEnsureHyperlinkTextIsMeaningful",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure hyperlink text is meaningful. Registry: meaningfulhyperlinkstext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure hyperlink text extension is meaningful if they include",
+     "parameter": "StopCheckingToEnsureHyperlinkTextExtensionIsMeaningfulIfTheyInclude",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure hyperlink text extension is meaningful if they include extensions. Registry: meaningfulhyperlinkstextextension, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table header accessibility information",
+     "parameter": "StopCheckingForTableHeaderAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table header accessibility information. Registry: tableheaders, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for blank table rows and columns",
+     "parameter": "StopCheckingForBlankTableRowsAndColumns",
+     "type": "Dropdown",
+     "description": "Stop checking for blank table rows and columns. Registry: blanktablecells, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for merged and split cells",
+     "parameter": "StopCheckingForMergedAndSplitCells",
+     "type": "Dropdown",
+     "description": "Stop checking for merged and split cells. Registry: 2dtablestructure, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure documents allow programmatic access",
+     "parameter": "StopCheckingToEnsureDocumentsAllowProgrammaticAccess",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure documents allow programmatic access. Registry: programmaticaccess, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure long documents use styles for structure",
+     "parameter": "StopCheckingToEnsureLongDocumentsUseStylesForStructure",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure long documents use styles for structure. Registry: stylesasstructure, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure styles have been used frequently",
+     "parameter": "StopCheckingToEnsureStylesHaveBeenUsedFrequently",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure styles have been used frequently. Registry: headingspacing, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure headings are succinct",
+     "parameter": "StopCheckingToEnsureHeadingsAreSuccinct",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure headings are succinct. Registry: succinctheadings, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking whether objects are floating",
+     "parameter": "StopCheckingWhetherObjectsAreFloating",
+     "type": "Dropdown",
+     "description": "Stop checking whether objects are floating. Registry: floatingobjects, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking whether blank characters are used for formatting",
+     "parameter": "StopCheckingWhetherBlankCharactersAreUsedForFormatting",
+     "type": "Dropdown",
+     "description": "Stop checking whether blank characters are used for formatting. Registry: blankcharacters, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for image watermarks",
+     "parameter": "StopCheckingForImageWatermarks",
+     "type": "Dropdown",
+     "description": "Stop checking for image watermarks. Registry: imagewatermarks, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure heading styles do not skip style level",
+     "parameter": "StopCheckingToEnsureHeadingStylesDoNotSkipStyleLevel",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure heading styles do not skip style level. Registry: headingorder, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for tables used for layout",
+     "parameter": "StopCheckingForTablesUsedForLayout",
+     "type": "Dropdown",
+     "description": "Stop checking for tables used for layout. Registry: layouttablesreadingorder, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check for accessibility issues while editing",
+     "parameter": "CheckForAccessibilityIssuesWhileEditing",
+     "type": "Dropdown",
+     "description": "Check for accessibility issues while editing. Registry: enableacccheckerstatusbaritem, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word General",
+   "file": "scripts/MS Word/Windows - User - Word - Word General.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word General. Settings: Enable Live Preview, Open e-mail attachments in Reading View, Show Mini Toolbar on selection, Prompt the user if Word is not the default application for its file extensions, Allow Online Videos to play within Word, Allow LinkedIn Resume Assistant feature, Don't show the option to transform a document to a Sway web page, Remove the Acronyms command from the ribbon, Hide the modern comments. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f21a8988d60c6171cdc63d4ed964c3cc79228c027aff518df37e4f7a9bf87a02",
+   "variables": [
+    {
+     "name": "Enable Live Preview",
+     "parameter": "EnableLivePreview",
+     "type": "Dropdown",
+     "description": "Enable Live Preview. Registry: livepreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Open e mail attachments in Reading View",
+     "parameter": "OpenEMailAttachmentsInReadingView",
+     "type": "Dropdown",
+     "description": "Open e-mail attachments in Reading View. Registry: allowautoreadingmode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Mini Toolbar on selection",
+     "parameter": "ShowMiniToolbarOnSelection",
+     "type": "Dropdown",
+     "description": "Show Mini Toolbar on selection. Registry: allowselectionfloaties, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt the user if Word is not the default application for its file extensions",
+     "parameter": "PromptTheUserIfWordIsNotTheDefaultApplicationForItsFileExtensions",
+     "type": "Dropdown",
+     "description": "Prompt the user if Word is not the default application for its file extensions. Registry: alertifnotdefault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Online Videos to play within Word",
+     "parameter": "AllowOnlineVideosToPlayWithinWord",
+     "type": "Dropdown",
+     "description": "Allow Online Videos to play within Word. Registry: onlinevideo, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow LinkedIn Resume Assistant feature",
+     "parameter": "AllowLinkedInResumeAssistantFeature",
+     "type": "Dropdown",
+     "description": "Allow LinkedIn Resume Assistant feature. Registry: linkedinresumeassistant, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont show the option to transform a document to a Sway web page",
+     "parameter": "DontShowTheOptionToTransformADocumentToASwayWebPage",
+     "type": "Dropdown",
+     "description": "Don't show the option to transform a document to a Sway web page. Registry: transformtosway, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove the Acronyms command from the ribbon",
+     "parameter": "RemoveTheAcronymsCommandFromTheRibbon",
+     "type": "Dropdown",
+     "description": "Remove the Acronyms command from the ribbon. Registry: acronyms, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide the modern comments opt out",
+     "parameter": "HideTheModernCommentsOptOut",
+     "type": "Dropdown",
+     "description": "Hide the modern comments opt-out. Registry: moderncommentsoptoutvisibility, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use an alternate method of anchoring content marks from CLP labels",
+     "parameter": "UseAnAlternateMethodOfAnchoringContentMarksFromCLPLabels",
+     "type": "Dropdown",
+     "description": "Use an alternate method of anchoring content marks from CLP labels. Registry: alternateclplabelcontentmarkanchoring, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Startup Boost feature",
+     "parameter": "AllowStartupBoostFeature",
+     "type": "Dropdown",
+     "description": "Allow Startup Boost feature. Registry: prewarmadminallowed, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word General Other",
+   "file": "scripts/MS Word/Windows - User - Word - Word General Other.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word General Other. Settings: Stop Read Aloud when app goes in background, Enable Manage Ribbon, Allow the use of eSignature for Microsoft Word, Detect language automatically, Translation direction, Use Taiwan, Hong Kong SAR and Macao SAR character variants, Convert common terms, List of error messages to customize, Prevent co-authoring, Do not automatically merge server and local document, Disable Real Time Coauthoring. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c6d8c8d309a3170823e3c8cd853b517613e545e38bbca02bd76a6db44f27049b",
+   "variables": [
+    {
+     "name": "Stop Read Aloud when app goes in background",
+     "parameter": "StopReadAloudWhenAppGoesInBackground",
+     "type": "Dropdown",
+     "description": "Stop Read Aloud when app goes in background. Registry: stopreadaloudeyesoffexperience, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Manage Ribbon",
+     "parameter": "EnableManageRibbon",
+     "type": "Dropdown",
+     "description": "Enable Manage Ribbon. Registry: showagreementsribbon, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow the use of eSignature for Microsoft Word",
+     "parameter": "AllowTheUseOfESignatureForMicrosoftWord",
+     "type": "Dropdown",
+     "description": "Allow the use of eSignature for Microsoft Word. Registry: isesignenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Detect language automatically",
+     "parameter": "DetectLanguageAutomatically",
+     "type": "Dropdown",
+     "description": "Detect language automatically. Registry: langautodetect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Translation direction",
+     "parameter": "TranslationDirection",
+     "type": "Dropdown",
+     "description": "Translation direction. Registry: translationtarget.",
+     "options": [
+      "2052 - Traditional Chinese to Simplified Chinese",
+      "1028 - Simplified Chinese to Traditional Chinese",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Taiwan Hong Kong SAR and Macao SAR character variants",
+     "parameter": "UseTaiwanHongKongSARAndMacaoSARCharacterVariants",
+     "type": "Dropdown",
+     "description": "Use Taiwan, Hong Kong SAR and Macao SAR character variants. Registry: usevariants, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Convert common terms",
+     "parameter": "ConvertCommonTerms",
+     "type": "Dropdown",
+     "description": "Convert common terms. Registry: translatecommonterms, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of error messages to customize",
+     "parameter": "ListOfErrorMessagesToCustomize",
+     "type": "String/Text",
+     "description": "List of error messages to customize. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent co authoring",
+     "parameter": "PreventCoAuthoring",
+     "type": "Dropdown",
+     "description": "Prevent co-authoring. Registry: disablecoauthoring, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not automatically merge server and local document",
+     "parameter": "DoNotAutomaticallyMergeServerAndLocalDocument",
+     "type": "Dropdown",
+     "description": "Do not automatically merge server and local document. Registry: disableautomerge, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Real Time Coauthoring for Word",
+     "parameter": "DisableRealTimeCoauthoringForWord",
+     "type": "Dropdown",
+     "description": "Disable Real Time Coauthoring for Word. Registry: disablerealtimecoauth, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent co authoring on files with macros for Word",
+     "parameter": "PreventCoAuthoringOnFilesWithMacrosForWord",
+     "type": "Dropdown",
+     "description": "Prevent co-authoring on files with macros for Word. Registry: disablecoauthondocmfiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable lock free coauthoring",
+     "parameter": "DisableLockFreeCoauthoring",
+     "type": "Dropdown",
+     "description": "Disable lock free coauthoring. Registry: disablewpm, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Japanese Find",
+   "file": "scripts/MS Word/Windows - User - Word - Word Japanese Find.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Japanese Find. Settings: Match case, Match full/half width form, Match hiragana/katakana, Match contractions (yo-on, sokuon), Match minus/dash/cho-on, Match 'repeat character' marks, Match variant-form kanji (itaiji), Match old kana forms, Match cho-on used for vowels, Match di/zi, du/zu, Match ba/va, ha/fa, Match tsi/thi/chi, dhi/zi, Match hyu/iyu, byu/vyu, Match se/she, ze/je, Match ia/iya (piano/piyano), Match. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "30f7399394c97276691c39834a27c6366d1d919301d33b2650b1be1eec783c11",
+   "variables": [
+    {
+     "name": "Match case",
+     "parameter": "MatchCase",
+     "type": "Dropdown",
+     "description": "Match case. Registry: feqcase_0_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match full half width form",
+     "parameter": "MatchFullHalfWidthForm",
+     "type": "Dropdown",
+     "description": "Match full/half width form. Registry: feqbyte_1_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match hiragana katakana",
+     "parameter": "MatchHiraganaKatakana",
+     "type": "Dropdown",
+     "description": "Match hiragana/katakana. Registry: feqhira_kata_3_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match contractions yo on sokuon",
+     "parameter": "MatchContractionsYoOnSokuon",
+     "type": "Dropdown",
+     "description": "Match contractions (yo-on, sokuon). Registry: feqsmallkana_4_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match minus dash cho on",
+     "parameter": "MatchMinusDashChoOn",
+     "type": "Dropdown",
+     "description": "Match minus/dash/cho-on. Registry: feqminus_2_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match repeat character marks",
+     "parameter": "MatchRepeatCharacterMarks",
+     "type": "Dropdown",
+     "description": "Match 'repeat character' marks. Registry: feqrepsymbol_5_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match variant form kanji itaiji",
+     "parameter": "MatchVariantFormKanjiItaiji",
+     "type": "Dropdown",
+     "description": "Match variant-form kanji (itaiji). Registry: feqkanji_16_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match old kana forms",
+     "parameter": "MatchOldKanaForms",
+     "type": "Dropdown",
+     "description": "Match old kana forms. Registry: feqoldkana_6_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match cho on used for vowels",
+     "parameter": "MatchChoOnUsedForVowels",
+     "type": "Dropdown",
+     "description": "Match cho-on used for vowels. Registry: feqlongvowel_7_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match di zi du zu",
+     "parameter": "MatchDiZiDuZu",
+     "type": "Dropdown",
+     "description": "Match di/zi, du/zu. Registry: feqd_z_8_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match ba va ha fa",
+     "parameter": "MatchBaVaHaFa",
+     "type": "Dropdown",
+     "description": "Match ba/va, ha/fa. Registry: feqb_v_9_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match tsi thi chi dhi zi",
+     "parameter": "MatchTsiThiChiDhiZi",
+     "type": "Dropdown",
+     "description": "Match tsi/thi/chi, dhi/zi. Registry: feqt_c_10_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match hyu iyu byu vyu",
+     "parameter": "MatchHyuIyuByuVyu",
+     "type": "Dropdown",
+     "description": "Match hyu/iyu, byu/vyu. Registry: feqf_h_15_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match se she ze je",
+     "parameter": "MatchSeSheZeJe",
+     "type": "Dropdown",
+     "description": "Match se/she, ze/je. Registry: feqs_sh_13_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match ia iya piano piyano",
+     "parameter": "MatchIaIyaPianoPiyano",
+     "type": "Dropdown",
+     "description": "Match ia/iya (piano/piyano). Registry: feqy_a_12_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Match ki ku tekisuto tekusuto",
+     "parameter": "MatchKiKuTekisutoTekusuto",
+     "type": "Dropdown",
+     "description": "Match ki/ku (tekisuto/tekusuto). Registry: feqki_ku_14_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ignore punctuation characters",
+     "parameter": "IgnorePunctuationCharacters",
+     "type": "Dropdown",
+     "description": "Ignore punctuation characters. Registry: fignorepunct_18_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ignore whitespace characters",
+     "parameter": "IgnoreWhitespaceCharacters",
+     "type": "Dropdown",
+     "description": "Ignore whitespace characters. Registry: fignorespace_19_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Miscellaneous",
+   "file": "scripts/MS Word/Windows - User - Word - Word Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Miscellaneous. Settings: Turn off file synchronization via SOAP over HTTP, Volume preference, Do not use online machine translation, Use online translation dictionaries, Alternate revision bar position in printed document, Disable MRU list in font dropdown, Tools / Compare and Merge Documents, Legal blackline, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for Word, Personal. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8878069dfc016521f5781258c2ced87a644860b51365463a935b0cca73f487b0",
+   "variables": [
+    {
+     "name": "Turn off file synchronization via SOAP over HTTP",
+     "parameter": "TurnOffFileSynchronizationViaSOAPOverHTTP",
+     "type": "Dropdown",
+     "description": "Turn off file synchronization via SOAP over HTTP. Registry: fsshttpoffword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Volume preference",
+     "parameter": "VolumePreference",
+     "type": "Dropdown",
+     "description": "Volume preference. Registry: volumepref.",
+     "options": [
+      "0 - Use Drive letter or UNC as entered",
+      "2 - Convert Drive letter to UNC",
+      "1 - Convert UNC to Drive letter",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not use online machine translation",
+     "parameter": "DoNotUseOnlineMachineTranslation",
+     "type": "Dropdown",
+     "description": "Do not use online machine translation. Registry: usemt, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use online translation dictionaries",
+     "parameter": "UseOnlineTranslationDictionaries",
+     "type": "Dropdown",
+     "description": "Use online translation dictionaries. Registry: useonline, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Alternate revision bar position in printed document",
+     "parameter": "AlternateRevisionBarPositionInPrintedDocument",
+     "type": "Dropdown",
+     "description": "Alternate revision bar position in printed document. Registry: alternaterevbars, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable MRU list in font dropdown",
+     "parameter": "DisableMRUListInFontDropdown",
+     "type": "Dropdown",
+     "description": "Disable MRU list in font dropdown. Registry: nofontmrulist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tools Compare and Merge Documents Legal blackline",
+     "parameter": "ToolsCompareAndMergeDocumentsLegalBlackline",
+     "type": "Dropdown",
+     "description": "Tools / Compare and Merge Documents, Legal blackline. Registry: defaulttocompare, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for Word",
+     "parameter": "DisableTheOfficeStartScreenForWord",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for Word. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for Word",
+     "parameter": "PersonalTemplatesPathForWord",
+     "type": "String/Text",
+     "description": "Personal templates path for Word. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show custom templates tab by default in Word on the Office Start screen and in",
+     "parameter": "ShowCustomTemplatesTabByDefaultInWordOnTheOfficeStartScreenAndIn",
+     "type": "Dropdown",
+     "description": "Show custom templates tab by default in Word on the Office Start screen and in File / New. Registry: officestartdefaulttab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show pictures in comments",
+     "parameter": "ShowPicturesInComments",
+     "type": "Dropdown",
+     "description": "Show pictures in comments. Registry: revmodeshowpeople, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Options General",
+   "file": "scripts/MS Word/Windows - User - Word - Word Options General.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Options General. Settings: Display Developer tab in the Ribbon. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "aa85e10593cbf716358194b90c3eda0abeacf41052421a83387b0d03703cdbc5",
+   "variables": [
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Proofing General",
+   "file": "scripts/MS Word/Windows - User - Word - Word Proofing General.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Proofing General. Settings: Mark grammar errors as you type, Check grammar with spelling, Show readability statistics, Writing style, Delay before starting background spelling checker, Delay before starting other proofing tools, Do not enable additional actions in the right-click menu. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4d54ee902c72bcfb3f3007b0e83bc79ee753e34cc02e6bd477ddd754df85f9fd",
+   "variables": [
+    {
+     "name": "Mark grammar errors as you type Check to enforce setting on uncheck to enforce",
+     "parameter": "MarkGrammarErrorsAsYouTypeCheckToEnforceSettingOnUncheckToEnforce",
+     "type": "Dropdown",
+     "description": "Mark grammar errors as you type - Check to enforce setting on, uncheck to enforce setting off. Registry: autogrammar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mark grammar errors as you type Color for marking grammatical errors",
+     "parameter": "MarkGrammarErrorsAsYouTypeColorForMarkingGrammaticalErrors",
+     "type": "Dropdown",
+     "description": "Mark grammar errors as you type - Color for marking grammatical errors. Registry: grammarwavyunderlinecolor.",
+     "options": [
+      "1 - Black",
+      "2 - Blue",
+      "3 - Dark Blue",
+      "4 - Light Blue",
+      "5 - Sky Blue",
+      "6 - Pale Blue",
+      "7 - Blue Gray",
+      "8 - Green",
+      "9 - Dark Green",
+      "10 - Darker Green",
+      "11 - Light Green",
+      "12 - Olive Green",
+      "13 - Sea Green",
+      "14 - Red",
+      "15 - Dark Red",
+      "16 - Yellow",
+      "17 - Dark Yellow",
+      "18 - Light Yellow",
+      "19 - White",
+      "20 - Brown",
+      "21 - Orange",
+      "22 - Light Orange",
+      "23 - Cyan",
+      "24 - Dark Cyan",
+      "25 - Light Cyan",
+      "26 - Magenta",
+      "27 - Dark Magenta",
+      "28 - Dark Teal",
+      "29 - Indigo",
+      "30 - Lime",
+      "31 - Aqua",
+      "32 - Gold",
+      "33 - Plum",
+      "34 - Rose",
+      "35 - Tan",
+      "36 - Lavender",
+      "37 - Gray",
+      "38 - Gray 25%",
+      "39 - Gray 50%",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check grammar with spelling",
+     "parameter": "CheckGrammarWithSpelling",
+     "type": "Dropdown",
+     "description": "Check grammar with spelling. Registry: rungrammar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show readability statistics",
+     "parameter": "ShowReadabilityStatistics",
+     "type": "Dropdown",
+     "description": "Show readability statistics. Registry: showstats, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Writing style",
+     "parameter": "WritingStyle",
+     "type": "Dropdown",
+     "description": "Writing style. Registry: writingstyle.",
+     "options": [
+      "0 - Grammar and Style",
+      "1 - Grammar Only",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Delay before starting background spelling checker",
+     "parameter": "DelayBeforeStartingBackgroundSpellingChecker",
+     "type": "String/Text",
+     "description": "Delay before starting background spelling checker. Whole number from 0 to 2147483647. Registry: terminalserverspellingstart. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Delay before starting other proofing tools",
+     "parameter": "DelayBeforeStartingOtherProofingTools",
+     "type": "String/Text",
+     "description": "Delay before starting other proofing tools. Whole number from 0 to 2147483647. Registry: terminalserverotherproofstart. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Do not enable additional actions in the right click menu",
+     "parameter": "DoNotEnableAdditionalActionsInTheRightClickMenu",
+     "type": "Dropdown",
+     "description": "Do not enable additional actions in the right-click menu. Registry: nosmarttagrecognition, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Protected View",
+   "file": "scripts/MS Word/Windows - User - Word - Word Protected View.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Protected View. Settings: Open files on local Intranet UNC in Protected View, Do not open files in unsafe locations in Protected View, Do not open files from the internet zone in Protected View, Turn off Protected View for attachments opened from Outlook, Set document behavior if file validation fails. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "60a7aa6a4de3b96124580d22490e8d04d3a02c94f9ab6c7ea1a4156174f2fb67",
+   "variables": [
+    {
+     "name": "Open files on local Intranet UNC in Protected View",
+     "parameter": "OpenFilesOnLocalIntranetUNCInProtectedView",
+     "type": "Dropdown",
+     "description": "Open files on local Intranet UNC in Protected View. Registry: disableintranetcheck, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files in unsafe locations in Protected View",
+     "parameter": "DoNotOpenFilesInUnsafeLocationsInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files in unsafe locations in Protected View. Registry: disableunsafelocationsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files from the internet zone in Protected View",
+     "parameter": "DoNotOpenFilesFromTheInternetZoneInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files from the internet zone in Protected View. Registry: disableinternetfilesinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Protected View for attachments opened from Outlook",
+     "parameter": "TurnOffProtectedViewForAttachmentsOpenedFromOutlook",
+     "type": "Dropdown",
+     "description": "Turn off Protected View for attachments opened from Outlook. Registry: disableattachmentsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails openinprotectedview",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsOpeninprotectedview",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - openinprotectedview. Registry: openinprotectedview.",
+     "options": [
+      "0 - Block files",
+      "1 - Open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails Checked Allow edit Unchecked Do",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsCheckedAllowEditUncheckedDo",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - Checked: Allow edit. Unchecked: Do not allow edit. Registry: disableeditfrompv.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Replace as you type",
+   "file": "scripts/MS Word/Windows - User - Word - Word Replace as you type.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Replace as you type. Settings: First line indent, Straight quotes with smart quotes, Ordinals (1st) with superscript, Fractions (1/2) with fraction character, Symbol characters (--) with symbols, *Bold* and _italic_ with real formatting, Dash-like characters. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e3a819540b8e58e4d490a27b567e4257da50ca11d2e374e6361d417dd9590712",
+   "variables": [
+    {
+     "name": "First line indent",
+     "parameter": "FirstLineIndent",
+     "type": "Dropdown",
+     "description": "First line indent. Registry: ffirstindent_344_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Straight quotes with smart quotes",
+     "parameter": "StraightQuotesWithSmartQuotes",
+     "type": "Dropdown",
+     "description": "Straight quotes with smart quotes. Registry: fsmartquote_8_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ordinals 1st with superscript",
+     "parameter": "Ordinals1stWithSuperscript",
+     "type": "Dropdown",
+     "description": "Ordinals (1st) with superscript. Registry: fnumsupscript_104_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Fractions 1 2 with fraction character",
+     "parameter": "Fractions12WithFractionCharacter",
+     "type": "Dropdown",
+     "description": "Fractions (1/2) with fraction character. Registry: ffraction_96_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Symbol characters with symbols",
+     "parameter": "SymbolCharactersWithSymbols",
+     "type": "Dropdown",
+     "description": "Symbol characters (--) with symbols. Registry: femdash_112_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bold and italic with real formatting",
+     "parameter": "BoldAndItalicWithRealFormatting",
+     "type": "Dropdown",
+     "description": "*Bold* and _italic_ with real formatting. Registry: fbolditalic_120_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dash like characters",
+     "parameter": "DashLikeCharacters",
+     "type": "Dropdown",
+     "description": "Dash-like characters. Registry: fdbdashes_136_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Save",
+   "file": "scripts/MS Word/Windows - User - Word - Word Save.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Save. Settings: Keep the last AutoSaved versions of files for the next session, Save As Open XML in Compatibility Mode, Save AutoRecover info, Do not display file format compatibility dialog box for OpenDocument text format, Set default compatibility mode on file creation, Default file format. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d870dc055273f608f6ea0f1e30e603265ae129862876419f9e7307894b3bb545",
+   "variables": [
+    {
+     "name": "Keep the last AutoSaved versions of files for the next session",
+     "parameter": "KeepTheLastAutoSavedVersionsOfFilesForTheNextSession",
+     "type": "Dropdown",
+     "description": "Keep the last AutoSaved versions of files for the next session. Registry: keepunsavedchanges, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save As Open XML in Compatibility Mode",
+     "parameter": "SaveAsOpenXMLInCompatibilityMode",
+     "type": "Dropdown",
+     "description": "Save As Open XML in Compatibility Mode. Registry: disablecompatmodecheckboxonsaveas, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save AutoRecover info",
+     "parameter": "SaveAutoRecoverInfo",
+     "type": "String/Text",
+     "description": "Save AutoRecover info. Whole number from 0 to 120. Registry: autosaveinterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Do not display file format compatibility dialog box for OpenDocument text",
+     "parameter": "DoNotDisplayFileFormatCompatibilityDialogBoxForOpenDocumentText",
+     "type": "Dropdown",
+     "description": "Do not display file format compatibility dialog box for OpenDocument text format. Registry: disablesaveaslosswarningopendocumenttext, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set default compatibility mode on file creation",
+     "parameter": "SetDefaultCompatibilityModeOnFileCreation",
+     "type": "Dropdown",
+     "description": "Set default compatibility mode on file creation. Registry: compatmode.",
+     "options": [
+      "11 - Word 2003",
+      "12 - Word 2007",
+      "14 - Word 2010",
+      "15 - Full functionality mode",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default file format",
+     "parameter": "DefaultFileFormat",
+     "type": "Dropdown",
+     "description": "Default file format. Registry: defaultformat.",
+     "options": [
+      "1 - Word Document (*.docx)",
+      "2 - Single Files Web Page (*.mht)",
+      "3 - Web Page (*.htm, *.html)",
+      "4 - Web Page, Filtered (*.htm, *.html)",
+      "5 - Rich Text Format (*.rtf)",
+      "6 - Plain Text (*.txt)",
+      "7 - Word 6.0/95 (*.doc)",
+      "8 - Word 6.0/95 - Chinese (Simplified) (*.doc)",
+      "9 - Word 6.0/95 - Chinese (Traditional) (*.doc)",
+      "10 - Word 6.0/95 - Japanese (*.doc)",
+      "11 - Word 6.0/95 - Korean (*.doc)",
+      "12 - Word 97-2002 and 6.0/95 - RTF",
+      "13 - Word 5.1 for Macintosh (*.mcw)",
+      "14 - Word 5.0 for Macintosh (*.mcw)",
+      "15 - Word 2.x for Windows (*.doc)",
+      "16 - Works 4.0 for Windows (*.wps)",
+      "17 - WordPerfect 5.x for Windows (*.doc)",
+      "18 - WordPerfect 5.1 for DOS (*.doc)",
+      "19 - Word Macro-Enabled Document (*.docm)",
+      "20 - Word Template (*.dotx)",
+      "21 - Word Macro-Enabled Template (*.dotm)",
+      "22 - Word 97 - 2003 Document (*.doc)",
+      "23 - Word 97 - 2003 Template (*.dot)",
+      "24 - Word XML Document (*.xml)",
+      "25 - Strict Open XML Document (*.docx)",
+      "26 - OpenDocument Text (*.odt)",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Security General",
+   "file": "scripts/MS Word/Windows - User - Word - Word Security General.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Security General. Settings: Turn off file validation, Warn before printing, saving or sending a file that contains tracked changes or comments, Store random number to improve merge accuracy, Hide the PII Removed Warning Bar, Make hidden markup visible, Turn off IRM protection on XPS Export for Word, Don't ask permission before updating IncludePicture and IncludeText fields in Word. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3eef7a9f1bce6e59d8a9415b4331fcfa163037b018549f77344b3148d2358b03",
+   "variables": [
+    {
+     "name": "Turn off file validation",
+     "parameter": "TurnOffFileValidation",
+     "type": "Dropdown",
+     "description": "Turn off file validation. Registry: enableonload, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Warn before printing saving or sending a file that contains tracked changes or",
+     "parameter": "WarnBeforePrintingSavingOrSendingAFileThatContainsTrackedChangesOr",
+     "type": "Dropdown",
+     "description": "Warn before printing, saving or sending a file that contains tracked changes or comments. Registry: warnrevisions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Store random number to improve merge accuracy",
+     "parameter": "StoreRandomNumberToImproveMergeAccuracy",
+     "type": "Dropdown",
+     "description": "Store random number to improve merge accuracy. Registry: dontsaversid, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide the PII Removed Warning Bar",
+     "parameter": "HideThePIIRemovedWarningBar",
+     "type": "Dropdown",
+     "description": "Hide the PII Removed Warning Bar. Registry: hidepiiremovedwarningbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Make hidden markup visible",
+     "parameter": "MakeHiddenMarkupVisible",
+     "type": "Dropdown",
+     "description": "Make hidden markup visible. Registry: showmarkupopensave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off IRM protection on XPS Export for Word",
+     "parameter": "TurnOffIRMProtectionOnXPSExportForWord",
+     "type": "Dropdown",
+     "description": "Turn off IRM protection on XPS Export for Word. Registry: disableirmonxpsexport, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont ask permission before updating IncludePicture and IncludeText fields in",
+     "parameter": "DontAskPermissionBeforeUpdatingIncludePictureAndIncludeTextFieldsIn",
+     "type": "Dropdown",
+     "description": "Don't ask permission before updating IncludePicture and IncludeText fields in Word. Registry: disablewarningonincludefieldsupdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Smart cut and paste",
+   "file": "scripts/MS Word/Windows - User - Word - Word Smart cut and paste.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Smart cut and paste. Settings: Adjust sentence and word spacing automatically, Adjust paragraph spacing on paste, Adjust table formatting and alignment on paste, Smart style behavior, Merge formatting when pasting from PowerPoint, Adjust formatting when pasting from Microsoft Excel, Merge pasted lists with surrounding lists. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ddc623bf27b5e305833cb1e244f2c2e7b85c270b598a9c8d28bf556d544e31b3",
+   "variables": [
+    {
+     "name": "Adjust sentence and word spacing automatically",
+     "parameter": "AdjustSentenceAndWordSpacingAutomatically",
+     "type": "Dropdown",
+     "description": "Adjust sentence and word spacing automatically. Registry: smartsentencewordspacing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Adjust paragraph spacing on paste",
+     "parameter": "AdjustParagraphSpacingOnPaste",
+     "type": "Dropdown",
+     "description": "Adjust paragraph spacing on paste. Registry: smartparapaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Adjust table formatting and alignment on paste",
+     "parameter": "AdjustTableFormattingAndAlignmentOnPaste",
+     "type": "Dropdown",
+     "description": "Adjust table formatting and alignment on paste. Registry: smarttablepaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smart style behavior",
+     "parameter": "SmartStyleBehavior",
+     "type": "Dropdown",
+     "description": "Smart style behavior. Registry: smartstylepaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Merge formatting when pasting from PowerPoint",
+     "parameter": "MergeFormattingWhenPastingFromPowerPoint",
+     "type": "Dropdown",
+     "description": "Merge formatting when pasting from PowerPoint. Registry: formatpowerpointpaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Adjust formatting when pasting from Microsoft Excel",
+     "parameter": "AdjustFormattingWhenPastingFromMicrosoftExcel",
+     "type": "Dropdown",
+     "description": "Adjust formatting when pasting from Microsoft Excel. Registry: formatexcelpaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Merge pasted lists with surrounding lists",
+     "parameter": "MergePastedListsWithSurroundingLists",
+     "type": "Dropdown",
+     "description": "Merge pasted lists with surrounding lists. Registry: pastemergelists, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Track changes and compare",
+   "file": "scripts/MS Word/Windows - User - Word - Word Track changes and compare.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Track changes and compare. Settings: Deletions color, Insertions color, Ignore White Space, Compare resulting document, Balloons, Table compare colors. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c063a4f9a66fd73ed692eadcd787197c58c603764d9dba45285616f8f07a431b",
+   "variables": [
+    {
+     "name": "Deletions color",
+     "parameter": "DeletionsColor",
+     "type": "Dropdown",
+     "description": "Deletions color. Registry: revmodedelcolor.",
+     "options": [
+      "0 - By Author",
+      "1 - None",
+      "2 - Black",
+      "3 - Blue",
+      "4 - Turquoise",
+      "5 - Bright Green",
+      "6 - Pink",
+      "7 - Red",
+      "8 - Yellow",
+      "9 - White",
+      "10 - Dark Blue",
+      "11 - Teal",
+      "12 - Green",
+      "13 - Violet",
+      "14 - Dark Red",
+      "15 - Dark Yellow",
+      "16 - Gray 50%",
+      "17 - Gray 25%",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Insertions color",
+     "parameter": "InsertionsColor",
+     "type": "Dropdown",
+     "description": "Insertions color. Registry: revmodeinscolor.",
+     "options": [
+      "0 - By Author",
+      "1 - None",
+      "2 - Black",
+      "3 - Blue",
+      "4 - Turquoise",
+      "5 - Bright Green",
+      "6 - Pink",
+      "7 - Red",
+      "8 - Yellow",
+      "9 - White",
+      "10 - Dark Blue",
+      "11 - Teal",
+      "12 - Green",
+      "13 - Violet",
+      "14 - Dark Red",
+      "15 - Dark Yellow",
+      "16 - Gray 50%",
+      "17 - Gray 25%",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ignore White Space",
+     "parameter": "IgnoreWhiteSpace",
+     "type": "Dropdown",
+     "description": "Ignore White Space. Registry: compareignorewhitespace, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Compare resulting document",
+     "parameter": "CompareResultingDocument",
+     "type": "Dropdown",
+     "description": "Compare resulting document. Registry: comparedestdoc.",
+     "options": [
+      "0 - Original Document",
+      "1 - Revised Document",
+      "2 - New document",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Balloons",
+     "parameter": "Balloons",
+     "type": "Dropdown",
+     "description": "Balloons. Registry: revmodeballoons.",
+     "options": [
+      "0 - Balloons on",
+      "2 - Comments and formatting only in balloons",
+      "1 - Balloons off (revisions inline)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Table compare colors Color for inserted cells",
+     "parameter": "TableCompareColorsColorForInsertedCells",
+     "type": "Dropdown",
+     "description": "Table compare colors - Color for inserted cells. Registry: revmodeinscellcolor.",
+     "options": [
+      "1 - None",
+      "0 - By Author",
+      "2 - Pink",
+      "3 - Light blue",
+      "4 - Light yellow",
+      "5 - Light purple",
+      "6 - Light Orange",
+      "7 - Light green",
+      "8 - Gray",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Table compare colors Color for deleted cells",
+     "parameter": "TableCompareColorsColorForDeletedCells",
+     "type": "Dropdown",
+     "description": "Table compare colors - Color for deleted cells. Registry: revmodedelcellcolor.",
+     "options": [
+      "1 - None",
+      "0 - By Author",
+      "2 - Pink",
+      "3 - Light blue",
+      "4 - Light yellow",
+      "5 - Light purple",
+      "6 - Light Orange",
+      "7 - Light green",
+      "8 - Gray",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Table compare colors Color for merged cells",
+     "parameter": "TableCompareColorsColorForMergedCells",
+     "type": "Dropdown",
+     "description": "Table compare colors - Color for merged cells. Registry: revmodemergecellcolor.",
+     "options": [
+      "1 - None",
+      "0 - By Author",
+      "2 - Pink",
+      "3 - Light blue",
+      "4 - Light yellow",
+      "5 - Light purple",
+      "6 - Light Orange",
+      "7 - Light green",
+      "8 - Gray",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Table compare colors Color for split cells",
+     "parameter": "TableCompareColorsColorForSplitCells",
+     "type": "Dropdown",
+     "description": "Table compare colors - Color for split cells. Registry: revmodesplitcellcolor.",
+     "options": [
+      "1 - None",
+      "0 - By Author",
+      "2 - Pink",
+      "3 - Light blue",
+      "4 - Light yellow",
+      "5 - Light purple",
+      "6 - Light Orange",
+      "7 - Light green",
+      "8 - Gray",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trust Center General",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trust Center General.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trust Center General. Settings: Turn off Trusted Documents on the network, Turn off trusted documents, Set maximum number of trusted documents, Set maximum number of trust records to preserve, Block macros from running in Office files from the internet, VBA Macro Notification Settings, Scan encrypted macros in Word Open XML documents, Trust access to Visual Basic Project, Disable all application add-ins, Require that. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1d476315e4cc19cc45410f8f166453f11f87d80ca76b1933ba95a8c48c6c9c57",
+   "variables": [
+    {
+     "name": "Turn off Trusted Documents on the network",
+     "parameter": "TurnOffTrustedDocumentsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Turn off Trusted Documents on the network. Registry: disablenetworktrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off trusted documents",
+     "parameter": "TurnOffTrustedDocuments",
+     "type": "Dropdown",
+     "description": "Turn off trusted documents. Registry: disabletrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set maximum number of trusted documents",
+     "parameter": "SetMaximumNumberOfTrustedDocuments",
+     "type": "String/Text",
+     "description": "Set maximum number of trusted documents. Whole number from 0 to 20000. Registry: maxtrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set maximum number of trust records to preserve",
+     "parameter": "SetMaximumNumberOfTrustRecordsToPreserve",
+     "type": "String/Text",
+     "description": "Set maximum number of trust records to preserve. Whole number from 0 to 20000. Registry: maxpreservetrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings vbawarnings",
+     "parameter": "VBAMacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require macros to be signed by a trusted",
+     "parameter": "VBAMacroNotificationSettingsRequireMacrosToBeSignedByATrusted",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Block certificates from trusted publishers",
+     "parameter": "VBAMacroNotificationSettingsBlockCertificatesFromTrustedPublishers",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require Extended Key Usage EKU for",
+     "parameter": "VBAMacroNotificationSettingsRequireExtendedKeyUsageEKUFor",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scan encrypted macros in Word Open XML documents",
+     "parameter": "ScanEncryptedMacrosInWordOpenXMLDocuments",
+     "type": "Dropdown",
+     "description": "Scan encrypted macros in Word Open XML documents. Registry: wordbypassencryptedmacroscan.",
+     "options": [
+      "0 - Scan encrypted macros (default)",
+      "1 - Scan if anti-virus software available",
+      "2 - Load macros without scanning",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trust access to Visual Basic Project",
+     "parameter": "TrustAccessToVisualBasicProject",
+     "type": "Dropdown",
+     "description": "Trust access to Visual Basic Project. Registry: accessvbom, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dynamic Data Exchange",
+     "parameter": "DynamicDataExchange",
+     "type": "Dropdown",
+     "description": "Dynamic Data Exchange. Registry: allowdde.",
+     "options": [
+      "1 - Limited Dynamic Data Exchange",
+      "2 - Allow Dynamic Data Exchange",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow embedded TrueType fonts to be sent in messages",
+     "parameter": "AllowEmbeddedTrueTypeFontsToBeSentInMessages",
+     "type": "Dropdown",
+     "description": "Allow embedded TrueType fonts to be sent in messages. Registry: wordmailloadembeddedfonts, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trusted Locations 1",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trusted Locations 1.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trusted Locations 1. Settings: Allow Trusted Locations on the network, Disable all trusted locations, Trusted Location #1, Trusted Location #2, Trusted Location #3, Trusted Location #4. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "693c5b4acbf46e639121f6a35f52d06f10f36fd0cbb526a169c91506295067de",
+   "variables": [
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trusted Locations 2",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trusted Locations 2.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trusted Locations 2. Settings: Trusted Location #5, Trusted Location #6, Trusted Location #7, Trusted Location #8, Trusted Location #9. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e65d78dbdf90a24784566833fdc66b2e2768e6b3227086d67c20aa2be605bfb7",
+   "variables": [
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trusted Locations 3",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trusted Locations 3.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trusted Locations 3. Settings: Trusted Location #10, Trusted Location #11, Trusted Location #12, Trusted Location #13, Trusted Location #14. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c2a649ff382c1754ec2aebd62d1c2c3357f764baaf9342e815ba9d540b9a953e",
+   "variables": [
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trusted Locations 4",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trusted Locations 4.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trusted Locations 4. Settings: Trusted Location #15, Trusted Location #16, Trusted Location #17, Trusted Location #18, Trusted Location #19. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0f9f91ab178b335c5fb8602c10c0c62fe737487fe0da2d17158343ab5185d3e1",
+   "variables": [
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Word - Word Trusted Locations 5",
+   "file": "scripts/MS Word/Windows - User - Word - Word Trusted Locations 5.ps1",
+   "scope": "User",
+   "app": "Word",
+   "description": "Sets Word policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Word Trusted Locations 5. Settings: Trusted Location #20. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "139ec07ed31fab1822aae376a738e270fc6281213a15f45b8f36a0fc205fb9d3",
+   "variables": [
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

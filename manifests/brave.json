@@ -1,0 +1,339 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Brave",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Brave - Features and Telemetry",
+   "file": "scripts/Brave/Windows - Computer - Brave - Features and Telemetry.ps1",
+   "scope": "Computer",
+   "app": "Brave",
+   "description": "Sets Brave policies: Features and Telemetry. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "dbbe053b3179b5cfc6e2a343c85f22b60882830cff7ed3df379f3401a5c7db6f",
+   "variables": [
+    {
+     "name": "Brave AI Chat Enabled",
+     "parameter": "BraveAIChatEnabled",
+     "type": "Dropdown",
+     "description": "Enable AI Chat.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Local AI Enabled",
+     "parameter": "BraveLocalAIEnabled",
+     "type": "Dropdown",
+     "description": "Enable Local AI.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave News Disabled",
+     "parameter": "BraveNewsDisabled",
+     "type": "Dropdown",
+     "description": "Disable Brave News.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave P3A Enabled",
+     "parameter": "BraveP3AEnabled",
+     "type": "Dropdown",
+     "description": "Enable Privacy Preserving Product Analytics (P3A).",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Playlist Enabled",
+     "parameter": "BravePlaylistEnabled",
+     "type": "Dropdown",
+     "description": "Enable Brave Playlist.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Rewards Disabled",
+     "parameter": "BraveRewardsDisabled",
+     "type": "Dropdown",
+     "description": "Disable Brave Rewards.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Speedreader Enabled",
+     "parameter": "BraveSpeedreaderEnabled",
+     "type": "Dropdown",
+     "description": "Enable Speedreader.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Stats Ping Enabled",
+     "parameter": "BraveStatsPingEnabled",
+     "type": "Dropdown",
+     "description": "Enable Stats Usage Ping.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Sync Url",
+     "parameter": "BraveSyncUrl",
+     "type": "String/Text",
+     "description": "Specify Brave Sync server URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Brave Talk Disabled",
+     "parameter": "BraveTalkDisabled",
+     "type": "Dropdown",
+     "description": "Disable Brave Talk.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave VPN Disabled",
+     "parameter": "BraveVPNDisabled",
+     "type": "Dropdown",
+     "description": "Disable Brave VPN.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Wallet Disabled",
+     "parameter": "BraveWalletDisabled",
+     "type": "Dropdown",
+     "description": "Disable Brave Wallet.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Wayback Machine Enabled",
+     "parameter": "BraveWaybackMachineEnabled",
+     "type": "Dropdown",
+     "description": "Enable Wayback Machine Integration.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Web Discovery Enabled",
+     "parameter": "BraveWebDiscoveryEnabled",
+     "type": "Dropdown",
+     "description": "Enable Web Discovery.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tor Disabled",
+     "parameter": "TorDisabled",
+     "type": "Dropdown",
+     "description": "Disable Tor Connectivity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Brave - Shields and Privacy",
+   "file": "scripts/Brave/Windows - Computer - Brave - Shields and Privacy.ps1",
+   "scope": "Computer",
+   "app": "Brave",
+   "description": "Sets Brave policies: Shields and Privacy. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d4ab47a108a665eb38d30f6fd1880943f2dbaeb3ed610c57c3a5e82f5cecb44e",
+   "variables": [
+    {
+     "name": "Brave De Amp Enabled",
+     "parameter": "BraveDeAmpEnabled",
+     "type": "Dropdown",
+     "description": "Control De-AMP feature to bypass Google-hosted AMP pages.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Debouncing Enabled",
+     "parameter": "BraveDebouncingEnabled",
+     "type": "Dropdown",
+     "description": "Control debouncing feature to protect against bounce tracking.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Global Privacy Control Enabled",
+     "parameter": "BraveGlobalPrivacyControlEnabled",
+     "type": "Dropdown",
+     "description": "Configure Global Privacy Control.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Reduce Language Enabled",
+     "parameter": "BraveReduceLanguageEnabled",
+     "type": "Dropdown",
+     "description": "Prevent sites from fingerprinting based on language preferences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Brave Shields Disabled For Urls",
+     "parameter": "BraveShieldsDisabledForUrls",
+     "type": "String/Text",
+     "description": "Disable Brave Shields for URLs. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Brave Shields Enabled For Urls",
+     "parameter": "BraveShieldsEnabledForUrls",
+     "type": "String/Text",
+     "description": "Enable Brave Shields for URLs. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Brave Tracking Query Parameters Filtering Enabled",
+     "parameter": "BraveTrackingQueryParametersFilteringEnabled",
+     "type": "Dropdown",
+     "description": "Control tracking query parameters filtering.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Brave Adblock Setting",
+     "parameter": "DefaultBraveAdblockSetting",
+     "type": "Dropdown",
+     "description": "Control adblock behavior.",
+     "options": [
+      "1 - Allow ads",
+      "2 - Block ads",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Brave Fingerprinting V2 Setting",
+     "parameter": "DefaultBraveFingerprintingV2Setting",
+     "type": "Dropdown",
+     "description": "Default Brave fingerprinting protection setting.",
+     "options": [
+      "1 - Disable fingerprinting protection",
+      "3 - Enable fingerprinting protection standard mode",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Brave Https Upgrade Setting",
+     "parameter": "DefaultBraveHttpsUpgradeSetting",
+     "type": "Dropdown",
+     "description": "Control HTTPS upgrade behavior.",
+     "options": [
+      "1 - Allow HTTP",
+      "2 - Require HTTPS",
+      "3 - Prefer HTTPS",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Brave Referrers Setting",
+     "parameter": "DefaultBraveReferrersSetting",
+     "type": "Dropdown",
+     "description": "Control referrer information access for permissive referrer policy.",
+     "options": [
+      "1 - Allow permissive referrer policies (i.e., \"unsafe-url\")",
+      "2 - Cap referrer values to \"strict-origin-when-cross-origin\" policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Brave Remember 1P Storage Setting",
+     "parameter": "DefaultBraveRemember1PStorageSetting",
+     "type": "Dropdown",
+     "description": "Control first-party storage retention behavior.",
+     "options": [
+      "1 - Remember first-party storage data",
+      "2 - Forget first-party storage data",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Email Aliases Enabled",
+     "parameter": "EmailAliasesEnabled",
+     "type": "Dropdown",
+     "description": "Enable Email Aliases.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Psst Enabled",
+     "parameter": "PsstEnabled",
+     "type": "Dropdown",
+     "description": "Enable Privacy Settings Tuning Tool.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

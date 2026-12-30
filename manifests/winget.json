@@ -1,0 +1,312 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - WinGet",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - WinGet - Desktop App Installer 1",
+   "file": "scripts/WinGet/Windows - Computer - WinGet - Desktop App Installer 1.ps1",
+   "scope": "Computer",
+   "app": "WinGet",
+   "description": "Sets WinGet policies for the computer. Topic: Desktop App Installer 1. Settings: Enable Windows Package Manager, Enable Windows Package Manager Settings, Enable Windows Package Manager Experimental Features, Enable Windows Package Manager Local Manifest Files, Enable Windows Package Manager Microsoft Store Source Certificate Validation Bypass, Enable Windows Package Manager Hash Override, Enable Windows Package Manager Local Archive Malware Scan Override, Enable Windows. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4a75c096591f766c1a897cb8af7cc19b297512516b320780c8b3bdcbe1dfa3a5",
+   "variables": [
+    {
+     "name": "Enable Windows Package Manager",
+     "parameter": "EnableWindowsPackageManager",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager. Registry: EnableAppInstaller, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Settings",
+     "parameter": "EnableWindowsPackageManagerSettings",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Settings. Registry: EnableSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Experimental Features",
+     "parameter": "EnableWindowsPackageManagerExperimentalFeatures",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Experimental Features. Registry: EnableExperimentalFeatures, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Local Manifest Files",
+     "parameter": "EnableWindowsPackageManagerLocalManifestFiles",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Local Manifest Files. Registry: EnableLocalManifestFiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Microsoft Store Source Certificate Validation",
+     "parameter": "EnableWindowsPackageManagerMicrosoftStoreSourceCertificateValidation",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Microsoft Store Source Certificate Validation Bypass. Registry: EnableBypassCertificatePinningForMicrosoftStore, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Hash Override",
+     "parameter": "EnableWindowsPackageManagerHashOverride",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Hash Override. Registry: EnableHashOverride, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Local Archive Malware Scan Override",
+     "parameter": "EnableWindowsPackageManagerLocalArchiveMalwareScanOverride",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Local Archive Malware Scan Override. Registry: EnableLocalArchiveMalwareScanOverride, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Default Source",
+     "parameter": "EnableWindowsPackageManagerDefaultSource",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Default Source. Registry: EnableDefaultSource, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Microsoft Store Source",
+     "parameter": "EnableWindowsPackageManagerMicrosoftStoreSource",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Microsoft Store Source. Registry: EnableMicrosoftStoreSource, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Font Source",
+     "parameter": "EnableWindowsPackageManagerFontSource",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Font Source. Registry: EnableFontSource, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set Windows Package Manager Source Auto Update Interval In Minutes",
+     "parameter": "SetWindowsPackageManagerSourceAutoUpdateIntervalInMinutes",
+     "type": "String/Text",
+     "description": "Set Windows Package Manager Source Auto Update Interval In Minutes. Whole number up to 43200. Registry: SourceAutoUpdateInterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable Windows Package Manager Additional Sources",
+     "parameter": "EnableWindowsPackageManagerAdditionalSources",
+     "type": "String/Text",
+     "description": "Enable Windows Package Manager Additional Sources. List, separate entries with a comma. Disable or Not Configured are also possible.",
+     "options": []
+    },
+    {
+     "name": "Enable Windows Package Manager Allowed Sources",
+     "parameter": "EnableWindowsPackageManagerAllowedSources",
+     "type": "String/Text",
+     "description": "Enable Windows Package Manager Allowed Sources. List, separate entries with a comma. Disable or Not Configured are also possible.",
+     "options": []
+    },
+    {
+     "name": "Enable App Installer ms appinstaller protocol",
+     "parameter": "EnableAppInstallerMsAppinstallerProtocol",
+     "type": "Dropdown",
+     "description": "Enable App Installer ms-appinstaller protocol. Registry: EnableMSAppInstallerProtocol, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - WinGet - Desktop App Installer 2",
+   "file": "scripts/WinGet/Windows - Computer - WinGet - Desktop App Installer 2.ps1",
+   "scope": "Computer",
+   "app": "WinGet",
+   "description": "Sets WinGet policies for the computer. Topic: Desktop App Installer 2. Settings: Enable Windows Package Manager command line interfaces, Enable Windows Package Manager Configuration, Enable Windows Package Manager Proxy command line options, Enable MCP Server for Windows Package Manager, Enable Windows Package Manager Configuration Processor Override, Set Windows Package Manager Default Proxy, Enable App Installer Allowed Zones for MSIX Packages, Enable Microsoft. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c22389a8cb8ba80624e6a7bcf49f020678721a4ee6cae0cb082547ec99ce71cc",
+   "variables": [
+    {
+     "name": "Enable Windows Package Manager command line interfaces",
+     "parameter": "EnableWindowsPackageManagerCommandLineInterfaces",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager command line interfaces. Registry: EnableWindowsPackageManagerCommandLineInterfaces, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Configuration",
+     "parameter": "EnableWindowsPackageManagerConfiguration",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Configuration. Registry: EnableWindowsPackageManagerConfiguration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Proxy command line options",
+     "parameter": "EnableWindowsPackageManagerProxyCommandLineOptions",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Proxy command line options. Registry: EnableWindowsPackageManagerProxyCommandLineOptions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable MCP Server for Windows Package Manager",
+     "parameter": "EnableMCPServerForWindowsPackageManager",
+     "type": "Dropdown",
+     "description": "Enable MCP Server for Windows Package Manager. Registry: EnableWindowsPackageManagerMcpServer, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Windows Package Manager Configuration Processor Override",
+     "parameter": "EnableWindowsPackageManagerConfigurationProcessorOverride",
+     "type": "Dropdown",
+     "description": "Enable Windows Package Manager Configuration Processor Override. Registry: EnableWindowsPackageManagerConfigurationProcessorPath, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set Windows Package Manager Default Proxy",
+     "parameter": "SetWindowsPackageManagerDefaultProxy",
+     "type": "String/Text",
+     "description": "Set Windows Package Manager Default Proxy. Text. Registry: DefaultProxy. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackages",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages. Registry: EnableMsixAllowedZones, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages Local Machine",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackagesLocalMachine",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages - Local Machine. Registry: LocalMachine.",
+     "options": [
+      "0 - Block",
+      "1 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages Intranet",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackagesIntranet",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages - Intranet. Registry: Intranet.",
+     "options": [
+      "0 - Block",
+      "1 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages Trusted Sites",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackagesTrustedSites",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages - Trusted Sites. Registry: TrustedSites.",
+     "options": [
+      "0 - Block",
+      "1 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages Internet",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackagesInternet",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages - Internet. Registry: Internet.",
+     "options": [
+      "0 - Block",
+      "1 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable App Installer Allowed Zones for MSIX Packages Untrusted Sites",
+     "parameter": "EnableAppInstallerAllowedZonesForMSIXPackagesUntrustedSites",
+     "type": "Dropdown",
+     "description": "Enable App Installer Allowed Zones for MSIX Packages - Untrusted Sites. Registry: UntrustedSites.",
+     "options": [
+      "0 - Block",
+      "1 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Microsoft SmartScreen checks for MSIX Packages",
+     "parameter": "EnableMicrosoftSmartScreenChecksForMSIXPackages",
+     "type": "Dropdown",
+     "description": "Enable Microsoft SmartScreen checks for MSIX Packages. Registry: EnableMsixSmartScreenCheck, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

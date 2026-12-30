@@ -1,0 +1,1710 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Devolutions",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Devolutions - General 1",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - General 1.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: General 1. Settings: Clear clipboard delay, Clipboard copy method, CyberArk Terminate idle cloud sessions, CyberArk Keep authenticated sessions alive, Diagram shape library mirror, Disable telemetry, Disable assistant related features, Hide Devolutions Send tool, Disable diagram shape library download, Disable feedback prompts, Disable launch at startup, Disable license expiration message, Disable mouse jiggler,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a4fc033aac1e3391a5de72fbadf88e0edbac9f220f36b557b3f9af9062708e1f",
+   "variables": [
+    {
+     "name": "Clear clipboard delay",
+     "parameter": "ClearClipboardDelay",
+     "type": "String/Text",
+     "description": "Clear clipboard delay. Whole number up to 300. Registry: ClearClipboardDelay. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Clipboard copy method",
+     "parameter": "ClipboardCopyMethod",
+     "type": "String/Text",
+     "description": "Clipboard copy method. Whole number up to 20000. Registry: ClipboardCopyMethod. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "CyberArk Terminate idle cloud sessions",
+     "parameter": "CyberArkTerminateIdleCloudSessions",
+     "type": "String/Text",
+     "description": "CyberArk Terminate idle cloud sessions. Whole number up to 20000. Registry: CyberArkEnforceIdleSession. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "CyberArk Keep authenticated sessions alive",
+     "parameter": "CyberArkKeepAuthenticatedSessionsAlive",
+     "type": "String/Text",
+     "description": "CyberArk Keep authenticated sessions alive. Whole number up to 20000. Registry: CyberArkKeepAuthenticatedSessionsAlive. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Diagram shape library mirror",
+     "parameter": "DiagramShapeLibraryMirror",
+     "type": "String/Text",
+     "description": "Diagram shape library mirror. Text. Registry: DiagramShapeLibraryMirror. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable telemetry",
+     "parameter": "DisableTelemetry",
+     "type": "Dropdown",
+     "description": "Disable telemetry. Registry: DisableAnalytics, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable assistant related features",
+     "parameter": "DisableAssistantRelatedFeatures",
+     "type": "Dropdown",
+     "description": "Disable assistant related features. Registry: DisableAssistantRelatedFeatures, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Devolutions Send tool",
+     "parameter": "HideDevolutionsSendTool",
+     "type": "Dropdown",
+     "description": "Hide Devolutions Send tool. Registry: DisableDevolutionsSendTool, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable diagram shape library download",
+     "parameter": "DisableDiagramShapeLibraryDownload",
+     "type": "Dropdown",
+     "description": "Disable diagram shape library download. Registry: DisableDiagramShapeLibraryDownload, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable feedback prompts",
+     "parameter": "DisableFeedbackPrompts",
+     "type": "Dropdown",
+     "description": "Disable feedback prompts. Registry: DisableFeedbackPrompts, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable launch at startup",
+     "parameter": "DisableLaunchAtStartup",
+     "type": "Dropdown",
+     "description": "Disable launch at startup. Registry: DisableLaunchAtStartup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable license expiration message",
+     "parameter": "DisableLicenseExpirationMessage",
+     "type": "Dropdown",
+     "description": "Disable license expiration message. Registry: DisableLicenseExpirationMessage, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable mouse jiggler",
+     "parameter": "DisableMouseJiggler",
+     "type": "Dropdown",
+     "description": "Disable mouse jiggler. Registry: DisableMouseJiggler, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable network scan",
+     "parameter": "DisableNetworkScan",
+     "type": "Dropdown",
+     "description": "Disable network scan. Registry: DisableNetworkScan, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable update",
+     "parameter": "DisableUpdate",
+     "type": "Dropdown",
+     "description": "Disable update. Registry: DisableUpdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable usage statistics",
+     "parameter": "DisableUsageStatistics",
+     "type": "Dropdown",
+     "description": "Disable usage statistics. Registry: DisableUsageStatistics, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - General 2",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - General 2.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: General 2. Settings: Enforce auto-update frequency, Enforce auto-update release channel, Force clear cache on close (MSEdge), Force current configuration loading, Force default configuration loading, Force system proxy, Force user specific settings migration, Hide browse host button, Hide what's new page, No internet connection, Quick connect confirmation prompt handling, Restrict to Devolutions Server workspace,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c01161f91b6d73845c0d3df56c7739b979bf32dc15f697f1a85835cf3afcb768",
+   "variables": [
+    {
+     "name": "Enforce auto update frequency",
+     "parameter": "EnforceAutoUpdateFrequency",
+     "type": "String/Text",
+     "description": "Enforce auto-update frequency. Whole number up to 20000. Registry: EnforceAutoUpdateFrequency. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enforce auto update release channel",
+     "parameter": "EnforceAutoUpdateReleaseChannel",
+     "type": "String/Text",
+     "description": "Enforce auto-update release channel. Whole number up to 20000. Registry: EnforceAutoUpdateReleaseChannel. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Force clear cache on close MSEdge",
+     "parameter": "ForceClearCacheOnCloseMSEdge",
+     "type": "Dropdown",
+     "description": "Force clear cache on close (MSEdge). Registry: ForceClearCacheOnCloseMSEdge, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force current configuration loading",
+     "parameter": "ForceCurrentConfigurationLoading",
+     "type": "Dropdown",
+     "description": "Force current configuration loading. Registry: ForceCurrentConfigurationLoading, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force default configuration loading",
+     "parameter": "ForceDefaultConfigurationLoading",
+     "type": "Dropdown",
+     "description": "Force default configuration loading. Registry: ForceDefaultConfigurationLoading, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force system proxy",
+     "parameter": "ForceSystemProxy",
+     "type": "Dropdown",
+     "description": "Force system proxy. Registry: ForceSystemProxy, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force user specific settings migration",
+     "parameter": "ForceUserSpecificSettingsMigration",
+     "type": "Dropdown",
+     "description": "Force user specific settings migration. Registry: ForceUserSpecificSettingsMigration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide browse host button",
+     "parameter": "HideBrowseHostButton",
+     "type": "Dropdown",
+     "description": "Hide browse host button. Registry: HideBrowseHostButton, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide whats new page",
+     "parameter": "HideWhatsNewPage",
+     "type": "Dropdown",
+     "description": "Hide what's new page. Registry: HideWhatsNewPage, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "No internet connection",
+     "parameter": "NoInternetConnection",
+     "type": "Dropdown",
+     "description": "No internet connection. Registry: NoInternetConnection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick connect confirmation prompt handling",
+     "parameter": "QuickConnectConfirmationPromptHandling",
+     "type": "String/Text",
+     "description": "Quick connect confirmation prompt handling. Whole number up to 20000. Registry: QuickConnectConfirmationPromptHandling. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Restrict to Devolutions Server workspace",
+     "parameter": "RestrictToDevolutionsServerWorkspace",
+     "type": "Dropdown",
+     "description": "Restrict to Devolutions Server workspace. Registry: RestrictToDVLSDataSource, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict to Devolutions Cloud workspace",
+     "parameter": "RestrictToDevolutionsCloudWorkspace",
+     "type": "Dropdown",
+     "description": "Restrict to Devolutions Cloud workspace. Registry: RestrictToHubBusinessDataSource, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Folder Details as Selected",
+     "parameter": "ShowFolderDetailsAsSelected",
+     "type": "String/Text",
+     "description": "Show Folder Details as Selected. Whole number up to 20000. Registry: ShowFolderDetailsAsSelected. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "SQLite default location",
+     "parameter": "SQLiteDefaultLocation",
+     "type": "String/Text",
+     "description": "SQLite default location. Text. Registry: SQLiteDefaultLocation. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - Security 1",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - Security 1.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: Security 1. Settings: Allow always available offline vaults, Allow Desktop Extension installation, Allow sync all vaults (background), Always prompt for passphrase, Application 2FA mode, Apply forced password template in password generator tool, Check for server certificate revocation, Credential prompt domain field, Disable caching, Disable CyberArk password retrieval, Disable system vault in user vault, Disable. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b55619237ad04073c6098ed8322a4dcdaae366a1ea8c9ba6d490b53ddf221191",
+   "variables": [
+    {
+     "name": "Allow always available offline vaults",
+     "parameter": "AllowAlwaysAvailableOfflineVaults",
+     "type": "String/Text",
+     "description": "Allow always available offline vaults. Whole number up to 2. Registry: AllowAlwaysAvailableOfflineVaults. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allow Desktop Extension installation",
+     "parameter": "AllowDesktopExtensionInstallation",
+     "type": "String/Text",
+     "description": "Allow Desktop Extension installation. Whole number up to 2. Registry: AllowDesktopExtensionInstall. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allow sync all vaults background",
+     "parameter": "AllowSyncAllVaultsBackground",
+     "type": "String/Text",
+     "description": "Allow sync all vaults (background). Whole number up to 20000. Registry: AllowSyncAllVaultsBackground. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Always prompt for passphrase",
+     "parameter": "AlwaysPromptForPassphrase",
+     "type": "Dropdown",
+     "description": "Always prompt for passphrase. Registry: AlwaysPromptForPassphrase, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Application 2FA mode",
+     "parameter": "Application2FAMode",
+     "type": "String/Text",
+     "description": "Application 2FA mode. Whole number up to 20000. Registry: Application2FAMode. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Apply forced password template in password generator tool",
+     "parameter": "ApplyForcedPasswordTemplateInPasswordGeneratorTool",
+     "type": "Dropdown",
+     "description": "Apply forced password template in password generator tool. Registry: ApplyForcedPasswordTemplateInPasswordGeneratorTool, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check for server certificate revocation",
+     "parameter": "CheckForServerCertificateRevocation",
+     "type": "String/Text",
+     "description": "Check for server certificate revocation. Whole number up to 20000. Registry: CheckForServerCertificateRevocation. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Credential prompt domain field",
+     "parameter": "CredentialPromptDomainField",
+     "type": "String/Text",
+     "description": "Credential prompt domain field. Whole number up to 3. Registry: CredentialPromptDomainField. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable caching",
+     "parameter": "DisableCaching",
+     "type": "Dropdown",
+     "description": "Disable caching. Registry: DisableCaching, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable CyberArk password retrieval",
+     "parameter": "DisableCyberArkPasswordRetrieval",
+     "type": "Dropdown",
+     "description": "Disable CyberArk password retrieval. Registry: DisableCyberArkPasswordRetrieval, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable system vault in user vault",
+     "parameter": "DisableSystemVaultInUserVault",
+     "type": "Dropdown",
+     "description": "Disable system vault in user vault. Registry: DisableGlobalVaultInUserVault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable mask password in view password",
+     "parameter": "DisableMaskPasswordInViewPassword",
+     "type": "Dropdown",
+     "description": "Disable mask password in view password. Registry: DisableMaskPasswordInViewPassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable MCP server",
+     "parameter": "DisableMCPServer",
+     "type": "Dropdown",
+     "description": "Disable MCP server. Registry: DisableMCPServer, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable my account settings",
+     "parameter": "DisableMyAccountSettings",
+     "type": "Dropdown",
+     "description": "Disable my account settings. Registry: DisableMyAccountSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable my personal credentials",
+     "parameter": "DisableMyPersonalCredentials",
+     "type": "Dropdown",
+     "description": "Disable my personal credentials. Registry: DisableMyPersonalCredentials, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable my SSH private key",
+     "parameter": "DisableMySSHPrivateKey",
+     "type": "Dropdown",
+     "description": "Disable my SSH private key. Registry: DisableMyPersonalPrivateKey, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable my privileged account",
+     "parameter": "DisableMyPrivilegedAccount",
+     "type": "Dropdown",
+     "description": "Disable my privileged account. Registry: DisableMyPrivilegedAccount, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - Security 2",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - Security 2.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: Security 2. Settings: Disable offline, Disable password generator, Disable password history, Disable password saving in Tools, Disable password saving in user specific settings, Disable password saving in vaults, Disable quick connect, Disable RDP hard drives specific settings, Disable read/write offline, Disable user vault export, Disable website credential auto-fill after delay, Force application MFA, Force close. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3070c0780be7f8d16387b09a0f2425d588eadb49112cd2892abaed115824090c",
+   "variables": [
+    {
+     "name": "Disable offline",
+     "parameter": "DisableOffline",
+     "type": "Dropdown",
+     "description": "Disable offline. Registry: DisableOffline, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password generator",
+     "parameter": "DisablePasswordGenerator",
+     "type": "Dropdown",
+     "description": "Disable password generator. Registry: DisablePasswordGenerator, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password history",
+     "parameter": "DisablePasswordHistory",
+     "type": "Dropdown",
+     "description": "Disable password history. Registry: DisablePasswordHistory, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password saving in Tools",
+     "parameter": "DisablePasswordSavingInTools",
+     "type": "Dropdown",
+     "description": "Disable password saving in Tools. Registry: DisablePasswordSavingInTools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password saving in user specific settings",
+     "parameter": "DisablePasswordSavingInUserSpecificSettings",
+     "type": "Dropdown",
+     "description": "Disable password saving in user specific settings. Registry: DisablePasswordSavingInUserSpecificSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password saving in vaults",
+     "parameter": "DisablePasswordSavingInVaults",
+     "type": "Dropdown",
+     "description": "Disable password saving in vaults. Registry: DisablePasswordSavingInVaults, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable quick connect",
+     "parameter": "DisableQuickConnect",
+     "type": "Dropdown",
+     "description": "Disable quick connect. Registry: DisableQuickConnect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable RDP hard drives specific settings",
+     "parameter": "DisableRDPHardDrivesSpecificSettings",
+     "type": "Dropdown",
+     "description": "Disable RDP hard drives specific settings. Registry: DisableRDPHardDrivesSpecificSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable read write offline",
+     "parameter": "DisableReadWriteOffline",
+     "type": "Dropdown",
+     "description": "Disable read/write offline. Registry: DisableReadWriteOffline, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user vault export",
+     "parameter": "DisableUserVaultExport",
+     "type": "Dropdown",
+     "description": "Disable user vault export. Registry: DisableUserVaultExport, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable website credential auto fill after delay",
+     "parameter": "DisableWebsiteCredentialAutoFillAfterDelay",
+     "type": "Dropdown",
+     "description": "Disable website credential auto-fill after delay. Registry: DisableWebsiteCredentialAutoFillAfterDelay, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force application MFA",
+     "parameter": "ForceApplicationMFA",
+     "type": "Dropdown",
+     "description": "Force application MFA. Registry: ForceApplicationMFA, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force close on idle",
+     "parameter": "ForceCloseOnIdle",
+     "type": "String/Text",
+     "description": "Force close on idle. Whole number up to 20000. Registry: ForceCloseOnIdle. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Force Devolutions Send region",
+     "parameter": "ForceDevolutionsSendRegion",
+     "type": "String/Text",
+     "description": "Force Devolutions Send region. Whole number up to 2. Registry: ForceDevolutionsSendRegion. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Force enable DPAPI cryptography on local files",
+     "parameter": "ForceEnableDPAPICryptographyOnLocalFiles",
+     "type": "Dropdown",
+     "description": "Force enable DPAPI cryptography on local files. Registry: ForceEnableDPAPICryptographyOnLocalFiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force hide password for administrators",
+     "parameter": "ForceHidePasswordForAdministrators",
+     "type": "Dropdown",
+     "description": "Force hide password for administrators. Registry: ForceHidePasswordForAdministrators, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force application password",
+     "parameter": "ForceApplicationPassword",
+     "type": "Dropdown",
+     "description": "Force application password. Registry: ForceLocalApplicationPassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - Security 3",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - Security 3.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: Security 3. Settings: Force local my account settings, Force lock on idle, Force lock on minimize, Force lock on standby, Force lock on Windows lock, Force login, Force Enhanced security for Offline mode, Force secure desktop, Force Windows credentials and currently logged on username and domain, Force Windows Hello, Hide port in RDP, Ignore application certificate errors, LastPass 2FA mode, Protect data from. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a97306e4bbf740baa52d993447d09fb0bf48c122a8559d9b5d630c548be69342",
+   "variables": [
+    {
+     "name": "Force local my account settings",
+     "parameter": "ForceLocalMyAccountSettings",
+     "type": "Dropdown",
+     "description": "Force local my account settings. Registry: ForceLocalMyAccountSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force lock on idle",
+     "parameter": "ForceLockOnIdle",
+     "type": "String/Text",
+     "description": "Force lock on idle. Whole number up to 20000. Registry: ForceLockOnIdle. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Force lock on minimize",
+     "parameter": "ForceLockOnMinimize",
+     "type": "Dropdown",
+     "description": "Force lock on minimize. Registry: ForceLockOnMinimize, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force lock on standby",
+     "parameter": "ForceLockOnStandby",
+     "type": "Dropdown",
+     "description": "Force lock on standby. Registry: ForceLockOnStandby, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force lock on Windows lock",
+     "parameter": "ForceLockOnWindowsLock",
+     "type": "Dropdown",
+     "description": "Force lock on Windows lock. Registry: ForceLockOnWindowsLock, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force login",
+     "parameter": "ForceLogin",
+     "type": "Dropdown",
+     "description": "Force login. Registry: ForceLogin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Enhanced security for Offline mode",
+     "parameter": "ForceEnhancedSecurityForOfflineMode",
+     "type": "Dropdown",
+     "description": "Force Enhanced security for Offline mode. Registry: ForceOfflineModeEnhancedSecurity, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force secure desktop",
+     "parameter": "ForceSecureDesktop",
+     "type": "Dropdown",
+     "description": "Force secure desktop. Registry: ForceSecureDesktop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Windows credentials and currently logged on username and domain",
+     "parameter": "ForceWindowsCredentialsAndCurrentlyLoggedOnUsernameAndDomain",
+     "type": "Dropdown",
+     "description": "Force Windows credentials and currently logged on username and domain. Registry: ForceWindowsCredentialsAndCurrentlyLoggedOnUsernameAndDomain, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Windows Hello",
+     "parameter": "ForceWindowsHello",
+     "type": "Dropdown",
+     "description": "Force Windows Hello. Registry: ForceWindowsHello, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide port in RDP",
+     "parameter": "HidePortInRDP",
+     "type": "Dropdown",
+     "description": "Hide port in RDP. Registry: HidePortInRDP, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ignore application certificate errors",
+     "parameter": "IgnoreApplicationCertificateErrors",
+     "type": "Dropdown",
+     "description": "Ignore application certificate errors. Registry: IgnoreApplicationCertificateErrors, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "LastPass 2FA mode",
+     "parameter": "LastPass2FAMode",
+     "type": "String/Text",
+     "description": "LastPass 2FA mode. Whole number up to 20000. Registry: LastPass2FAMode. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Protect data from screen capture",
+     "parameter": "ProtectDataFromScreenCapture",
+     "type": "String/Text",
+     "description": "Protect data from screen capture. Whole number up to 20000. Registry: ProtectDataFromScreenCapture. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Session events execution",
+     "parameter": "SessionEventsExecution",
+     "type": "String/Text",
+     "description": "Session events execution. Whole number up to 20000. Registry: SessionEventsExecution. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - Sessions 1",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - Sessions 1.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: Sessions 1. Settings: Confirm sessions open on count greater than, Default PowerShell version, Disable add-on entries, Disable add-on manager, Disable custom image, Disable custom server roles, Disable execute scripts via terminal, Disable export vault menus, Disable import in user vault, Disable local drive sharing, Disable RDP gateway edition in entry, Disable reveal password, Disable session recording. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9d51560ccc174f09f8439276d03ac4885e17304136afc5a8a9ec85d8aa220d07",
+   "variables": [
+    {
+     "name": "Confirm sessions open on count greater than",
+     "parameter": "ConfirmSessionsOpenOnCountGreaterThan",
+     "type": "String/Text",
+     "description": "Confirm sessions open on count greater than. Whole number up to 20000. Registry: ConfirmSessionsOpenOnCountGreaterThan. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default PowerShell version",
+     "parameter": "DefaultPowerShellVersion",
+     "type": "String/Text",
+     "description": "Default PowerShell version. Whole number up to 20000. Registry: DefaultPowerShellVersion. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable add on entries",
+     "parameter": "DisableAddOnEntries",
+     "type": "Dropdown",
+     "description": "Disable add-on entries. Registry: DisableAddOnEntries, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable add on manager",
+     "parameter": "DisableAddOnManager",
+     "type": "Dropdown",
+     "description": "Disable add-on manager. Registry: DisableAddOnManager, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable custom image",
+     "parameter": "DisableCustomImage",
+     "type": "Dropdown",
+     "description": "Disable custom image. Registry: DisableCustomImage, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable custom server roles",
+     "parameter": "DisableCustomServerRoles",
+     "type": "Dropdown",
+     "description": "Disable custom server roles. Registry: DisableCustomServerRoles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable execute scripts via terminal",
+     "parameter": "DisableExecuteScriptsViaTerminal",
+     "type": "Dropdown",
+     "description": "Disable execute scripts via terminal. Registry: DisableExecuteScriptsViaTerminal, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable export vault menus",
+     "parameter": "DisableExportVaultMenus",
+     "type": "Dropdown",
+     "description": "Disable export vault menus. Registry: DisableExportVaultMenus, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable import in user vault",
+     "parameter": "DisableImportInUserVault",
+     "type": "Dropdown",
+     "description": "Disable import in user vault. Registry: DisableImportInPrivateVault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable local drive sharing",
+     "parameter": "DisableLocalDriveSharing",
+     "type": "Dropdown",
+     "description": "Disable local drive sharing. Registry: DisableLocalDriveSharing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable RDP gateway edition in entry",
+     "parameter": "DisableRDPGatewayEditionInEntry",
+     "type": "Dropdown",
+     "description": "Disable RDP gateway edition in entry. Registry: DisableRDPGatewayEditionInEntry, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable reveal password",
+     "parameter": "DisableRevealPassword",
+     "type": "Dropdown",
+     "description": "Disable reveal password. Registry: DisableRevealPassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable session recording",
+     "parameter": "DisableSessionRecording",
+     "type": "Dropdown",
+     "description": "Disable session recording. Registry: DisableSessionRecording, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - Sessions 2",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - Sessions 2.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: Sessions 2. Settings: Disable Kerberos certificate logon for smart cards, Enable connection after expiration, Enable PowerShell remote console hooking, Enable RDP hooking, Force refresh before copy from entry, Force refresh before edit entry, Force refresh before execute entry, Force refresh before view password, Limit entries launched in a single action, Non-modal edit, Only allow credentials in user vault, RDP. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a77550bcae0c53634c3937c1274501fcfd1dc7621ae571ee0a55bbef1304906f",
+   "variables": [
+    {
+     "name": "Disable Kerberos certificate logon for smart cards",
+     "parameter": "DisableKerberosCertificateLogonForSmartCards",
+     "type": "Dropdown",
+     "description": "Disable Kerberos certificate logon for smart cards. Registry: DisableSmartCardKerbCertificateLogon, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable connection after expiration",
+     "parameter": "EnableConnectionAfterExpiration",
+     "type": "Dropdown",
+     "description": "Enable connection after expiration. Registry: EnableConnectionAfterExpiration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable PowerShell remote console hooking",
+     "parameter": "EnablePowerShellRemoteConsoleHooking",
+     "type": "Dropdown",
+     "description": "Enable PowerShell remote console hooking. Registry: EnablePowerShellRemoteConsoleHooking, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable RDP hooking",
+     "parameter": "EnableRDPHooking",
+     "type": "Dropdown",
+     "description": "Enable RDP hooking. Registry: EnableRDPHooking, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force refresh before copy from entry",
+     "parameter": "ForceRefreshBeforeCopyFromEntry",
+     "type": "Dropdown",
+     "description": "Force refresh before copy from entry. Registry: ForceRefreshBeforeCopyFromEntry, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force refresh before edit entry",
+     "parameter": "ForceRefreshBeforeEditEntry",
+     "type": "Dropdown",
+     "description": "Force refresh before edit entry. Registry: ForceRefreshBeforeEditEntry, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force refresh before execute entry",
+     "parameter": "ForceRefreshBeforeExecuteEntry",
+     "type": "Dropdown",
+     "description": "Force refresh before execute entry. Registry: ForceRefreshBeforeExecuteEntry, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force refresh before view password",
+     "parameter": "ForceRefreshBeforeViewPassword",
+     "type": "Dropdown",
+     "description": "Force refresh before view password. Registry: ForceRefreshBeforeViewPassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Limit entries launched in a single action",
+     "parameter": "LimitEntriesLaunchedInASingleAction",
+     "type": "String/Text",
+     "description": "Limit entries launched in a single action. Whole number up to 20000. Registry: LimitEntriesLaunchedInASingleAction. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Non modal edit",
+     "parameter": "NonModalEdit",
+     "type": "String/Text",
+     "description": "Non-modal edit. Whole number up to 2. Registry: NonModalEdit. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Only allow credentials in user vault",
+     "parameter": "OnlyAllowCredentialsInUserVault",
+     "type": "Dropdown",
+     "description": "Only allow credentials in user vault. Registry: OnlyAllowCredentialsInPrivateVault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "RDP logoff when disconnecting",
+     "parameter": "RDPLogoffWhenDisconnecting",
+     "type": "String/Text",
+     "description": "RDP logoff when disconnecting. Whole number up to 20000. Registry: RDPLogOffWhenDisconnecting. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - User Interface 1",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - User Interface 1.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: User Interface 1. Settings: Dashboard Auto Focus Item on Tab Select, Dashboard Auto Focus Tab on Item Select, Dashboard hide all asset panels, Dashboard hide all attachments panels, Dashboard hide all automation panels, Dashboard hide all documentation panels, Dashboard hide all entries panels, Dashboard hide all log panels, Dashboard hide all tools panels, Dashboard hide all management tools panels, Dashboard hide all. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8bf7d9361aa529b95ff4a648168a6d23cf7e7423969d09607743147804dedf01",
+   "variables": [
+    {
+     "name": "Dashboard Auto Focus Item on Tab Select",
+     "parameter": "DashboardAutoFocusItemOnTabSelect",
+     "type": "String/Text",
+     "description": "Dashboard Auto Focus Item on Tab Select. Whole number up to 20000. Registry: DashboardAutoFocusItemOnTabSelect. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Dashboard Auto Focus Tab on Item Select",
+     "parameter": "DashboardAutoFocusTabOnItemSelect",
+     "type": "String/Text",
+     "description": "Dashboard Auto Focus Tab on Item Select. Whole number up to 20000. Registry: DashboardAutoFocusTabOnItemSelect. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Dashboard hide all asset panels",
+     "parameter": "DashboardHideAllAssetPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all asset panels. Registry: DashboardHideAllAssetPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all attachments panels",
+     "parameter": "DashboardHideAllAttachmentsPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all attachments panels. Registry: DashboardHideAllAttachmentsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all automation panels",
+     "parameter": "DashboardHideAllAutomationPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all automation panels. Registry: DashboardHideAllAutomationPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all documentation panels",
+     "parameter": "DashboardHideAllDocumentationPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all documentation panels. Registry: DashboardHideAllDocumentationPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all entries panels",
+     "parameter": "DashboardHideAllEntriesPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all entries panels. Registry: DashboardHideAllEntriesPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all log panels",
+     "parameter": "DashboardHideAllLogPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all log panels. Registry: DashboardHideAllLogsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all tools panels",
+     "parameter": "DashboardHideAllToolsPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all tools panels. Registry: DashboardHideAllMacroScriptToolsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all management tools panels",
+     "parameter": "DashboardHideAllManagementToolsPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all management tools panels. Registry: DashboardHideAllManagementToolsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all overview panels",
+     "parameter": "DashboardHideAllOverviewPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all overview panels. Registry: DashboardHideAllOverviewPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all password list panels",
+     "parameter": "DashboardHideAllPasswordListPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all password list panels. Registry: DashboardHideAllPasswordListPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all permissions panels",
+     "parameter": "DashboardHideAllPermissionsPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all permissions panels. Registry: DashboardHideAllPermissionsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all recordings panels",
+     "parameter": "DashboardHideAllRecordingsPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all recordings panels. Registry: DashboardHideAllRecordingsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all referenced by panels",
+     "parameter": "DashboardHideAllReferencedByPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all referenced by panels. Registry: DashboardHideAllReferencedByPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all sub entries panels",
+     "parameter": "DashboardHideAllSubEntriesPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all sub entries panels. Registry: DashboardHideAllSubConnectionsPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all summary panels",
+     "parameter": "DashboardHideAllSummaryPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all summary panels. Registry: DashboardHideAllSummaryPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dashboard hide all task panels",
+     "parameter": "DashboardHideAllTaskPanels",
+     "type": "Dropdown",
+     "description": "Dashboard hide all task panels. Registry: DashboardHideAllTaskPanels, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - User Interface 2",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - User Interface 2.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: User Interface 2. Settings: Default navigation pane tab, Disable about, Disable application tools, Disable auto-focus dashboard, Disable drag and drop, Disable file workspaces, Disable file options, Disable file transfer for SSH, Disable help, Disable import/export options, Disable in-app upselling, Disable onboarding, Disable online account, Disable open with parameters, Disable quick start, Disable reveal password in. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "adbfa80b78248ac773a17234f57544a77bc54d3bf245e7e64716d30560f13090",
+   "variables": [
+    {
+     "name": "Default navigation pane tab",
+     "parameter": "DefaultNavigationPaneTab",
+     "type": "String/Text",
+     "description": "Default navigation pane tab. Whole number up to 20000. Registry: DefaultNavigationPaneTab. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable about",
+     "parameter": "DisableAbout",
+     "type": "Dropdown",
+     "description": "Disable about. Registry: DisableAbout, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable application tools",
+     "parameter": "DisableApplicationTools",
+     "type": "Dropdown",
+     "description": "Disable application tools. Registry: DisableApplicationTools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable auto focus dashboard",
+     "parameter": "DisableAutoFocusDashboard",
+     "type": "Dropdown",
+     "description": "Disable auto-focus dashboard. Registry: DisableAutoFocusDashboard, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable drag and drop",
+     "parameter": "DisableDragAndDrop",
+     "type": "Dropdown",
+     "description": "Disable drag and drop. Registry: DisableDragAndDrop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable file workspaces",
+     "parameter": "DisableFileWorkspaces",
+     "type": "Dropdown",
+     "description": "Disable file workspaces. Registry: DisableFileDataSources, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable file options",
+     "parameter": "DisableFileOptions",
+     "type": "Dropdown",
+     "description": "Disable file options. Registry: DisableFileOptions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable file transfer for SSH",
+     "parameter": "DisableFileTransferForSSH",
+     "type": "Dropdown",
+     "description": "Disable file transfer for SSH. Registry: DisableFileTransferForSSH, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable help",
+     "parameter": "DisableHelp",
+     "type": "Dropdown",
+     "description": "Disable help. Registry: DisableHelp, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable import export options",
+     "parameter": "DisableImportExportOptions",
+     "type": "Dropdown",
+     "description": "Disable import/export options. Registry: DisableImportExportOptions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable in app upselling",
+     "parameter": "DisableInAppUpselling",
+     "type": "Dropdown",
+     "description": "Disable in-app upselling. Registry: DisableInAppUpselling, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable onboarding",
+     "parameter": "DisableOnboarding",
+     "type": "Dropdown",
+     "description": "Disable onboarding. Registry: DisableOnboarding, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable online account",
+     "parameter": "DisableOnlineAccount",
+     "type": "Dropdown",
+     "description": "Disable online account. Registry: DisableOnlineAccount, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable open with parameters",
+     "parameter": "DisableOpenWithParameters",
+     "type": "Dropdown",
+     "description": "Disable open with parameters. Registry: DisableOpenWithParameters, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable quick start",
+     "parameter": "DisableQuickStart",
+     "type": "Dropdown",
+     "description": "Disable quick start. Registry: DisableQuickStart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable reveal password in my account settings",
+     "parameter": "DisableRevealPasswordInMyAccountSettings",
+     "type": "Dropdown",
+     "description": "Disable reveal password in my account settings. Registry: DisableRevealPasswordInMyAccountSettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable send error report dialog",
+     "parameter": "DisableSendErrorReportDialog",
+     "type": "Dropdown",
+     "description": "Disable send error report dialog. Registry: DisableSendErrorReportDialog, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable send message in dashboard",
+     "parameter": "DisableSendMessageInDashboard",
+     "type": "Dropdown",
+     "description": "Disable send message in dashboard. Registry: DisableSendMessageInDashboard, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Devolutions - User Interface 3",
+   "file": "scripts/Devolutions/Windows - Computer - Devolutions - User Interface 3.ps1",
+   "scope": "Computer",
+   "app": "Devolutions",
+   "description": "Sets Devolutions policies for the computer. Topic: User Interface 3. Settings: Disable tools Chocolatey console, Disable tools extension manager, Disable tools local RDP RemoteApp manager, Disable tools menu, Disable tools open new Remote Desktop, Disable tools Powershell RDM cmdlet, Disable tools Winget console, Disable top pane, Force tree view collapse at launch, Hide Copy YubiKey, Hide dashboard, Hide Devolutions contact support features, Hide navigation pane, Lock. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f15dfb59e7b0d0afa59add6438f1d36d0ff6fd6cba9080e665fdad141d9a529a",
+   "variables": [
+    {
+     "name": "Disable tools Chocolatey console",
+     "parameter": "DisableToolsChocolateyConsole",
+     "type": "Dropdown",
+     "description": "Disable tools Chocolatey console. Registry: DisableToolsChocolateyConsole, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools extension manager",
+     "parameter": "DisableToolsExtensionManager",
+     "type": "Dropdown",
+     "description": "Disable tools extension manager. Registry: DisableToolsExtensionManager, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools local RDP RemoteApp manager",
+     "parameter": "DisableToolsLocalRDPRemoteAppManager",
+     "type": "Dropdown",
+     "description": "Disable tools local RDP RemoteApp manager. Registry: DisableToolsLocalRDPRemoteAppManager, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools menu",
+     "parameter": "DisableToolsMenu",
+     "type": "Dropdown",
+     "description": "Disable tools menu. Registry: DisableToolsMenu, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools open new Remote Desktop",
+     "parameter": "DisableToolsOpenNewRemoteDesktop",
+     "type": "Dropdown",
+     "description": "Disable tools open new Remote Desktop. Registry: DisableToolsOpenNewRemoteDesktop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools Powershell RDM cmdlet",
+     "parameter": "DisableToolsPowershellRDMCmdlet",
+     "type": "Dropdown",
+     "description": "Disable tools Powershell RDM cmdlet. Registry: DisableToolsPowershellRDMCmdlet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable tools Winget console",
+     "parameter": "DisableToolsWingetConsole",
+     "type": "Dropdown",
+     "description": "Disable tools Winget console. Registry: DisableToolsWingetConsole, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable top pane",
+     "parameter": "DisableTopPane",
+     "type": "Dropdown",
+     "description": "Disable top pane. Registry: DisableTopPane, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force tree view collapse at launch",
+     "parameter": "ForceTreeViewCollapseAtLaunch",
+     "type": "Dropdown",
+     "description": "Force tree view collapse at launch. Registry: ForceTreeViewCollapseAtLaunch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Copy YubiKey",
+     "parameter": "HideCopyYubiKey",
+     "type": "Dropdown",
+     "description": "Hide Copy YubiKey. Registry: HideCopyYubiKey, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide dashboard",
+     "parameter": "HideDashboard",
+     "type": "Dropdown",
+     "description": "Hide dashboard. Registry: HideDashboard, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Devolutions contact support features",
+     "parameter": "HideDevolutionsContactSupportFeatures",
+     "type": "Dropdown",
+     "description": "Hide Devolutions contact support features. Registry: HideDevolutionsContactSupportFeatures, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide navigation pane",
+     "parameter": "HideNavigationPane",
+     "type": "Dropdown",
+     "description": "Hide navigation pane. Registry: HideNavigationPane, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Lock navigation pane",
+     "parameter": "LockNavigationPane",
+     "type": "Dropdown",
+     "description": "Lock navigation pane. Registry: LockNavigationPane, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restricted action display",
+     "parameter": "RestrictedActionDisplay",
+     "type": "String/Text",
+     "description": "Restricted action display. Whole number up to 2. Registry: RestrictedActionDisplay. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Restricted setting display",
+     "parameter": "RestrictedSettingDisplay",
+     "type": "String/Text",
+     "description": "Restricted setting display. Whole number up to 2. Registry: RestrictedSettingDisplay. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

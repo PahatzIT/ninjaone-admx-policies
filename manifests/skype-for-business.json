@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Skype for Business",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Skype for Business - General",
+   "file": "scripts/Skype for Business/Windows - Computer - Skype for Business - General.ps1",
+   "scope": "Computer",
+   "app": "Skype for Business",
+   "description": "Sets Skype for Business policies for the computer. Topic: General. Settings: Specify server, Configure SIP security mode, Configure SIP compression mode, Prevent users from running Microsoft Lync, Allow storage of user passwords, Require logon credentials, Disable HTTP fallback for SIP connection, Disable server version check, Additional server versions supported, Enable using BITS to download Address Book Service files, Disable automatic upload of sign-in failure. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7677824398e77e37b32c26bece9d12e9d12158adbe60ab804581557275182128",
+   "variables": [
+    {
+     "name": "Specify server",
+     "parameter": "SpecifyServer",
+     "type": "Dropdown",
+     "description": "Specify server. Registry: configurationmode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify server DNS name of the internal server",
+     "parameter": "SpecifyServerDNSNameOfTheInternalServer",
+     "type": "String/Text",
+     "description": "Specify server - DNS name of the internal server. Text. Registry: serveraddressinternal. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify server DNS name of the external server",
+     "parameter": "SpecifyServerDNSNameOfTheExternalServer",
+     "type": "String/Text",
+     "description": "Specify server - DNS name of the external server. Text. Registry: serveraddressexternal. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure SIP security mode",
+     "parameter": "ConfigureSIPSecurityMode",
+     "type": "Dropdown",
+     "description": "Configure SIP security mode. Registry: enablesiphighsecuritymode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure SIP compression mode",
+     "parameter": "ConfigureSIPCompressionMode",
+     "type": "Dropdown",
+     "description": "Configure SIP compression mode. Registry: sipcompression.",
+     "options": [
+      "0 - Always disabled",
+      "1 - Always enabled",
+      "2 - Based on adaptor speed (default)",
+      "3 - Based on ping round-trip time",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users from running Microsoft Lync",
+     "parameter": "PreventUsersFromRunningMicrosoftLync",
+     "type": "Dropdown",
+     "description": "Prevent users from running Microsoft Lync. Registry: preventrun, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow storage of user passwords",
+     "parameter": "AllowStorageOfUserPasswords",
+     "type": "Dropdown",
+     "description": "Allow storage of user passwords. Registry: savepassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require logon credentials",
+     "parameter": "RequireLogonCredentials",
+     "type": "Dropdown",
+     "description": "Require logon credentials. Registry: disablentcredentials, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable HTTP fallback for SIP connection",
+     "parameter": "DisableHTTPFallbackForSIPConnection",
+     "type": "Dropdown",
+     "description": "Disable HTTP fallback for SIP connection. Registry: disablehttpconnect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable server version check",
+     "parameter": "DisableServerVersionCheck",
+     "type": "Dropdown",
+     "description": "Disable server version check. Registry: disableservercheck, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Additional server versions supported",
+     "parameter": "AdditionalServerVersionsSupported",
+     "type": "String/Text",
+     "description": "Additional server versions supported. Text. Registry: configuredservercheckvalues. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable using BITS to download Address Book Service files",
+     "parameter": "EnableUsingBITSToDownloadAddressBookServiceFiles",
+     "type": "Dropdown",
+     "description": "Enable using BITS to download Address Book Service files. Registry: enablebitsforgaldownload, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable automatic upload of sign in failure logs",
+     "parameter": "DisableAutomaticUploadOfSignInFailureLogs",
+     "type": "Dropdown",
+     "description": "Disable automatic upload of sign-in failure logs. Registry: disableautomaticsendtracing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Domain List",
+     "parameter": "TrustedDomainList",
+     "type": "String/Text",
+     "description": "Trusted Domain List. Text. Registry: trustmodeldata. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Global Address Book Download Initial Delay",
+     "parameter": "GlobalAddressBookDownloadInitialDelay",
+     "type": "String/Text",
+     "description": "Global Address Book Download Initial Delay. Whole number. Registry: galdownloadinitialdelay. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

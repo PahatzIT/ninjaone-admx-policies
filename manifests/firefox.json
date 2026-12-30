@@ -1,0 +1,3308 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Firefox",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Firefox - AI Controls",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - AI Controls.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: AI Controls. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "072a96eb92abf57df1aa7401e5398f94524e243c1a117a6ea6c38448f8ef0e9c",
+   "variables": [
+    {
+     "name": "AI Controls Default Locked",
+     "parameter": "AIControlsDefaultLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Default/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Default Value",
+     "parameter": "AIControlsDefaultValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Default/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Link Preview Key Points Locked",
+     "parameter": "AIControlsLinkPreviewKeyPointsLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Key Points in Link Previews/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Link Preview Key Points Value",
+     "parameter": "AIControlsLinkPreviewKeyPointsValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Key Points in Link Previews/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls PDF Alt Text Locked",
+     "parameter": "AIControlsPDFAltTextLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - PDF Image Alt Text/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls PDF Alt Text Value",
+     "parameter": "AIControlsPDFAltTextValue",
+     "type": "Dropdown",
+     "description": "AI Controls - PDF Image Alt Text/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Sidebar Chatbot Locked",
+     "parameter": "AIControlsSidebarChatbotLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Chatbot in Sidebar/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Sidebar Chatbot Value",
+     "parameter": "AIControlsSidebarChatbotValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Chatbot in Sidebar/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Smart Tab Groups Locked",
+     "parameter": "AIControlsSmartTabGroupsLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Tab Group Suggestions/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Smart Tab Groups Value",
+     "parameter": "AIControlsSmartTabGroupsValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Tab Group Suggestions/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Smart Window Locked",
+     "parameter": "AIControlsSmartWindowLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Smart Window/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Smart Window Value",
+     "parameter": "AIControlsSmartWindowValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Smart Window/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Speech Recognition Locked",
+     "parameter": "AIControlsSpeechRecognitionLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Speech Recognition/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Speech Recognition Value",
+     "parameter": "AIControlsSpeechRecognitionValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Speech Recognition/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Translations Locked",
+     "parameter": "AIControlsTranslationsLocked",
+     "type": "Dropdown",
+     "description": "AI Controls - Translations/Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AI Controls Translations Value",
+     "parameter": "AIControlsTranslationsValue",
+     "type": "Dropdown",
+     "description": "AI Controls - Translations/Value.",
+     "options": [
+      "available",
+      "blocked",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Authentication",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Authentication.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Authentication. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "888ad6c18fc4496cb56a21741e87980bee51e1df46b4777b83d6977b776e385c",
+   "variables": [
+    {
+     "name": "Allowed Domains For Apps",
+     "parameter": "AllowedDomainsForApps",
+     "type": "String/Text",
+     "description": "Define domains allowed to access Google Workspace. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Authentication Allow Non FQDN NTLM",
+     "parameter": "AuthenticationAllowNonFQDNNTLM",
+     "type": "Dropdown",
+     "description": "Authentication - Always allow NTLM on non FQDNs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication Allow Non FQDN SPNEGO",
+     "parameter": "AuthenticationAllowNonFQDNSPNEGO",
+     "type": "Dropdown",
+     "description": "Authentication - Always allow SPNEGO on non FQDNs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication Allow Proxies NTLM",
+     "parameter": "AuthenticationAllowProxiesNTLM",
+     "type": "Dropdown",
+     "description": "Authentication - Allow NTLM to automatically authenticate with proxy servers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication Allow Proxies SPNEGO",
+     "parameter": "AuthenticationAllowProxiesSPNEGO",
+     "type": "Dropdown",
+     "description": "Authentication - Allow SPNEGO to automatically authenticate with proxy servers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication Delegated",
+     "parameter": "AuthenticationDelegated",
+     "type": "String/Text",
+     "description": "Authentication - Delegated. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Authentication Locked",
+     "parameter": "AuthenticationLocked",
+     "type": "Dropdown",
+     "description": "Authentication - Do not allow authentication preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication NTLM",
+     "parameter": "AuthenticationNTLM",
+     "type": "String/Text",
+     "description": "Authentication - NTLM. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Authentication Private Browsing",
+     "parameter": "AuthenticationPrivateBrowsing",
+     "type": "Dropdown",
+     "description": "Authentication - Allow authentication in private browsing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Authentication SPNEGO",
+     "parameter": "AuthenticationSPNEGO",
+     "type": "String/Text",
+     "description": "Authentication - SPNEGO. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Windows SSO",
+     "parameter": "WindowsSSO",
+     "type": "Dropdown",
+     "description": "Windows SSO.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Bookmarks and Interface",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Bookmarks and Interface.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Bookmarks and Interface. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ecc54322e855fa267b374c48c9e2494ba78e17d6c34f3fe4996f34dc6cf257eb",
+   "variables": [
+    {
+     "name": "Bookmarks",
+     "parameter": "Bookmarks",
+     "type": "String/Text",
+     "description": "Bookmarks - Bookmarks (JSON). JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Browser Data Backup Allow Backup",
+     "parameter": "BrowserDataBackupAllowBackup",
+     "type": "Dropdown",
+     "description": "Browser Data Backup - Allow Backup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Browser Data Backup Allow Restore",
+     "parameter": "BrowserDataBackupAllowRestore",
+     "type": "Dropdown",
+     "description": "Browser Data Backup - Allow Restore.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Containers",
+     "parameter": "Containers",
+     "type": "String/Text",
+     "description": "Containers. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Browser Setting Enabled",
+     "parameter": "DefaultBrowserSettingEnabled",
+     "type": "Dropdown",
+     "description": "Enable default browser setting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Default Browser Agent",
+     "parameter": "DisableDefaultBrowserAgent",
+     "type": "Dropdown",
+     "description": "Disable the default browser agent.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Feedback Commands",
+     "parameter": "DisableFeedbackCommands",
+     "type": "Dropdown",
+     "description": "Disable Feedback Commands.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Firefox Screenshots",
+     "parameter": "DisableFirefoxScreenshots",
+     "type": "Dropdown",
+     "description": "Disable Firefox Screenshots.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Launch On Login",
+     "parameter": "DisableLaunchOnLogin",
+     "type": "Dropdown",
+     "description": "Disable launch on login.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Profile Import",
+     "parameter": "DisableProfileImport",
+     "type": "Dropdown",
+     "description": "Disable Profile Import.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Set Desktop Background",
+     "parameter": "DisableSetDesktopBackground",
+     "type": "Dropdown",
+     "description": "Disable Set Desktop Background.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display Bookmarks Toolbar",
+     "parameter": "DisplayBookmarksToolbar",
+     "type": "Dropdown",
+     "description": "Display Bookmarks Toolbar.",
+     "options": [
+      "always",
+      "never",
+      "newtab - New Tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display Menu Bar",
+     "parameter": "DisplayMenuBar",
+     "type": "Dropdown",
+     "description": "Display Menu Bar.",
+     "options": [
+      "always",
+      "never",
+      "default-on - On by default",
+      "default-off - Off by default",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont Check Default Browser",
+     "parameter": "DontCheckDefaultBrowser",
+     "type": "Dropdown",
+     "description": "Don't Check Default Browser.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Managed Bookmarks",
+     "parameter": "ManagedBookmarks",
+     "type": "String/Text",
+     "description": "Managed Bookmarks. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "No Default Bookmarks",
+     "parameter": "NoDefaultBookmarks",
+     "type": "Dropdown",
+     "description": "No Default Bookmarks.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Requested Locales",
+     "parameter": "RequestedLocales",
+     "type": "String/Text",
+     "description": "Requested locale. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Support Menu Access Key",
+     "parameter": "SupportMenuAccessKey",
+     "type": "String/Text",
+     "description": "Support Menu - Access key. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Support Menu Title",
+     "parameter": "SupportMenuTitle",
+     "type": "String/Text",
+     "description": "Support Menu - Title. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Support Menu URL",
+     "parameter": "SupportMenuURL",
+     "type": "String/Text",
+     "description": "Support Menu - URL. Text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Camera Microphone and Location Permissions",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Camera Microphone and Location Permissions.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Camera Microphone and Location Permissions. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c003d76a8c76bfa8b7d7acf55be1f0eaf8e3f69fba3d453a1ac4e76d5aa1e1fa",
+   "variables": [
+    {
+     "name": "Permissions Camera Allow",
+     "parameter": "PermissionsCameraAllow",
+     "type": "String/Text",
+     "description": "Permissions - Camera/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Camera Block",
+     "parameter": "PermissionsCameraBlock",
+     "type": "String/Text",
+     "description": "Permissions - Camera/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Camera Block New Requests",
+     "parameter": "PermissionsCameraBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Camera/Block new requests asking to access the camera.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Camera Locked",
+     "parameter": "PermissionsCameraLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Camera/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Location Allow",
+     "parameter": "PermissionsLocationAllow",
+     "type": "String/Text",
+     "description": "Permissions - Location/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Location Block",
+     "parameter": "PermissionsLocationBlock",
+     "type": "String/Text",
+     "description": "Permissions - Location/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Location Block New Requests",
+     "parameter": "PermissionsLocationBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Location/Block new requests asking to access location.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Location Locked",
+     "parameter": "PermissionsLocationLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Location/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Microphone Allow",
+     "parameter": "PermissionsMicrophoneAllow",
+     "type": "String/Text",
+     "description": "Permissions - Microphone/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Microphone Block",
+     "parameter": "PermissionsMicrophoneBlock",
+     "type": "String/Text",
+     "description": "Permissions - Microphone/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Microphone Block New Requests",
+     "parameter": "PermissionsMicrophoneBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Microphone/Block new requests asking to access the microphone.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Microphone Locked",
+     "parameter": "PermissionsMicrophoneLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Microphone/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Certificates and TLS",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Certificates and TLS.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Certificates and TLS. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "da0fbc504133b71aed4e06f21532fee3d46692cf0eb5bf8b79dfce6e02adaa8f",
+   "variables": [
+    {
+     "name": "CNSA2 Key Agreement Enabled",
+     "parameter": "CNSA2KeyAgreementEnabled",
+     "type": "Dropdown",
+     "description": "Enable CNSA 2.0 key agreement.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Certificates Import Enterprise Roots",
+     "parameter": "CertificatesImportEnterpriseRoots",
+     "type": "Dropdown",
+     "description": "Certificates - Import Enterprise Roots.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Certificates Install",
+     "parameter": "CertificatesInstall",
+     "type": "String/Text",
+     "description": "Certificates - Install Certificates. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable Encrypted Client Hello",
+     "parameter": "DisableEncryptedClientHello",
+     "type": "Dropdown",
+     "description": "Disable Encrypted Client Hello.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Security Bypass Invalid Certificate",
+     "parameter": "DisableSecurityBypassInvalidCertificate",
+     "type": "Dropdown",
+     "description": "Prevent overriding certificate errors.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Security Bypass Safe Browsing",
+     "parameter": "DisableSecurityBypassSafeBrowsing",
+     "type": "Dropdown",
+     "description": "Prevent overriding safe browsing errors.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Http Allowlist",
+     "parameter": "HttpAllowlist",
+     "type": "String/Text",
+     "description": "HTTP Allowlist. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Https Only Mode",
+     "parameter": "HttpsOnlyMode",
+     "type": "Dropdown",
+     "description": "HTTPS-Only Mode.",
+     "options": [
+      "allowed - Off by default",
+      "disallowed - Off and locked",
+      "enabled - On by default",
+      "force_enabled - On and locked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Post Quantum Key Agreement Enabled",
+     "parameter": "PostQuantumKeyAgreementEnabled",
+     "type": "Dropdown",
+     "description": "Enable post-quantum key agreement.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SSL Version Max",
+     "parameter": "SSLVersionMax",
+     "type": "Dropdown",
+     "description": "Maximum SSL version enabled.",
+     "options": [
+      "tls1 - TLS 1.0",
+      "tls1.1 - TLS 1.1",
+      "tls1.2 - TLS 1.2",
+      "tls1.3 - TLS 1.3",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SSL Version Min",
+     "parameter": "SSLVersionMin",
+     "type": "Dropdown",
+     "description": "Minimum SSL version enabled.",
+     "options": [
+      "tls1 - TLS 1.0",
+      "tls1.1 - TLS 1.1",
+      "tls1.2 - TLS 1.2",
+      "tls1.3 - TLS 1.3",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Security Devices Add",
+     "parameter": "SecurityDevicesAdd",
+     "type": "String/Text",
+     "description": "Security Devices - Add. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Security Devices Delete",
+     "parameter": "SecurityDevicesDelete",
+     "type": "String/Text",
+     "description": "Security Devices - Delete. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Cookies and Data on Shutdown",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Cookies and Data on Shutdown.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Cookies and Data on Shutdown. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e2db00d343d2437d3d8a613e25cebdea0b81a845d6f273ac181796310d7227fb",
+   "variables": [
+    {
+     "name": "Cookies Allow",
+     "parameter": "CookiesAllow",
+     "type": "String/Text",
+     "description": "Cookies - Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Cookies Allow Session",
+     "parameter": "CookiesAllowSession",
+     "type": "String/Text",
+     "description": "Cookies - Allowed Sites (Session Only). List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Cookies Behavior",
+     "parameter": "CookiesBehavior",
+     "type": "Dropdown",
+     "description": "Cookies - Cookie Behavior.",
+     "options": [
+      "accept - Accept all cookies",
+      "reject-foreign - Reject third party cookies",
+      "reject - Reject all cookies",
+      "limit-foreign - Reject third party cookies for sites you haven't visited",
+      "reject-tracker - Reject cookies for known trackers",
+      "partition-foreign - Partition third-party cookies (Total Cookie Protection)",
+      "reject-tracker-and-partition-foreign - Reject cookies for known trackers and partition third-party cookies...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cookies Behavior Private Browsing",
+     "parameter": "CookiesBehaviorPrivateBrowsing",
+     "type": "Dropdown",
+     "description": "Cookies - Cookie Behavior in private browsing.",
+     "options": [
+      "accept - Accept all cookies",
+      "reject-foreign - Reject third party cookies",
+      "reject - Reject all cookies",
+      "limit-foreign - Reject third party cookies for sites you haven't visited",
+      "reject-tracker - Reject cookies for known trackers",
+      "partition-foreign - Partition third-party cookies (Total Cookie Protection)",
+      "reject-tracker-and-partition-foreign - Reject cookies for known trackers and partition third-party cookies...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cookies Block",
+     "parameter": "CookiesBlock",
+     "type": "String/Text",
+     "description": "Cookies - Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Cookies Expire At Session End",
+     "parameter": "CookiesExpireAtSessionEnd",
+     "type": "Dropdown",
+     "description": "Cookies - Keep cookies until Firefox is closed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cookies Locked",
+     "parameter": "CookiesLocked",
+     "type": "Dropdown",
+     "description": "Cookies - Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy Same Site Cookie Behavior Enabled",
+     "parameter": "LegacySameSiteCookieBehaviorEnabled",
+     "type": "Dropdown",
+     "description": "Revert to legacy SameSite behavior.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy Same Site Cookie Behavior Enabled For Domain List",
+     "parameter": "LegacySameSiteCookieBehaviorEnabledForDomainList",
+     "type": "String/Text",
+     "description": "Revert to legacy SameSite behavior on specific domains. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Sanitize On Shutdown Cache",
+     "parameter": "SanitizeOnShutdownCache",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Cache.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown Cookies",
+     "parameter": "SanitizeOnShutdownCookies",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Cookies.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown Exceptions",
+     "parameter": "SanitizeOnShutdownExceptions",
+     "type": "String/Text",
+     "description": "Clear data when browser is closed - Exceptions. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Sanitize On Shutdown Form Data",
+     "parameter": "SanitizeOnShutdownFormData",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Form Data.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown History",
+     "parameter": "SanitizeOnShutdownHistory",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - History.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown Locked",
+     "parameter": "SanitizeOnShutdownLocked",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown Sessions",
+     "parameter": "SanitizeOnShutdownSessions",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Active Logins.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sanitize On Shutdown Site Settings",
+     "parameter": "SanitizeOnShutdownSiteSettings",
+     "type": "Dropdown",
+     "description": "Clear data when browser is closed - Site Preferences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Data Loss Prevention",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Data Loss Prevention.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Data Loss Prevention. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ba72814c597f4bfeeb58c846953bd28ffccc5053f732d61bfd39f5c03c198069",
+   "variables": [
+    {
+     "name": "Content Analysis Agent Name",
+     "parameter": "ContentAnalysisAgentName",
+     "type": "String/Text",
+     "description": "Content Analysis - Agent Name. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Agent Timeout",
+     "parameter": "ContentAnalysisAgentTimeout",
+     "type": "String/Text",
+     "description": "Content Analysis - Agent Timeout. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Allow Url Regex List",
+     "parameter": "ContentAnalysisAllowUrlRegexList",
+     "type": "String/Text",
+     "description": "Content Analysis - Allow Url Regex List. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Bypass For Same Tab Operations",
+     "parameter": "ContentAnalysisBypassForSameTabOperations",
+     "type": "Dropdown",
+     "description": "Content Analysis - Bypass For Same Tab Operations.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Client Signature",
+     "parameter": "ContentAnalysisClientSignature",
+     "type": "String/Text",
+     "description": "Content Analysis - Client Signature. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Default Result",
+     "parameter": "ContentAnalysisDefaultResult",
+     "type": "Dropdown",
+     "description": "Content Analysis - Default Result.",
+     "options": [
+      "0 - Deny the request",
+      "1 - Warn the user and allow them to choose whether to allow or deny",
+      "2 - Allow the request",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Deny Url Regex List",
+     "parameter": "ContentAnalysisDenyUrlRegexList",
+     "type": "String/Text",
+     "description": "Content Analysis - Deny Url Regex List. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Enabled",
+     "parameter": "ContentAnalysisEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Is Per User",
+     "parameter": "ContentAnalysisIsPerUser",
+     "type": "Dropdown",
+     "description": "Content Analysis - Is Per User.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Max Connections Count",
+     "parameter": "ContentAnalysisMaxConnectionsCount",
+     "type": "String/Text",
+     "description": "Content Analysis - Maximum connections. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Pipe Path Name",
+     "parameter": "ContentAnalysisPipePathName",
+     "type": "String/Text",
+     "description": "Content Analysis - Pipe Path Name. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Content Analysis Show Blocked Result",
+     "parameter": "ContentAnalysisShowBlockedResult",
+     "type": "Dropdown",
+     "description": "Content Analysis - Show Blocked Result.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Timeout Result",
+     "parameter": "ContentAnalysisTimeoutResult",
+     "type": "Dropdown",
+     "description": "Content Analysis - Timeout Result.",
+     "options": [
+      "0 - Deny the request",
+      "1 - Warn the user and allow them to choose whether to allow or deny",
+      "2 - Allow the request",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Data Loss Prevention Checkpoints",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Data Loss Prevention Checkpoints.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Data Loss Prevention Checkpoints. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "74caedbcc3d8155cd21788f5f90a71e47c631f80ecf3f08bc542ac0037391803",
+   "variables": [
+    {
+     "name": "Content Analysis Interception Points Clipboard Copy Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsClipboardCopyEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Clipboard Copy/Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Clipboard Copy Plain Text Only",
+     "parameter": "ContentAnalysisInterceptionPointsClipboardCopyPlainTextOnly",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Clipboard Copy/Plain Text Only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Clipboard Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsClipboardEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Clipboard/Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Clipboard Plain Text Only",
+     "parameter": "ContentAnalysisInterceptionPointsClipboardPlainTextOnly",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Clipboard/Plain Text Only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Download Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsDownloadEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Download.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Drag And Drop Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsDragAndDropEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Drag And Drop/Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Drag And Drop Plain Text Only",
+     "parameter": "ContentAnalysisInterceptionPointsDragAndDropPlainTextOnly",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Drag And Drop/Plain Text Only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points File Upload Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsFileUploadEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/File Upload.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Content Analysis Interception Points Print Enabled",
+     "parameter": "ContentAnalysisInterceptionPointsPrintEnabled",
+     "type": "Dropdown",
+     "description": "Content Analysis - Interception Points/Print.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Disabled TLS Ciphers",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Disabled TLS Ciphers.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Disabled TLS Ciphers. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "39df8c2e3ebb8cec499c49edbb0bed7ad1a556eb6b9cbdfd1129aa44500b2224",
+   "variables": [
+    {
+     "name": "Disabled Ciphers TLS AES128 GCM SHA256",
+     "parameter": "DisabledCiphersTLSAES128GCMSHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_AES_128_GCM_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS AES256 GCM SHA384",
+     "parameter": "DisabledCiphersTLSAES256GCMSHA384",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_AES_256_GCM_SHA384.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS CHACHA20 POLY1305 SHA256",
+     "parameter": "DisabledCiphersTLSCHACHA20POLY1305SHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_CHACHA20_POLY1305_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS DHE RSA WITH AES128 CBC SHA",
+     "parameter": "DisabledCiphersTLSDHERSAWITHAES128CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_DHE_RSA_WITH_AES_128_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS DHE RSA WITH AES256 CBC SHA",
+     "parameter": "DisabledCiphersTLSDHERSAWITHAES256CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_DHE_RSA_WITH_AES_256_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE ECDSA WITH AES128 CBC SHA",
+     "parameter": "DisabledCiphersTLSECDHEECDSAWITHAES128CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE ECDSA WITH AES128 GCM SHA256",
+     "parameter": "DisabledCiphersTLSECDHEECDSAWITHAES128GCMSHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE ECDSA WITH AES256 CBC SHA",
+     "parameter": "DisabledCiphersTLSECDHEECDSAWITHAES256CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE ECDSA WITH AES256 GCM SHA384",
+     "parameter": "DisabledCiphersTLSECDHEECDSAWITHAES256GCMSHA384",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE ECDSA WITH CHACHA20 POLY1305 SHA256",
+     "parameter": "DisabledCiphersTLSECDHEECDSAWITHCHACHA20POLY1305SHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE RSA WITH AES128 CBC SHA",
+     "parameter": "DisabledCiphersTLSECDHERSAWITHAES128CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE RSA WITH AES128 GCM SHA256",
+     "parameter": "DisabledCiphersTLSECDHERSAWITHAES128GCMSHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE RSA WITH AES256 CBC SHA",
+     "parameter": "DisabledCiphersTLSECDHERSAWITHAES256CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE RSA WITH AES256 GCM SHA384",
+     "parameter": "DisabledCiphersTLSECDHERSAWITHAES256GCMSHA384",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS ECDHE RSA WITH CHACHA20 POLY1305 SHA256",
+     "parameter": "DisabledCiphersTLSECDHERSAWITHCHACHA20POLY1305SHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS RSA WITH 3DES EDE CBC SHA",
+     "parameter": "DisabledCiphersTLSRSAWITH3DESEDECBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_RSA_WITH_3DES_EDE_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS RSA WITH AES128 CBC SHA",
+     "parameter": "DisabledCiphersTLSRSAWITHAES128CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_RSA_WITH_AES_128_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS RSA WITH AES128 GCM SHA256",
+     "parameter": "DisabledCiphersTLSRSAWITHAES128GCMSHA256",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_RSA_WITH_AES_128_GCM_SHA256.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS RSA WITH AES256 CBC SHA",
+     "parameter": "DisabledCiphersTLSRSAWITHAES256CBCSHA",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_RSA_WITH_AES_256_CBC_SHA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disabled Ciphers TLS RSA WITH AES256 GCM SHA384",
+     "parameter": "DisabledCiphersTLSRSAWITHAES256GCMSHA384",
+     "type": "Dropdown",
+     "description": "Turn off the cipher TLS_RSA_WITH_AES_256_GCM_SHA384.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - DNS and Network",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - DNS and Network.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: DNS and Network. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b322951420655f53ab331e6df9b7fa2506feea62c5f681d89004a27fcea565f2",
+   "variables": [
+    {
+     "name": "Captive Portal",
+     "parameter": "CaptivePortal",
+     "type": "Dropdown",
+     "description": "Captive Portal.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "DNS Over HTTPS Enabled",
+     "parameter": "DNSOverHTTPSEnabled",
+     "type": "Dropdown",
+     "description": "DNS Over HTTPS - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "DNS Over HTTPS Excluded Domains",
+     "parameter": "DNSOverHTTPSExcludedDomains",
+     "type": "String/Text",
+     "description": "DNS Over HTTPS - Excluded Domains. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "DNS Over HTTPS Fallback",
+     "parameter": "DNSOverHTTPSFallback",
+     "type": "Dropdown",
+     "description": "DNS Over HTTPS - Fallback.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "DNS Over HTTPS Locked",
+     "parameter": "DNSOverHTTPSLocked",
+     "type": "Dropdown",
+     "description": "DNS Over HTTPS - Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "DNS Over HTTPS Provider URL",
+     "parameter": "DNSOverHTTPSProviderURL",
+     "type": "String/Text",
+     "description": "DNS Over HTTPS - Provider URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "IP Protection Available",
+     "parameter": "IPProtectionAvailable",
+     "type": "Dropdown",
+     "description": "IP Protection (VPN) Availability.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Network Access Block Trackers",
+     "parameter": "LocalNetworkAccessBlockTrackers",
+     "type": "Dropdown",
+     "description": "Local Network Access - Block Trackers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Network Access Enable Prompting",
+     "parameter": "LocalNetworkAccessEnablePrompting",
+     "type": "Dropdown",
+     "description": "Local Network Access - Enable Prompting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Network Access Enabled",
+     "parameter": "LocalNetworkAccessEnabled",
+     "type": "Dropdown",
+     "description": "Local Network Access - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Network Access Locked",
+     "parameter": "LocalNetworkAccessLocked",
+     "type": "Dropdown",
+     "description": "Local Network Access - Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Network Access Skip Domains",
+     "parameter": "LocalNetworkAccessSkipDomains",
+     "type": "String/Text",
+     "description": "Local Network Access - Skip Domains. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Network Prediction",
+     "parameter": "NetworkPrediction",
+     "type": "Dropdown",
+     "description": "Network Prediction.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Downloads PDF and Media",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Downloads PDF and Media.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Downloads PDF and Media. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a12e7218008ae0e45da57bd615273117cee41f661f089ed8e5003fd14df5ef61",
+   "variables": [
+    {
+     "name": "Allow File Selection Dialogs",
+     "parameter": "AllowFileSelectionDialogs",
+     "type": "Dropdown",
+     "description": "Allow File Selection Dialogs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Launch Protocols From Origins",
+     "parameter": "AutoLaunchProtocolsFromOrigins",
+     "type": "String/Text",
+     "description": "Auto Launch Protocols From Origins. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Download Directory",
+     "parameter": "DefaultDownloadDirectory",
+     "type": "String/Text",
+     "description": "Default Download Directory. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable Builtin PDF Viewer",
+     "parameter": "DisableBuiltinPDFViewer",
+     "type": "Dropdown",
+     "description": "Disable Built-in PDF Viewer (PDF.js).",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Download Directory",
+     "parameter": "DownloadDirectory",
+     "type": "String/Text",
+     "description": "Download Directory. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Encrypted Media Extensions Enabled",
+     "parameter": "EncryptedMediaExtensionsEnabled",
+     "type": "Dropdown",
+     "description": "Encrypted Media Extensions - Enable Encrypted Media Extensions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Encrypted Media Extensions Locked",
+     "parameter": "EncryptedMediaExtensionsLocked",
+     "type": "Dropdown",
+     "description": "Encrypted Media Extensions - Lock Encrypted Media Extensions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Exempt Domain File Type Pairs From File Type Download Warnings",
+     "parameter": "ExemptDomainFileTypePairsFromFileTypeDownloadWarnings",
+     "type": "String/Text",
+     "description": "Disable warnings based on file extension for specific file types on domains. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Handlers",
+     "parameter": "Handlers",
+     "type": "String/Text",
+     "description": "Handlers. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Local File Links",
+     "parameter": "LocalFileLinks",
+     "type": "String/Text",
+     "description": "Local File Links. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "PDFjs Enable Permissions",
+     "parameter": "PDFjsEnablePermissions",
+     "type": "Dropdown",
+     "description": "PDF.js - Enable Permissions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PDFjs Enabled",
+     "parameter": "PDFjsEnabled",
+     "type": "Dropdown",
+     "description": "PDF.js - Enable PDF.js.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Picture In Picture Enabled",
+     "parameter": "PictureInPictureEnabled",
+     "type": "Dropdown",
+     "description": "Picture-in-Picture - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Picture In Picture Locked",
+     "parameter": "PictureInPictureLocked",
+     "type": "Dropdown",
+     "description": "Picture-in-Picture - Locked.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Printing Enabled",
+     "parameter": "PrintingEnabled",
+     "type": "Dropdown",
+     "description": "Printing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt For Download Location",
+     "parameter": "PromptForDownloadLocation",
+     "type": "Dropdown",
+     "description": "Prompt for download location.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Start Downloads In Temp Directory",
+     "parameter": "StartDownloadsInTempDirectory",
+     "type": "Dropdown",
+     "description": "Start Downloads in Temporary Directory.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use System Print Dialog",
+     "parameter": "UseSystemPrintDialog",
+     "type": "Dropdown",
+     "description": "Use System Print Dialog.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Extensions",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Extensions.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Extensions. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "625e5a9d6a7e859050980d81475e4c3546ee390e1beb84fee5dff2a78f1e0030",
+   "variables": [
+    {
+     "name": "Block About Addons",
+     "parameter": "BlockAboutAddons",
+     "type": "Dropdown",
+     "description": "Block Add-ons Manager.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extension Settings",
+     "parameter": "ExtensionSettings",
+     "type": "String/Text",
+     "description": "Extensions - Extension Management. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extensions Install",
+     "parameter": "ExtensionsInstall",
+     "type": "String/Text",
+     "description": "Extensions - Extensions to Install. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extensions Locked",
+     "parameter": "ExtensionsLocked",
+     "type": "String/Text",
+     "description": "Extensions - Prevent extensions from being disabled or removed. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extensions Uninstall",
+     "parameter": "ExtensionsUninstall",
+     "type": "String/Text",
+     "description": "Extensions - Extensions to Uninstall. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Install Addons Permission Allow",
+     "parameter": "InstallAddonsPermissionAllow",
+     "type": "String/Text",
+     "description": "Addons - Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Install Addons Permission Default",
+     "parameter": "InstallAddonsPermissionDefault",
+     "type": "Dropdown",
+     "description": "Addons - Allow add-on installs from websites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Preferences",
+     "parameter": "Preferences",
+     "type": "String/Text",
+     "description": "Preferences. JSON text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Generative AI and Suggestions",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Generative AI and Suggestions.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Generative AI and Suggestions. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f7c25086cacd0bf4b1418684e2c9ff9036f830bdf1ac58d4f0b381ea09319cf2",
+   "variables": [
+    {
+     "name": "Firefox Suggest Locked",
+     "parameter": "FirefoxSuggestLocked",
+     "type": "Dropdown",
+     "description": "Firefox Suggest - Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Suggest Online Enabled",
+     "parameter": "FirefoxSuggestOnlineEnabled",
+     "type": "Dropdown",
+     "description": "Firefox Suggest - Enable online suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Suggest Sponsored Suggestions",
+     "parameter": "FirefoxSuggestSponsoredSuggestions",
+     "type": "Dropdown",
+     "description": "Firefox Suggest - Suggestions from sponsors.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Suggest Web Suggestions",
+     "parameter": "FirefoxSuggestWebSuggestions",
+     "type": "Dropdown",
+     "description": "Firefox Suggest - Suggestions from the web.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Chatbot",
+     "parameter": "GenerativeAIChatbot",
+     "type": "Dropdown",
+     "description": "Generative AI - Chatbot.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Enabled",
+     "parameter": "GenerativeAIEnabled",
+     "type": "Dropdown",
+     "description": "Generative AI - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Link Previews",
+     "parameter": "GenerativeAILinkPreviews",
+     "type": "Dropdown",
+     "description": "Generative AI - Link Previews.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Locked",
+     "parameter": "GenerativeAILocked",
+     "type": "Dropdown",
+     "description": "Generative AI - Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Smart Window",
+     "parameter": "GenerativeAISmartWindow",
+     "type": "Dropdown",
+     "description": "Generative AI - Smart Window.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Generative AI Tab Groups",
+     "parameter": "GenerativeAITabGroups",
+     "type": "Dropdown",
+     "description": "Generative AI - Tab Groups.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Translate Enabled",
+     "parameter": "TranslateEnabled",
+     "type": "Dropdown",
+     "description": "Enable webpage translation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Extension Recommendations",
+     "parameter": "UserMessagingExtensionRecommendations",
+     "type": "Dropdown",
+     "description": "User Messaging - Extension Recommendations.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Feature Recommendations",
+     "parameter": "UserMessagingFeatureRecommendations",
+     "type": "Dropdown",
+     "description": "User Messaging - Feature Recommendations.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Firefox Labs",
+     "parameter": "UserMessagingFirefoxLabs",
+     "type": "Dropdown",
+     "description": "User Messaging - Firefox Labs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Locked",
+     "parameter": "UserMessagingLocked",
+     "type": "Dropdown",
+     "description": "User Messaging - Do not allow user messaging preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging More From Mozilla",
+     "parameter": "UserMessagingMoreFromMozilla",
+     "type": "Dropdown",
+     "description": "User Messaging - More from Mozilla.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Skip Onboarding",
+     "parameter": "UserMessagingSkipOnboarding",
+     "type": "Dropdown",
+     "description": "User Messaging - Skip Onboarding.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User Messaging Urlbar Interventions",
+     "parameter": "UserMessagingUrlbarInterventions",
+     "type": "Dropdown",
+     "description": "User Messaging - Urlbar Interventions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visual Search Enabled",
+     "parameter": "VisualSearchEnabled",
+     "type": "Dropdown",
+     "description": "Visual Search.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Homepage and New Tab",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Homepage and New Tab.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Homepage and New Tab. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "693c971d32ae504656502f8debc01c0cb327ed8b35d8e6347dd34a9ab47d933f",
+   "variables": [
+    {
+     "name": "Firefox Home Highlights",
+     "parameter": "FirefoxHomeHighlights",
+     "type": "Dropdown",
+     "description": "Firefox Home - Recent Activity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Locked",
+     "parameter": "FirefoxHomeLocked",
+     "type": "Dropdown",
+     "description": "Firefox Home - Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Search",
+     "parameter": "FirefoxHomeSearch",
+     "type": "Dropdown",
+     "description": "Firefox Home - Search.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Sponsored Stories",
+     "parameter": "FirefoxHomeSponsoredStories",
+     "type": "Dropdown",
+     "description": "Firefox Home - Sponsored Stories.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Sponsored Top Sites",
+     "parameter": "FirefoxHomeSponsoredTopSites",
+     "type": "Dropdown",
+     "description": "Firefox Home - Sponsored Shortcuts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Stories",
+     "parameter": "FirefoxHomeStories",
+     "type": "Dropdown",
+     "description": "Firefox Home - Stories.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Top Sites",
+     "parameter": "FirefoxHomeTopSites",
+     "type": "Dropdown",
+     "description": "Firefox Home - Shortcuts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Weather",
+     "parameter": "FirefoxHomeWeather",
+     "type": "Dropdown",
+     "description": "Firefox Home - Weather.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Firefox Home Widgets Blocked",
+     "parameter": "FirefoxHomeWidgetsBlocked",
+     "type": "String/Text",
+     "description": "Firefox Home - Widgets/Blocked widgets. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Firefox Home Widgets Enabled",
+     "parameter": "FirefoxHomeWidgetsEnabled",
+     "type": "Dropdown",
+     "description": "Firefox Home - Widgets/Widgets.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Homepage Additional",
+     "parameter": "HomepageAdditional",
+     "type": "String/Text",
+     "description": "Home page - Additional Homepages. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Homepage Locked",
+     "parameter": "HomepageLocked",
+     "type": "Dropdown",
+     "description": "Home page - Don't allow the homepage to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Homepage New Tab On Restore",
+     "parameter": "HomepageNewTabOnRestore",
+     "type": "Dropdown",
+     "description": "Home page - Also open a new tab when restoring previous windows and tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Homepage Start Page",
+     "parameter": "HomepageStartPage",
+     "type": "Dropdown",
+     "description": "Home page - Start Page.",
+     "options": [
+      "none",
+      "homepage",
+      "previous-session - Previous Session",
+      "homepage-locked - Homepage (Locked)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Homepage URL",
+     "parameter": "HomepageURL",
+     "type": "String/Text",
+     "description": "Home page - URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "New Tab Page",
+     "parameter": "NewTabPage",
+     "type": "Dropdown",
+     "description": "New Tab Page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Override First Run Page",
+     "parameter": "OverrideFirstRunPage",
+     "type": "String/Text",
+     "description": "Override the first run page. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Override Post Update Page",
+     "parameter": "OverridePostUpdatePage",
+     "type": "String/Text",
+     "description": "Override the upgrade page. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show Home Button",
+     "parameter": "ShowHomeButton",
+     "type": "Dropdown",
+     "description": "Home page - Show Home button on toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Skip Terms Of Use",
+     "parameter": "SkipTermsOfUse",
+     "type": "Dropdown",
+     "description": "Skip Terms of Use.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Other Site Permissions",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Other Site Permissions.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Other Site Permissions. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b4cac0585029a26f532f6fadc442fc90406e48f0211649489588d7d72099f731",
+   "variables": [
+    {
+     "name": "Default Serial Guard Setting",
+     "parameter": "DefaultSerialGuardSetting",
+     "type": "Dropdown",
+     "description": "Control use of the Web Serial API.",
+     "options": [
+      "2 - Do not allow any site to request access to serial ports via the Web Serial API",
+      "3 - Allow sites to ask the user to grant access to a serial port",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Autoplay Allow",
+     "parameter": "PermissionsAutoplayAllow",
+     "type": "String/Text",
+     "description": "Permissions - Autoplay/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Autoplay Block",
+     "parameter": "PermissionsAutoplayBlock",
+     "type": "String/Text",
+     "description": "Permissions - Autoplay/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Autoplay Default",
+     "parameter": "PermissionsAutoplayDefault",
+     "type": "Dropdown",
+     "description": "Permissions - Autoplay/Default autoplay level.",
+     "options": [
+      "allow-audio-video - Allow Audio and Video",
+      "block-audio - Block Audio",
+      "block-audio-video - Block Audio and Video",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Autoplay Locked",
+     "parameter": "PermissionsAutoplayLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Autoplay/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Notifications Allow",
+     "parameter": "PermissionsNotificationsAllow",
+     "type": "String/Text",
+     "description": "Permissions - Notifications/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Notifications Block",
+     "parameter": "PermissionsNotificationsBlock",
+     "type": "String/Text",
+     "description": "Permissions - Notifications/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Notifications Block New Requests",
+     "parameter": "PermissionsNotificationsBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Notifications/Block new requests asking to send notifications.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Notifications Locked",
+     "parameter": "PermissionsNotificationsLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Notifications/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Screen Share Allow",
+     "parameter": "PermissionsScreenShareAllow",
+     "type": "String/Text",
+     "description": "Permissions - Screen Sharing/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Screen Share Block",
+     "parameter": "PermissionsScreenShareBlock",
+     "type": "String/Text",
+     "description": "Permissions - Screen Sharing/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Screen Share Block New Requests",
+     "parameter": "PermissionsScreenShareBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Screen Sharing/Block new screen sharing requests.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Screen Share Locked",
+     "parameter": "PermissionsScreenShareLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Screen Sharing/Do not allow screen sharing preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Virtual Reality Allow",
+     "parameter": "PermissionsVirtualRealityAllow",
+     "type": "String/Text",
+     "description": "Permissions - Virtual Reality/Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Virtual Reality Block",
+     "parameter": "PermissionsVirtualRealityBlock",
+     "type": "String/Text",
+     "description": "Permissions - Virtual Reality/Blocked Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Permissions Virtual Reality Block New Requests",
+     "parameter": "PermissionsVirtualRealityBlockNewRequests",
+     "type": "Dropdown",
+     "description": "Permissions - Virtual Reality/Block new requests asking to access virtual reality devices.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Permissions Virtual Reality Locked",
+     "parameter": "PermissionsVirtualRealityLocked",
+     "type": "Dropdown",
+     "description": "Permissions - Virtual Reality/Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Popup Blocking Allow",
+     "parameter": "PopupBlockingAllow",
+     "type": "String/Text",
+     "description": "Popups - Allowed Sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Popup Blocking Default",
+     "parameter": "PopupBlockingDefault",
+     "type": "Dropdown",
+     "description": "Popups - Block pop-ups from websites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Popup Blocking Locked",
+     "parameter": "PopupBlockingLocked",
+     "type": "Dropdown",
+     "description": "Popups - Do not allow preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Passwords and Private Browsing",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Passwords and Private Browsing.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Passwords and Private Browsing. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cfba063ba39bd74387f09e221fb0db56b74d84ef3e4db51346e45a244a831b6b",
+   "variables": [
+    {
+     "name": "Autofill Address Enabled",
+     "parameter": "AutofillAddressEnabled",
+     "type": "Dropdown",
+     "description": "Enable autofill for addresses.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Autofill Credit Card Enabled",
+     "parameter": "AutofillCreditCardEnabled",
+     "type": "Dropdown",
+     "description": "Enable autofill for payment methods.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Firefox Accounts",
+     "parameter": "DisableFirefoxAccounts",
+     "type": "Dropdown",
+     "description": "Disable Firefox Accounts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Forget Button",
+     "parameter": "DisableForgetButton",
+     "type": "Dropdown",
+     "description": "Disable Forget Button.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Form History",
+     "parameter": "DisableFormHistory",
+     "type": "Dropdown",
+     "description": "Disable Form History.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Master Password Creation",
+     "parameter": "DisableMasterPasswordCreation",
+     "type": "Dropdown",
+     "description": "Disable Master Password Creation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Password Reveal",
+     "parameter": "DisablePasswordReveal",
+     "type": "Dropdown",
+     "description": "Do not allow passwords to be revealed in saved logins.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Private Browsing",
+     "parameter": "DisablePrivateBrowsing",
+     "type": "Dropdown",
+     "description": "Disable Private Browsing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Offer To Save Logins",
+     "parameter": "OfferToSaveLogins",
+     "type": "Dropdown",
+     "description": "Offer to save logins.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Offer To Save Logins Default",
+     "parameter": "OfferToSaveLoginsDefault",
+     "type": "Dropdown",
+     "description": "Offer to save logins (default).",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Manager Enabled",
+     "parameter": "PasswordManagerEnabled",
+     "type": "Dropdown",
+     "description": "Password Manager.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Manager Exceptions",
+     "parameter": "PasswordManagerExceptions",
+     "type": "String/Text",
+     "description": "Password Manager Exceptions. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Primary Password",
+     "parameter": "PrimaryPassword",
+     "type": "Dropdown",
+     "description": "Primary (Master) Password.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Private Browsing Mode Availability",
+     "parameter": "PrivateBrowsingModeAvailability",
+     "type": "Dropdown",
+     "description": "Private Browsing Mode Availability.",
+     "options": [
+      "0 - Allow Private Browsing Mode",
+      "1 - Disable Private Browsing Mode",
+      "2 - Force Private Browsing Mode",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Proxy",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Proxy.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Proxy. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f85551669066e57eee89a6ddff3767043640dcaac0f09065fbed41ec6adb72d9",
+   "variables": [
+    {
+     "name": "Proxy Auto Config URL",
+     "parameter": "ProxyAutoConfigURL",
+     "type": "String/Text",
+     "description": "Proxy Settings - Automatic proxy configuration URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy Auto Login",
+     "parameter": "ProxyAutoLogin",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Do not prompt for authentication if password is saved.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proxy HTTP Proxy",
+     "parameter": "ProxyHTTPProxy",
+     "type": "String/Text",
+     "description": "Proxy Settings - HTTP Proxy. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy Locked",
+     "parameter": "ProxyLocked",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Do not allow proxy settings to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proxy Mode",
+     "parameter": "ProxyMode",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Connection Type.",
+     "options": [
+      "none - No Proxy",
+      "system - Use system proxy settings",
+      "manual - Manual proxy configuration",
+      "autoDetect - Auto-detect proxy settings",
+      "autoConfig - Automatic proxy configuration",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proxy Passthrough",
+     "parameter": "ProxyPassthrough",
+     "type": "String/Text",
+     "description": "Proxy Settings - Proxy Passthrough. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy SOCKS Proxy",
+     "parameter": "ProxySOCKSProxy",
+     "type": "String/Text",
+     "description": "Proxy Settings - Host including port. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy SOCKS Version",
+     "parameter": "ProxySOCKSVersion",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Proxy SOCKSVersion.",
+     "options": [
+      "4 - SOCKS v4",
+      "5 - SOCKS v5",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proxy SSL Proxy",
+     "parameter": "ProxySSLProxy",
+     "type": "String/Text",
+     "description": "Proxy Settings - HTTPS Proxy. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy Use HTTP Proxy For All Protocols",
+     "parameter": "ProxyUseHTTPProxyForAllProtocols",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Use HTTP proxy for HTTPS.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proxy Use Proxy For DNS",
+     "parameter": "ProxyUseProxyForDNS",
+     "type": "Dropdown",
+     "description": "Proxy Settings - Proxy DNS when using SOCKS.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Search and Address Bar",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Search and Address Bar.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Search and Address Bar. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e23d997ff560125845084337dbc031164628dd5b62be2f78ff4799b242c48acd",
+   "variables": [
+    {
+     "name": "Go To Intranet Site For Single Word Entry In Address Bar",
+     "parameter": "GoToIntranetSiteForSingleWordEntryInAddressBar",
+     "type": "Dropdown",
+     "description": "Force direct intranet site navigation on single word entries in the address bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search Bar",
+     "parameter": "SearchBar",
+     "type": "Dropdown",
+     "description": "Search bar location.",
+     "options": [
+      "unified",
+      "separate",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search Engines Default",
+     "parameter": "SearchEnginesDefault",
+     "type": "String/Text",
+     "description": "Search - Default Search Engine. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Default Private",
+     "parameter": "SearchEnginesDefaultPrivate",
+     "type": "String/Text",
+     "description": "Search - Default search engine for private browsing. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Prevent Installs",
+     "parameter": "SearchEnginesPreventInstalls",
+     "type": "Dropdown",
+     "description": "Search - Prevent Search Engine Installs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search Engines Remove",
+     "parameter": "SearchEnginesRemove",
+     "type": "String/Text",
+     "description": "Search - Remove Search Engines. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Suggest Enabled",
+     "parameter": "SearchSuggestEnabled",
+     "type": "Dropdown",
+     "description": "Search - Search Suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Search Engine Definition",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Search Engine Definition.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Search Engine Definition. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "46dcef502d320ca70db5273e93120ffc6739b345e71676261e87fef6ba717fcf",
+   "variables": [
+    {
+     "name": "Search Engine Number",
+     "parameter": "SearchEngineNumber",
+     "type": "Dropdown",
+     "description": "Required. Position of the search engine. Use the numbers without gaps. Run the script once per search engine.",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "name": "Search Engines Add Alias",
+     "parameter": "SearchEnginesAddAlias",
+     "type": "String/Text",
+     "description": "Search - Alias. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Description",
+     "parameter": "SearchEnginesAddDescription",
+     "type": "String/Text",
+     "description": "Search - Description. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Encoding",
+     "parameter": "SearchEnginesAddEncoding",
+     "type": "String/Text",
+     "description": "Search - Encoding. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Icon URL",
+     "parameter": "SearchEnginesAddIconURL",
+     "type": "String/Text",
+     "description": "Search - Icon URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Method",
+     "parameter": "SearchEnginesAddMethod",
+     "type": "Dropdown",
+     "description": "Search - SearchEngine Method.",
+     "options": [
+      "GET",
+      "POST",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search Engines Add Name",
+     "parameter": "SearchEnginesAddName",
+     "type": "String/Text",
+     "description": "Search - Name. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Post Data",
+     "parameter": "SearchEnginesAddPostData",
+     "type": "String/Text",
+     "description": "Search - POST data. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add Suggest URL Template",
+     "parameter": "SearchEnginesAddSuggestURLTemplate",
+     "type": "String/Text",
+     "description": "Search - Suggest URL Template. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Engines Add URL Template",
+     "parameter": "SearchEnginesAddURLTemplate",
+     "type": "String/Text",
+     "description": "Search - URL Template. Text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Security and Troubleshooting",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Security and Troubleshooting.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Security and Troubleshooting. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "55cf56e0f906ee6dc2a298d4ab1a8ed128df7e239e9b8d6d7314ce5d24a564a8",
+   "variables": [
+    {
+     "name": "Block About Config",
+     "parameter": "BlockAboutConfig",
+     "type": "Dropdown",
+     "description": "Block about:config.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block About Profiles",
+     "parameter": "BlockAboutProfiles",
+     "type": "Dropdown",
+     "description": "Block about:profiles.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block About Support",
+     "parameter": "BlockAboutSupport",
+     "type": "Dropdown",
+     "description": "Block Troubleshooting Information.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Developer Tools",
+     "parameter": "DisableDeveloperTools",
+     "type": "Dropdown",
+     "description": "Disable Developer Tools.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Profile Refresh",
+     "parameter": "DisableProfileRefresh",
+     "type": "Dropdown",
+     "description": "Disable Profile Refresh.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Safe Mode",
+     "parameter": "DisableSafeMode",
+     "type": "Dropdown",
+     "description": "Disable Safe Mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Third Party Module Blocking",
+     "parameter": "DisableThirdPartyModuleBlocking",
+     "type": "Dropdown",
+     "description": "Disable Third Party Module Blocking.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hardware Acceleration",
+     "parameter": "HardwareAcceleration",
+     "type": "Dropdown",
+     "description": "Hardware Acceleration.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy Profiles",
+     "parameter": "LegacyProfiles",
+     "type": "Dropdown",
+     "description": "Legacy Profiles.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Site Policies",
+     "parameter": "SitePolicies",
+     "type": "String/Text",
+     "description": "Site Policies (JSON). JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Website Filter Block",
+     "parameter": "WebsiteFilterBlock",
+     "type": "String/Text",
+     "description": "Blocked websites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Website Filter Exceptions",
+     "parameter": "WebsiteFilterExceptions",
+     "type": "String/Text",
+     "description": "Exceptions to blocked websites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "XSLT Enabled",
+     "parameter": "XSLTEnabled",
+     "type": "Dropdown",
+     "description": "Enable XSLT.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Tracking Protection and Telemetry",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Tracking Protection and Telemetry.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Tracking Protection and Telemetry. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8f91c45e581cc76c9b9734565d401cecdcd6f46e8ec99c3fa1b14895a795c88d",
+   "variables": [
+    {
+     "name": "Disable Firefox Studies",
+     "parameter": "DisableFirefoxStudies",
+     "type": "Dropdown",
+     "description": "Disable Firefox Studies.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Remote Improvements",
+     "parameter": "DisableRemoteImprovements",
+     "type": "Dropdown",
+     "description": "Disable Remote Improvements.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Remote Settings And Accept Security Consequences",
+     "parameter": "DisableRemoteSettingsAndAcceptSecurityConsequences",
+     "type": "Dropdown",
+     "description": "Disable Remote Settings and accept security consequences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Telemetry",
+     "parameter": "DisableTelemetry",
+     "type": "Dropdown",
+     "description": "Disable Telemetry.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Baseline Exceptions",
+     "parameter": "EnableTrackingProtectionBaselineExceptions",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Baseline Exceptions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Category",
+     "parameter": "EnableTrackingProtectionCategory",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Tracking Protection Mode.",
+     "options": [
+      "strict",
+      "standard",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Convenience Exceptions",
+     "parameter": "EnableTrackingProtectionConvenienceExceptions",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Convenience Exceptions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Cryptomining",
+     "parameter": "EnableTrackingProtectionCryptomining",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Cryptomining.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Email Tracking",
+     "parameter": "EnableTrackingProtectionEmailTracking",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Email Tracking.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Exceptions",
+     "parameter": "EnableTrackingProtectionExceptions",
+     "type": "String/Text",
+     "description": "Tracking Protection - Exceptions. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable Tracking Protection Fingerprinting",
+     "parameter": "EnableTrackingProtectionFingerprinting",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Fingerprinting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Locked",
+     "parameter": "EnableTrackingProtectionLocked",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Do not allow tracking protection preferences to be changed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Suspected Fingerprinting",
+     "parameter": "EnableTrackingProtectionSuspectedFingerprinting",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Suspected Fingerprinting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Tracking Protection Value",
+     "parameter": "EnableTrackingProtectionValue",
+     "type": "Dropdown",
+     "description": "Tracking Protection - Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Firefox - Updates",
+   "file": "scripts/Firefox/Windows - Computer - Firefox - Updates.ps1",
+   "scope": "Computer",
+   "app": "Firefox",
+   "description": "Sets Mozilla Firefox policies: Updates. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e010420ba8b7dc4a599850e883817430489a7f24ca473c6bd3029a2184884394",
+   "variables": [
+    {
+     "name": "App Auto Update",
+     "parameter": "AppAutoUpdate",
+     "type": "Dropdown",
+     "description": "Application Autoupdate.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "App Update Pin",
+     "parameter": "AppUpdatePin",
+     "type": "String/Text",
+     "description": "Pin updates to a specific version. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "App Update URL",
+     "parameter": "AppUpdateURL",
+     "type": "String/Text",
+     "description": "Custom Update URL. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Background App Update",
+     "parameter": "BackgroundAppUpdate",
+     "type": "Dropdown",
+     "description": "Background updater.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable App Update",
+     "parameter": "DisableAppUpdate",
+     "type": "Dropdown",
+     "description": "Disable Update.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable System Addon Update",
+     "parameter": "DisableSystemAddonUpdate",
+     "type": "Dropdown",
+     "description": "Disable System Addon Updates.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extension Update",
+     "parameter": "ExtensionUpdate",
+     "type": "Dropdown",
+     "description": "Extensions - Extension Update.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manual App Update Only",
+     "parameter": "ManualAppUpdateOnly",
+     "type": "Dropdown",
+     "description": "Manual Update Only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Relaunch Required Notification Period Hours",
+     "parameter": "RelaunchRequiredNotificationPeriodHours",
+     "type": "String/Text",
+     "description": "Required Relaunch After Update - Notification period (hours). Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Relaunch Required Restart Time Of Day Hour",
+     "parameter": "RelaunchRequiredRestartTimeOfDayHour",
+     "type": "String/Text",
+     "description": "Required Relaunch After Update - Relaunch hour. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Relaunch Required Restart Time Of Day Minute",
+     "parameter": "RelaunchRequiredRestartTimeOfDayMinute",
+     "type": "String/Text",
+     "description": "Required Relaunch After Update - Relaunch minute. Whole number. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

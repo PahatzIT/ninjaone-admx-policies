@@ -1,0 +1,3361 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Office",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Office - AI Content Safety General",
+   "file": "scripts/MS Office/Windows - Computer - Office - AI Content Safety General.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: AI Content Safety General. Settings: Disable local content safety in general for the computer., Allowed severity of hate content in general for the computer., Allowed severity of violent content in general for the computer., Allowed severity of sexual content in general for the computer., Allowed severity of self-harm content in general for the computer. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "48704deb2c3359e82b0b3cf9f6947b2f0140e4f129b662f3f619e1442309647f",
+   "variables": [
+    {
+     "name": "Disable local content safety in general for the computer",
+     "parameter": "DisableLocalContentSafetyInGeneralForTheComputer",
+     "type": "Dropdown",
+     "description": "Disable local content safety in general for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content in general for the computer",
+     "parameter": "AllowedSeverityOfHateContentInGeneralForTheComputer",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content in general for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content in general for the computer",
+     "parameter": "AllowedSeverityOfViolentContentInGeneralForTheComputer",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content in general for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content in general for the computer",
+     "parameter": "AllowedSeverityOfSexualContentInGeneralForTheComputer",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content in general for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content in general for the computer",
+     "parameter": "AllowedSeverityOfSelfHarmContentInGeneralForTheComputer",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content in general for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - AI General",
+   "file": "scripts/MS Office/Windows - Computer - Office - AI General.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: AI General. Settings: Disable local training of all features for the computer., Disable local training of the Adaptive Floatie feature for the computer. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f43bd8d7940b44858daa4144632bc92dc7b27fd008f8a32176ce7da1bbb43430",
+   "variables": [
+    {
+     "name": "Disable local training of all features for the computer",
+     "parameter": "DisableLocalTrainingOfAllFeaturesForTheComputer",
+     "type": "Dropdown",
+     "description": "Disable local training of all features for the computer. Registry: disabletraining, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable local training of the Adaptive Floatie feature for the computer",
+     "parameter": "DisableLocalTrainingOfTheAdaptiveFloatieFeatureForTheComputer",
+     "type": "Dropdown",
+     "description": "Disable local training of the Adaptive Floatie feature for the computer. Registry: disabletrainingofadaptivefloatie, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - AI Specific General 1",
+   "file": "scripts/MS Office/Windows - Computer - Office - AI Specific General 1.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: AI Specific General 1. Settings: Disable local content safety to and from the Rewrite scenario for the computer., Allowed severity of hate content to and from the Rewrite scenario for the computer., Allowed severity of violent content to and from the Rewrite scenario for the computer., Allowed severity of sexual content to and from the Rewrite scenario for the computer., Allowed severity of self-harm content to and from the. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "fe8f7ded112b6eed0407ec9cc356525089a542a1bd42ba85da3098743bf9f4cc",
+   "variables": [
+    {
+     "name": "Disable local content safety to and from the Rewrite scenario for the computer",
+     "parameter": "DisableLocalContentSafetyToAndFromTheRewriteScenarioForTheComputer",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Rewrite scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Rewrite scenario for the",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheRewriteScenarioForThe",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Rewrite scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Rewrite scenario for the",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheRewriteScenarioForThe",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Rewrite scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Rewrite scenario for the",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheRewriteScenarioForThe",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Rewrite scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Rewrite scenario for the",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheRewriteScenarioForThe",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Rewrite scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Prompt Assistance scenario for",
+     "parameter": "DisableLocalContentSafetyToAndFromThePromptAssistanceScenarioFor",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Prompt Assistance scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Prompt Assistance scenario",
+     "parameter": "AllowedSeverityOfHateContentToAndFromThePromptAssistanceScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Prompt Assistance scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Prompt Assistance scenario",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromThePromptAssistanceScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Prompt Assistance scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Prompt Assistance scenario",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromThePromptAssistanceScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Prompt Assistance scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Prompt Assistance",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromThePromptAssistance",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Prompt Assistance scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Alternative Text scenario for the",
+     "parameter": "DisableLocalContentSafetyToAndFromTheAlternativeTextScenarioForThe",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Alternative Text scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Alternative Text scenario for",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheAlternativeTextScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Alternative Text scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Alternative Text scenario",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheAlternativeTextScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Alternative Text scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Alternative Text scenario",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheAlternativeTextScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Alternative Text scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Alternative Text",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheAlternativeText",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Alternative Text scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Summarization scenario for the",
+     "parameter": "DisableLocalContentSafetyToAndFromTheSummarizationScenarioForThe",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Summarization scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Summarization scenario for",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheSummarizationScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Summarization scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Summarization scenario for",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheSummarizationScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Summarization scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - AI Specific General 2",
+   "file": "scripts/MS Office/Windows - Computer - Office - AI Specific General 2.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: AI Specific General 2. Settings: Allowed severity of sexual content to and from the Summarization scenario for the computer., Allowed severity of self-harm content to and from the Summarization scenario for the computer., Disable local content safety to and from the Summarization with References scenario for the computer., Allowed severity of hate content to and from the Summarization with References scenario for the. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "070291bf9c5e9edfe2a20ae80d18338b88831d63293eeb88d37c6db1754be578",
+   "variables": [
+    {
+     "name": "Allowed severity of sexual content to and from the Summarization scenario for",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheSummarizationScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Summarization scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Summarization scenario",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheSummarizationScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Summarization scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Summarization with References",
+     "parameter": "DisableLocalContentSafetyToAndFromTheSummarizationWithReferences",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Summarization with References scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Summarization with References",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheSummarizationWithReferences",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Summarization with References scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Summarization with",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheSummarizationWith",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Summarization with References scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Summarization with",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheSummarizationWith",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Summarization with References scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Summarization with",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheSummarizationWith",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Summarization with References scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Image Question and Answering",
+     "parameter": "DisableLocalContentSafetyToAndFromTheImageQuestionAndAnswering",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Image Question and Answering scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Image Question and Answering",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheImageQuestionAndAnswering",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Image Question and Answering scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Image Question and",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheImageQuestionAnd",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Image Question and Answering scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Image Question and",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheImageQuestionAnd",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Image Question and Answering scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Image Question and",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheImageQuestionAnd",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Image Question and Answering scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable local content safety to and from the Text to Table scenario for the",
+     "parameter": "DisableLocalContentSafetyToAndFromTheTextToTableScenarioForThe",
+     "type": "Dropdown",
+     "description": "Disable local content safety to and from the Text to Table scenario for the computer. Registry: disablecontentsafety, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowed severity of hate content to and from the Text to Table scenario for",
+     "parameter": "AllowedSeverityOfHateContentToAndFromTheTextToTableScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of hate content to and from the Text to Table scenario for the computer. Whole number from 0 to 7. Registry: allowedhatecontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of violent content to and from the Text to Table scenario for",
+     "parameter": "AllowedSeverityOfViolentContentToAndFromTheTextToTableScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of violent content to and from the Text to Table scenario for the computer. Whole number from 0 to 7. Registry: allowedviolentcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of sexual content to and from the Text to Table scenario for",
+     "parameter": "AllowedSeverityOfSexualContentToAndFromTheTextToTableScenarioFor",
+     "type": "String/Text",
+     "description": "Allowed severity of sexual content to and from the Text to Table scenario for the computer. Whole number from 0 to 7. Registry: allowedsexualcontent. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed severity of self harm content to and from the Text to Table scenario",
+     "parameter": "AllowedSeverityOfSelfHarmContentToAndFromTheTextToTableScenario",
+     "type": "String/Text",
+     "description": "Allowed severity of self-harm content to and from the Text to Table scenario for the computer. Whole number from 0 to 7. Registry: allowedselfharmcontent. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Global Options",
+   "file": "scripts/MS Office/Windows - Computer - Office - Global Options.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Global Options. Settings: Default Office theme. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8201a9dfc3c4ed77b23b3eadeb05f3a25779a81afb77f69bcd42ca2e6cf49e0f",
+   "variables": [
+    {
+     "name": "Default Office theme",
+     "parameter": "DefaultOfficeTheme",
+     "type": "Dropdown",
+     "description": "Default Office theme. Registry: default ui theme.",
+     "options": [
+      "0 - Colorful",
+      "3 - Dark Gray",
+      "4 - Black",
+      "5 - White",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Licensing Settings",
+   "file": "scripts/MS Office/Windows - Computer - Office - Licensing Settings.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Licensing Settings. Settings: Enable EDU Org ID Sign In in Office from Windows Store, Use shared computer activation, Specify the location to save the licensing token used by shared computer activation, Use a device-based license for Microsoft 365 Apps for enterprise, Use Viewer Mode. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "290567a3329b943ca45b4d16762cae85489bcce00eef009972362084e94f5569",
+   "variables": [
+    {
+     "name": "Enable EDU Org ID Sign In in Office from Windows Store",
+     "parameter": "EnableEDUOrgIDSignInInOfficeFromWindowsStore",
+     "type": "Dropdown",
+     "description": "Enable EDU Org ID Sign In in Office from Windows Store. Registry: orgideduenabledcentennial, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use shared computer activation",
+     "parameter": "UseSharedComputerActivation",
+     "type": "Dropdown",
+     "description": "Use shared computer activation. Registry: sharedcomputerlicensing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify the location to save the licensing token used by shared computer",
+     "parameter": "SpecifyTheLocationToSaveTheLicensingTokenUsedBySharedComputer",
+     "type": "String/Text",
+     "description": "Specify the location to save the licensing token used by shared computer activation. Text. Registry: sclcacheoverridedirectory. Disable or Not Configured are also possible.",
+     "options": []
+    },
+    {
+     "name": "Use a device based license for Microsoft 365 Apps for enterprise",
+     "parameter": "UseADeviceBasedLicenseForMicrosoft365AppsForEnterprise",
+     "type": "Dropdown",
+     "description": "Use a device-based license for Microsoft 365 Apps for enterprise. Registry: dbsproplus, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Viewer Mode",
+     "parameter": "UseViewerMode",
+     "type": "Dropdown",
+     "description": "Use Viewer Mode. Registry: viewermode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Microsoft 365 Copilot",
+   "file": "scripts/MS Office/Windows - Computer - Office - Microsoft 365 Copilot.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Microsoft 365 Copilot. Settings: Allow Copilot to Read Device Content and Information, Allow Copilot to Search Files on This Device, Allow Copilot to Modify Files on This Device, Allow Copilot to Upload Local Files to Microsoft 365, Block Folders for Copilot Device Access, Preinstall Copilot Code Tab Components. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9459c1cb3426107b60ec9805c6d4cf0ae92e5ad7a33ed0772c8719d0621603c5",
+   "variables": [
+    {
+     "name": "Allow Copilot to Read Device Content and Information",
+     "parameter": "AllowCopilotToReadDeviceContentAndInformation",
+     "type": "Dropdown",
+     "description": "Allow Copilot to Read Device Content and Information. Registry: copilotdevicereadenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Copilot to Search Files on This Device",
+     "parameter": "AllowCopilotToSearchFilesOnThisDevice",
+     "type": "Dropdown",
+     "description": "Allow Copilot to Search Files on This Device. Registry: copilotdevicesearchenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Copilot to Modify Files on This Device",
+     "parameter": "AllowCopilotToModifyFilesOnThisDevice",
+     "type": "Dropdown",
+     "description": "Allow Copilot to Modify Files on This Device. Registry: copilotdevicewriteenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Copilot to Upload Local Files to Microsoft 365",
+     "parameter": "AllowCopilotToUploadLocalFilesToMicrosoft365",
+     "type": "Dropdown",
+     "description": "Allow Copilot to Upload Local Files to Microsoft 365. Registry: copilotdevicefileuploadenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block Folders for Copilot Device Access",
+     "parameter": "BlockFoldersForCopilotDeviceAccess",
+     "type": "String/Text",
+     "description": "Block Folders for Copilot Device Access. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Preinstall Copilot Code Tab Components",
+     "parameter": "PreinstallCopilotCodeTabComponents",
+     "type": "Dropdown",
+     "description": "Preinstall Copilot Code Tab Components. Registry: copilotdevicecodetabpreinstall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Miscellaneous",
+   "file": "scripts/MS Office/Windows - Computer - Office - Miscellaneous.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Miscellaneous. Settings: File Previewing, Prevent document inspectors from running, Show the Update Channel option to allow users to select an update channel. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "85806b92f31cc423c78780b6efc902c5f5e76bac0ecbd453d270fb9c08befaed",
+   "variables": [
+    {
+     "name": "File Previewing",
+     "parameter": "FilePreviewing",
+     "type": "String/Text",
+     "description": "File Previewing. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent document inspectors from running",
+     "parameter": "PreventDocumentInspectorsFromRunning",
+     "type": "String/Text",
+     "description": "Prevent document inspectors from running. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannel",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel. Registry: suppressofficechannelselector, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel Beta",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannelBeta",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Beta Channel. Registry: insiderfast.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel 2",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannel2",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Current Channel (Preview). Registry: firstreleasecurrent.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel 3",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannel3",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Current Channel. Registry: current.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel 4",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannel4",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Monthly Enterprise Channel. Registry: monthlyenterprise.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel Semi",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannelSemi",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Semi-Annual Enterprise Channel (Preview). Registry: firstreleasedeferred.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the Update Channel option to allow users to select an update channel Semi 2",
+     "parameter": "ShowTheUpdateChannelOptionToAllowUsersToSelectAnUpdateChannelSemi2",
+     "type": "Dropdown",
+     "description": "Show the Update Channel option to allow users to select an update channel - Semi-Annual Enterprise Channel. Registry: deferred.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings General",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings General.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings General. Settings: Disable Package Repair, Disable VBA for Office applications, Graphics filter import. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "aa36021c2c664b690deb5f5bbea2378e6b8aaa3d65a2186c2b1adc6cb129241e",
+   "variables": [
+    {
+     "name": "Disable Package Repair",
+     "parameter": "DisablePackageRepair",
+     "type": "Dropdown",
+     "description": "Disable Package Repair. Registry: disablepackagerepair, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable VBA for Office applications",
+     "parameter": "DisableVBAForOfficeApplications",
+     "type": "Dropdown",
+     "description": "Disable VBA for Office applications. Registry: vbaoff, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Graphics filter import",
+     "parameter": "GraphicsFilterImport",
+     "type": "Dropdown",
+     "description": "Graphics filter import. Registry: allowlistenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 1",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 1.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 1. Settings: Restrict ActiveX Install. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "df158efa1cfeb12ab79399898d0bac71c9f29f7e3e8dff2d2cdaf49329304cbf",
+   "variables": [
+    {
+     "name": "Restrict ActiveX Install groove exe",
+     "parameter": "RestrictActiveXInstallGrooveExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install excel exe",
+     "parameter": "RestrictActiveXInstallExcelExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install mspub exe",
+     "parameter": "RestrictActiveXInstallMspubExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install powerpnt exe",
+     "parameter": "RestrictActiveXInstallPowerpntExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install pptview exe",
+     "parameter": "RestrictActiveXInstallPptviewExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install visio exe",
+     "parameter": "RestrictActiveXInstallVisioExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install winproj exe",
+     "parameter": "RestrictActiveXInstallWinprojExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install winword exe",
+     "parameter": "RestrictActiveXInstallWinwordExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install outlook exe",
+     "parameter": "RestrictActiveXInstallOutlookExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install spDesign exe",
+     "parameter": "RestrictActiveXInstallSpDesignExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install exprwd exe",
+     "parameter": "RestrictActiveXInstallExprwdExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install msaccess exe",
+     "parameter": "RestrictActiveXInstallMsaccessExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install onent exe",
+     "parameter": "RestrictActiveXInstallOnentExe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict ActiveX Install mse7 exe",
+     "parameter": "RestrictActiveXInstallMse7Exe",
+     "type": "Dropdown",
+     "description": "Restrict ActiveX Install - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 2",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 2.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 2. Settings: Restrict File Download. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "886162255fec2aea90037ab0f433af3ce94f896f3f8fa62f7dd590fb9e79317b",
+   "variables": [
+    {
+     "name": "Restrict File Download groove exe",
+     "parameter": "RestrictFileDownloadGrooveExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download excel exe",
+     "parameter": "RestrictFileDownloadExcelExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download mspub exe",
+     "parameter": "RestrictFileDownloadMspubExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download powerpnt exe",
+     "parameter": "RestrictFileDownloadPowerpntExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download pptview exe",
+     "parameter": "RestrictFileDownloadPptviewExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download visio exe",
+     "parameter": "RestrictFileDownloadVisioExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download winproj exe",
+     "parameter": "RestrictFileDownloadWinprojExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download winword exe",
+     "parameter": "RestrictFileDownloadWinwordExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download outlook exe",
+     "parameter": "RestrictFileDownloadOutlookExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download spDesign exe",
+     "parameter": "RestrictFileDownloadSpDesignExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download exprwd exe",
+     "parameter": "RestrictFileDownloadExprwdExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download msaccess exe",
+     "parameter": "RestrictFileDownloadMsaccessExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download onent exe",
+     "parameter": "RestrictFileDownloadOnentExe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict File Download mse7 exe",
+     "parameter": "RestrictFileDownloadMse7Exe",
+     "type": "Dropdown",
+     "description": "Restrict File Download - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 3",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 3.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 3. Settings: Add-on Management. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e6e4fdf4d53fc2a05bc6ec451716ebecfb9d0a8012098b54f8095d5974d987e5",
+   "variables": [
+    {
+     "name": "Add on Management groove exe",
+     "parameter": "AddOnManagementGrooveExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management excel exe",
+     "parameter": "AddOnManagementExcelExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management mspub exe",
+     "parameter": "AddOnManagementMspubExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management powerpnt exe",
+     "parameter": "AddOnManagementPowerpntExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management pptview exe",
+     "parameter": "AddOnManagementPptviewExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management visio exe",
+     "parameter": "AddOnManagementVisioExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management winproj exe",
+     "parameter": "AddOnManagementWinprojExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management winword exe",
+     "parameter": "AddOnManagementWinwordExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management outlook exe",
+     "parameter": "AddOnManagementOutlookExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management spDesign exe",
+     "parameter": "AddOnManagementSpDesignExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management exprwd exe",
+     "parameter": "AddOnManagementExprwdExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management msaccess exe",
+     "parameter": "AddOnManagementMsaccessExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management onent exe",
+     "parameter": "AddOnManagementOnentExe",
+     "type": "Dropdown",
+     "description": "Add-on Management - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add on Management mse7 exe",
+     "parameter": "AddOnManagementMse7Exe",
+     "type": "Dropdown",
+     "description": "Add-on Management - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 4",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 4.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 4. Settings: Local Machine Zone Lockdown Security. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a2d3c3d08b5a007a79a544d25be64d4131967297a56a8867bb40dd5467c93bd0",
+   "variables": [
+    {
+     "name": "Local Machine Zone Lockdown Security groove exe",
+     "parameter": "LocalMachineZoneLockdownSecurityGrooveExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security excel exe",
+     "parameter": "LocalMachineZoneLockdownSecurityExcelExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security mspub exe",
+     "parameter": "LocalMachineZoneLockdownSecurityMspubExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security powerpnt exe",
+     "parameter": "LocalMachineZoneLockdownSecurityPowerpntExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security pptview exe",
+     "parameter": "LocalMachineZoneLockdownSecurityPptviewExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security visio exe",
+     "parameter": "LocalMachineZoneLockdownSecurityVisioExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security winproj exe",
+     "parameter": "LocalMachineZoneLockdownSecurityWinprojExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security winword exe",
+     "parameter": "LocalMachineZoneLockdownSecurityWinwordExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security outlook exe",
+     "parameter": "LocalMachineZoneLockdownSecurityOutlookExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security spDesign exe",
+     "parameter": "LocalMachineZoneLockdownSecuritySpDesignExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security exprwd exe",
+     "parameter": "LocalMachineZoneLockdownSecurityExprwdExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security msaccess exe",
+     "parameter": "LocalMachineZoneLockdownSecurityMsaccessExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security onent exe",
+     "parameter": "LocalMachineZoneLockdownSecurityOnentExe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Machine Zone Lockdown Security mse7 exe",
+     "parameter": "LocalMachineZoneLockdownSecurityMse7Exe",
+     "type": "Dropdown",
+     "description": "Local Machine Zone Lockdown Security - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 5",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 5.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 5. Settings: Consistent Mime Handling. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e18a4681dfed26207639171d25a40ec077071c7a3ea6fdcb742e2be68c1a8515",
+   "variables": [
+    {
+     "name": "Consistent Mime Handling groove exe",
+     "parameter": "ConsistentMimeHandlingGrooveExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling excel exe",
+     "parameter": "ConsistentMimeHandlingExcelExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling mspub exe",
+     "parameter": "ConsistentMimeHandlingMspubExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling powerpnt exe",
+     "parameter": "ConsistentMimeHandlingPowerpntExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling pptview exe",
+     "parameter": "ConsistentMimeHandlingPptviewExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling visio exe",
+     "parameter": "ConsistentMimeHandlingVisioExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling winproj exe",
+     "parameter": "ConsistentMimeHandlingWinprojExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling winword exe",
+     "parameter": "ConsistentMimeHandlingWinwordExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling outlook exe",
+     "parameter": "ConsistentMimeHandlingOutlookExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling spDesign exe",
+     "parameter": "ConsistentMimeHandlingSpDesignExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling exprwd exe",
+     "parameter": "ConsistentMimeHandlingExprwdExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling msaccess exe",
+     "parameter": "ConsistentMimeHandlingMsaccessExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling onent exe",
+     "parameter": "ConsistentMimeHandlingOnentExe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Consistent Mime Handling mse7 exe",
+     "parameter": "ConsistentMimeHandlingMse7Exe",
+     "type": "Dropdown",
+     "description": "Consistent Mime Handling - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 6",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 6.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 6. Settings: Mime Sniffing Safety Feature. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "94f739642e7f168b9c3e18055c11d685e005ea6c2e2f0da8beb506f56f2e1584",
+   "variables": [
+    {
+     "name": "Mime Sniffing Safety Feature groove exe",
+     "parameter": "MimeSniffingSafetyFeatureGrooveExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature excel exe",
+     "parameter": "MimeSniffingSafetyFeatureExcelExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature mspub exe",
+     "parameter": "MimeSniffingSafetyFeatureMspubExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature powerpnt exe",
+     "parameter": "MimeSniffingSafetyFeaturePowerpntExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature pptview exe",
+     "parameter": "MimeSniffingSafetyFeaturePptviewExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature visio exe",
+     "parameter": "MimeSniffingSafetyFeatureVisioExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature winproj exe",
+     "parameter": "MimeSniffingSafetyFeatureWinprojExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature winword exe",
+     "parameter": "MimeSniffingSafetyFeatureWinwordExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature outlook exe",
+     "parameter": "MimeSniffingSafetyFeatureOutlookExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature spDesign exe",
+     "parameter": "MimeSniffingSafetyFeatureSpDesignExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature exprwd exe",
+     "parameter": "MimeSniffingSafetyFeatureExprwdExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature msaccess exe",
+     "parameter": "MimeSniffingSafetyFeatureMsaccessExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature onent exe",
+     "parameter": "MimeSniffingSafetyFeatureOnentExe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mime Sniffing Safety Feature mse7 exe",
+     "parameter": "MimeSniffingSafetyFeatureMse7Exe",
+     "type": "Dropdown",
+     "description": "Mime Sniffing Safety Feature - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 7",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 7.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 7. Settings: Object Caching Protection. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "bddea288105837b9a4aa92263169615d0f3df33d5801686c02ad6dd89a03cebe",
+   "variables": [
+    {
+     "name": "Object Caching Protection groove exe",
+     "parameter": "ObjectCachingProtectionGrooveExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection excel exe",
+     "parameter": "ObjectCachingProtectionExcelExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection mspub exe",
+     "parameter": "ObjectCachingProtectionMspubExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection powerpnt exe",
+     "parameter": "ObjectCachingProtectionPowerpntExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection pptview exe",
+     "parameter": "ObjectCachingProtectionPptviewExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection visio exe",
+     "parameter": "ObjectCachingProtectionVisioExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection winproj exe",
+     "parameter": "ObjectCachingProtectionWinprojExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection winword exe",
+     "parameter": "ObjectCachingProtectionWinwordExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection outlook exe",
+     "parameter": "ObjectCachingProtectionOutlookExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection spDesign exe",
+     "parameter": "ObjectCachingProtectionSpDesignExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection exprwd exe",
+     "parameter": "ObjectCachingProtectionExprwdExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection msaccess exe",
+     "parameter": "ObjectCachingProtectionMsaccessExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection onent exe",
+     "parameter": "ObjectCachingProtectionOnentExe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Object Caching Protection mse7 exe",
+     "parameter": "ObjectCachingProtectionMse7Exe",
+     "type": "Dropdown",
+     "description": "Object Caching Protection - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 8",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 8.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 8. Settings: Scripted Window Security Restrictions. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c8db0bd08404e9f79c66888ad03d1455063292e2f828219148fcaa5d606e48ca",
+   "variables": [
+    {
+     "name": "Scripted Window Security Restrictions groove exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsGrooveExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions excel exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsExcelExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions mspub exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsMspubExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions powerpnt exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsPowerpntExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions pptview exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsPptviewExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions visio exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsVisioExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions winproj exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsWinprojExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions winword exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsWinwordExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions outlook exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsOutlookExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions spDesign exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsSpDesignExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions exprwd exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsExprwdExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions msaccess exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsMsaccessExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions onent exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsOnentExe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scripted Window Security Restrictions mse7 exe",
+     "parameter": "ScriptedWindowSecurityRestrictionsMse7Exe",
+     "type": "Dropdown",
+     "description": "Scripted Window Security Restrictions - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 9",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 9.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 9. Settings: Protection From Zone Elevation. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "fc13b17c8e8937d9ed12af7dde9601d0fc49b4bdfe93828bc69a8070936546a0",
+   "variables": [
+    {
+     "name": "Protection From Zone Elevation groove exe",
+     "parameter": "ProtectionFromZoneElevationGrooveExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation excel exe",
+     "parameter": "ProtectionFromZoneElevationExcelExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation mspub exe",
+     "parameter": "ProtectionFromZoneElevationMspubExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation powerpnt exe",
+     "parameter": "ProtectionFromZoneElevationPowerpntExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation pptview exe",
+     "parameter": "ProtectionFromZoneElevationPptviewExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation visio exe",
+     "parameter": "ProtectionFromZoneElevationVisioExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation winproj exe",
+     "parameter": "ProtectionFromZoneElevationWinprojExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation winword exe",
+     "parameter": "ProtectionFromZoneElevationWinwordExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation outlook exe",
+     "parameter": "ProtectionFromZoneElevationOutlookExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation spDesign exe",
+     "parameter": "ProtectionFromZoneElevationSpDesignExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation exprwd exe",
+     "parameter": "ProtectionFromZoneElevationExprwdExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation msaccess exe",
+     "parameter": "ProtectionFromZoneElevationMsaccessExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation onent exe",
+     "parameter": "ProtectionFromZoneElevationOnentExe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Protection From Zone Elevation mse7 exe",
+     "parameter": "ProtectionFromZoneElevationMse7Exe",
+     "type": "Dropdown",
+     "description": "Protection From Zone Elevation - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 10",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 10.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 10. Settings: Information Bar. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e8972743edd9c0e8db850ddfaa2c1b8b55f18f6b4617a1158e1b034bf5373878",
+   "variables": [
+    {
+     "name": "Information Bar groove exe",
+     "parameter": "InformationBarGrooveExe",
+     "type": "Dropdown",
+     "description": "Information Bar - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar excel exe",
+     "parameter": "InformationBarExcelExe",
+     "type": "Dropdown",
+     "description": "Information Bar - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar mspub exe",
+     "parameter": "InformationBarMspubExe",
+     "type": "Dropdown",
+     "description": "Information Bar - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar powerpnt exe",
+     "parameter": "InformationBarPowerpntExe",
+     "type": "Dropdown",
+     "description": "Information Bar - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar pptview exe",
+     "parameter": "InformationBarPptviewExe",
+     "type": "Dropdown",
+     "description": "Information Bar - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar visio exe",
+     "parameter": "InformationBarVisioExe",
+     "type": "Dropdown",
+     "description": "Information Bar - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar winproj exe",
+     "parameter": "InformationBarWinprojExe",
+     "type": "Dropdown",
+     "description": "Information Bar - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar winword exe",
+     "parameter": "InformationBarWinwordExe",
+     "type": "Dropdown",
+     "description": "Information Bar - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar outlook exe",
+     "parameter": "InformationBarOutlookExe",
+     "type": "Dropdown",
+     "description": "Information Bar - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar spDesign exe",
+     "parameter": "InformationBarSpDesignExe",
+     "type": "Dropdown",
+     "description": "Information Bar - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar exprwd exe",
+     "parameter": "InformationBarExprwdExe",
+     "type": "Dropdown",
+     "description": "Information Bar - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar msaccess exe",
+     "parameter": "InformationBarMsaccessExe",
+     "type": "Dropdown",
+     "description": "Information Bar - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar onent exe",
+     "parameter": "InformationBarOnentExe",
+     "type": "Dropdown",
+     "description": "Information Bar - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Information Bar mse7 exe",
+     "parameter": "InformationBarMse7Exe",
+     "type": "Dropdown",
+     "description": "Information Bar - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 11",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 11.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 11. Settings: Disable user name and password. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cee1e39bf5929bff436d188726ebc706916a7f6b675626d570080df0bf898d8b",
+   "variables": [
+    {
+     "name": "Disable user name and password groove exe",
+     "parameter": "DisableUserNameAndPasswordGrooveExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password excel exe",
+     "parameter": "DisableUserNameAndPasswordExcelExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password mspub exe",
+     "parameter": "DisableUserNameAndPasswordMspubExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password powerpnt exe",
+     "parameter": "DisableUserNameAndPasswordPowerpntExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password pptview exe",
+     "parameter": "DisableUserNameAndPasswordPptviewExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password visio exe",
+     "parameter": "DisableUserNameAndPasswordVisioExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password winproj exe",
+     "parameter": "DisableUserNameAndPasswordWinprojExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password winword exe",
+     "parameter": "DisableUserNameAndPasswordWinwordExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password outlook exe",
+     "parameter": "DisableUserNameAndPasswordOutlookExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password spDesign exe",
+     "parameter": "DisableUserNameAndPasswordSpDesignExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password exprwd exe",
+     "parameter": "DisableUserNameAndPasswordExprwdExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password msaccess exe",
+     "parameter": "DisableUserNameAndPasswordMsaccessExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password onent exe",
+     "parameter": "DisableUserNameAndPasswordOnentExe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable user name and password mse7 exe",
+     "parameter": "DisableUserNameAndPasswordMse7Exe",
+     "type": "Dropdown",
+     "description": "Disable user name and password - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 12",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 12.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 12. Settings: Bind to object. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0630535c157b25776cec1987ed17bfb66779ed5f7911ab7e1f27e98518a7fcfa",
+   "variables": [
+    {
+     "name": "Bind to object groove exe",
+     "parameter": "BindToObjectGrooveExe",
+     "type": "Dropdown",
+     "description": "Bind to object - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object excel exe",
+     "parameter": "BindToObjectExcelExe",
+     "type": "Dropdown",
+     "description": "Bind to object - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object mspub exe",
+     "parameter": "BindToObjectMspubExe",
+     "type": "Dropdown",
+     "description": "Bind to object - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object powerpnt exe",
+     "parameter": "BindToObjectPowerpntExe",
+     "type": "Dropdown",
+     "description": "Bind to object - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object pptview exe",
+     "parameter": "BindToObjectPptviewExe",
+     "type": "Dropdown",
+     "description": "Bind to object - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object visio exe",
+     "parameter": "BindToObjectVisioExe",
+     "type": "Dropdown",
+     "description": "Bind to object - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object winproj exe",
+     "parameter": "BindToObjectWinprojExe",
+     "type": "Dropdown",
+     "description": "Bind to object - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object winword exe",
+     "parameter": "BindToObjectWinwordExe",
+     "type": "Dropdown",
+     "description": "Bind to object - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object outlook exe",
+     "parameter": "BindToObjectOutlookExe",
+     "type": "Dropdown",
+     "description": "Bind to object - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object spDesign exe",
+     "parameter": "BindToObjectSpDesignExe",
+     "type": "Dropdown",
+     "description": "Bind to object - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object exprwd exe",
+     "parameter": "BindToObjectExprwdExe",
+     "type": "Dropdown",
+     "description": "Bind to object - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object msaccess exe",
+     "parameter": "BindToObjectMsaccessExe",
+     "type": "Dropdown",
+     "description": "Bind to object - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object onent exe",
+     "parameter": "BindToObjectOnentExe",
+     "type": "Dropdown",
+     "description": "Bind to object - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bind to object mse7 exe",
+     "parameter": "BindToObjectMse7Exe",
+     "type": "Dropdown",
+     "description": "Bind to object - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 13",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 13.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 13. Settings: Saved from URL. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b9a3907870f10b48ce4c44f830ed0e667eef50add130101339f96c4f2fb9614f",
+   "variables": [
+    {
+     "name": "Saved from URL groove exe",
+     "parameter": "SavedFromURLGrooveExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL excel exe",
+     "parameter": "SavedFromURLExcelExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL mspub exe",
+     "parameter": "SavedFromURLMspubExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL powerpnt exe",
+     "parameter": "SavedFromURLPowerpntExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL pptview exe",
+     "parameter": "SavedFromURLPptviewExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL visio exe",
+     "parameter": "SavedFromURLVisioExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL winproj exe",
+     "parameter": "SavedFromURLWinprojExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL winword exe",
+     "parameter": "SavedFromURLWinwordExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL outlook exe",
+     "parameter": "SavedFromURLOutlookExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL spDesign exe",
+     "parameter": "SavedFromURLSpDesignExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL exprwd exe",
+     "parameter": "SavedFromURLExprwdExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL msaccess exe",
+     "parameter": "SavedFromURLMsaccessExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL onent exe",
+     "parameter": "SavedFromURLOnentExe",
+     "type": "Dropdown",
+     "description": "Saved from URL - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Saved from URL mse7 exe",
+     "parameter": "SavedFromURLMse7Exe",
+     "type": "Dropdown",
+     "description": "Saved from URL - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 14",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 14.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 14. Settings: Navigate URL. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e64b5165bdd2fc1bdf2de2f42e3f10f39508ce09deda6b9efc9316f2f9183b01",
+   "variables": [
+    {
+     "name": "Navigate URL groove exe",
+     "parameter": "NavigateURLGrooveExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL excel exe",
+     "parameter": "NavigateURLExcelExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL mspub exe",
+     "parameter": "NavigateURLMspubExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL powerpnt exe",
+     "parameter": "NavigateURLPowerpntExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL pptview exe",
+     "parameter": "NavigateURLPptviewExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL visio exe",
+     "parameter": "NavigateURLVisioExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL winproj exe",
+     "parameter": "NavigateURLWinprojExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL winword exe",
+     "parameter": "NavigateURLWinwordExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL outlook exe",
+     "parameter": "NavigateURLOutlookExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL spDesign exe",
+     "parameter": "NavigateURLSpDesignExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL exprwd exe",
+     "parameter": "NavigateURLExprwdExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL msaccess exe",
+     "parameter": "NavigateURLMsaccessExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL onent exe",
+     "parameter": "NavigateURLOnentExe",
+     "type": "Dropdown",
+     "description": "Navigate URL - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigate URL mse7 exe",
+     "parameter": "NavigateURLMse7Exe",
+     "type": "Dropdown",
+     "description": "Navigate URL - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Security Settings IE Security 15",
+   "file": "scripts/MS Office/Windows - Computer - Office - Security Settings IE Security 15.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Security Settings IE Security 15. Settings: Block popups. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2c5409d7de763ec120d3a0bf77fc36aa7a3232c2a2ad4e63f670c7e01a21afc1",
+   "variables": [
+    {
+     "name": "Block popups groove exe",
+     "parameter": "BlockPopupsGrooveExe",
+     "type": "Dropdown",
+     "description": "Block popups - groove.exe. Registry: groove.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups excel exe",
+     "parameter": "BlockPopupsExcelExe",
+     "type": "Dropdown",
+     "description": "Block popups - excel.exe. Registry: excel.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups mspub exe",
+     "parameter": "BlockPopupsMspubExe",
+     "type": "Dropdown",
+     "description": "Block popups - mspub.exe. Registry: mspub.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups powerpnt exe",
+     "parameter": "BlockPopupsPowerpntExe",
+     "type": "Dropdown",
+     "description": "Block popups - powerpnt.exe. Registry: powerpnt.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups pptview exe",
+     "parameter": "BlockPopupsPptviewExe",
+     "type": "Dropdown",
+     "description": "Block popups - pptview.exe. Registry: pptview.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups visio exe",
+     "parameter": "BlockPopupsVisioExe",
+     "type": "Dropdown",
+     "description": "Block popups - visio.exe. Registry: visio.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups winproj exe",
+     "parameter": "BlockPopupsWinprojExe",
+     "type": "Dropdown",
+     "description": "Block popups - winproj.exe. Registry: winproj.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups winword exe",
+     "parameter": "BlockPopupsWinwordExe",
+     "type": "Dropdown",
+     "description": "Block popups - winword.exe. Registry: winword.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups outlook exe",
+     "parameter": "BlockPopupsOutlookExe",
+     "type": "Dropdown",
+     "description": "Block popups - outlook.exe. Registry: outlook.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups spDesign exe",
+     "parameter": "BlockPopupsSpDesignExe",
+     "type": "Dropdown",
+     "description": "Block popups - spDesign.exe. Registry: spdesign.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups exprwd exe",
+     "parameter": "BlockPopupsExprwdExe",
+     "type": "Dropdown",
+     "description": "Block popups - exprwd.exe. Registry: exprwd.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups msaccess exe",
+     "parameter": "BlockPopupsMsaccessExe",
+     "type": "Dropdown",
+     "description": "Block popups - msaccess.exe. Registry: msaccess.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups onent exe",
+     "parameter": "BlockPopupsOnentExe",
+     "type": "Dropdown",
+     "description": "Block popups - onent.exe. Registry: onenote.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block popups mse7 exe",
+     "parameter": "BlockPopupsMse7Exe",
+     "type": "Dropdown",
+     "description": "Block popups - mse7.exe. Registry: mse7.exe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Updates",
+   "file": "scripts/MS Office/Windows - Computer - Office - Updates.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Updates. Settings: Enable Automatic Updates, Hide option to enable or disable updates, Update Path, Target Version, Update Channel, Upgrade Office 2019 to Microsoft 365 Apps for enterprise, Prevent Office from being updated to a specific version, Don't install Microsoft Teams with new installations or updates of Office, Don't install a background service for Microsoft Search in Bing, Update Deadline, Delay. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cc82c901a3490b3edc7a0959d5c6ae4d5e03a449411811934e5877a896194a6f",
+   "variables": [
+    {
+     "name": "Enable Automatic Updates",
+     "parameter": "EnableAutomaticUpdates",
+     "type": "Dropdown",
+     "description": "Enable Automatic Updates. Registry: enableautomaticupdates, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide option to enable or disable updates",
+     "parameter": "HideOptionToEnableOrDisableUpdates",
+     "type": "Dropdown",
+     "description": "Hide option to enable or disable updates. Registry: hideenabledisableupdates, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update Path",
+     "parameter": "UpdatePath",
+     "type": "String/Text",
+     "description": "Update Path. Text. Registry: updatepath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Target Version",
+     "parameter": "TargetVersion",
+     "type": "String/Text",
+     "description": "Target Version. Text. Registry: updatetargetversion. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Update Channel",
+     "parameter": "UpdateChannel",
+     "type": "Dropdown",
+     "description": "Update Channel. Registry: updatebranch.",
+     "options": [
+      "Current - Current Channel",
+      "FirstReleaseCurrent - Current Channel (Preview)",
+      "MonthlyEnterprise - Monthly Enterprise Channel",
+      "Deferred - Semi-Annual Enterprise Channel",
+      "FirstReleaseDeferred - Semi-Annual Enterprise Channel (Preview)",
+      "InsiderFast - Beta Channel",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Upgrade Office 2019 to Microsoft 365 Apps for enterprise",
+     "parameter": "UpgradeOffice2019ToMicrosoft365AppsForEnterprise",
+     "type": "Dropdown",
+     "description": "Upgrade Office 2019 to Microsoft 365 Apps for enterprise. Registry: vltosubscription, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent Office from being updated to a specific version",
+     "parameter": "PreventOfficeFromBeingUpdatedToASpecificVersion",
+     "type": "String/Text",
+     "description": "Prevent Office from being updated to a specific version. Text. Registry: blockversion. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Dont install Microsoft Teams with new installations or updates of Office",
+     "parameter": "DontInstallMicrosoftTeamsWithNewInstallationsOrUpdatesOfOffice",
+     "type": "Dropdown",
+     "description": "Don't install Microsoft Teams with new installations or updates of Office. Registry: preventteamsinstall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont install a background service for Microsoft Search in Bing",
+     "parameter": "DontInstallABackgroundServiceForMicrosoftSearchInBing",
+     "type": "Dropdown",
+     "description": "Don't install a background service for Microsoft Search in Bing. Registry: preventbinginstall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update Deadline",
+     "parameter": "UpdateDeadline",
+     "type": "String/Text",
+     "description": "Update Deadline. Text. Registry: updatedeadline. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Delay downloading and installing updates for Office",
+     "parameter": "DelayDownloadingAndInstallingUpdatesForOffice",
+     "type": "String/Text",
+     "description": "Delay downloading and installing updates for Office. Whole number from 0 to 14. Registry: deferupdatedays. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Maximum days of stale Office allowed before Windows Update remediation",
+     "parameter": "MaximumDaysOfStaleOfficeAllowedBeforeWindowsUpdateRemediation",
+     "type": "String/Text",
+     "description": "Maximum days of stale Office allowed before Windows Update remediation. Whole number from 1 to 90. Registry: maxstaledays. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide Update Notifications",
+     "parameter": "HideUpdateNotifications",
+     "type": "Dropdown",
+     "description": "Hide Update Notifications. Registry: hideupdatenotifications, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Management of Microsoft 365 Apps for enterprise",
+     "parameter": "ManagementOfMicrosoft365AppsForEnterprise",
+     "type": "Dropdown",
+     "description": "Management of Microsoft 365 Apps for enterprise. Registry: officemgmtcom, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prioritize BITS",
+     "parameter": "PrioritizeBITS",
+     "type": "Dropdown",
+     "description": "Prioritize BITS. Registry: setbitsasprimary, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Online Repair",
+     "parameter": "OnlineRepair",
+     "type": "Dropdown",
+     "description": "Online Repair. Registry: onlinerepair, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Online Repair Use Office CDN if needed",
+     "parameter": "OnlineRepairUseOfficeCDNIfNeeded",
+     "type": "Dropdown",
+     "description": "Online Repair - Use Office CDN (if needed). Registry: fallbacktocdn.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Online Repair Location of Office Deployment Tool",
+     "parameter": "OnlineRepairLocationOfOfficeDeploymentTool",
+     "type": "String/Text",
+     "description": "Online Repair - Location of Office Deployment Tool. Text. Registry: localodtpath. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Office - Volume Activation",
+   "file": "scripts/MS Office/Windows - Computer - Office - Volume Activation.ps1",
+   "scope": "Computer",
+   "app": "Office",
+   "description": "Sets Office policies for the computer. Topic: Volume Activation. Settings: Use only Token Activation, Prevent Token Activation dialog from closing. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e39cef6efaea41e8d11e9a1f161907b502153530300895525c73729c3553cc90",
+   "variables": [
+    {
+     "name": "Use only Token Activation",
+     "parameter": "UseOnlyTokenActivation",
+     "type": "Dropdown",
+     "description": "Use only Token Activation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent Token Activation dialog from closing",
+     "parameter": "PreventTokenActivationDialogFromClosing",
+     "type": "Dropdown",
+     "description": "Prevent Token Activation dialog from closing. Registry: suppresstokenactivationdialogclose, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

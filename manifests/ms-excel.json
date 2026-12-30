@@ -1,0 +1,2766 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Excel",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Excel - Customizable Error Messages",
+   "file": "scripts/MS Excel/Windows - User - Excel - Customizable Error Messages.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Customizable Error Messages. Settings: List of error messages to customize. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e4dbe41bf7d60b74389371101bbc10421663e9cbdf85e0e2ea2eab83e910ddfe",
+   "variables": [
+    {
+     "name": "List of error messages to customize",
+     "parameter": "ListOfErrorMessagesToCustomize",
+     "type": "String/Text",
+     "description": "List of error messages to customize. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Data Recovery",
+   "file": "scripts/MS Excel/Windows - User - Excel - Data Recovery.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Data Recovery. Settings: Do not show data extraction options when opening corrupt workbooks. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c09c605da7defbcf6e9b326cd3552fb5cfc31d7ce2453768fdbf26b57e2d53af",
+   "variables": [
+    {
+     "name": "Do not show data extraction options when opening corrupt workbooks",
+     "parameter": "DoNotShowDataExtractionOptionsWhenOpeningCorruptWorkbooks",
+     "type": "Dropdown",
+     "description": "Do not show data extraction options when opening corrupt workbooks. Registry: extractdatadisableui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Disable Items in User Interface",
+   "file": "scripts/MS Excel/Windows - User - Excel - Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface. Settings: Disable predefined commands, Disable shortcut keys, Disable commands. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "43115c0addc0e18e64c68b50d0b6415bb2fb49a220f067e3b0dafb6fe3bc742b",
+   "variables": [
+    {
+     "name": "Disable predefined commands",
+     "parameter": "DisablePredefinedCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon All Commands Web",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonAllCommandsWeb",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / Customize Ribbon / All Commands / Web Page Preview. Registry: filewebpagepreview.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Share Email",
+     "parameter": "DisablePredefinedCommandsFileTabShareEmail",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Share / Email. Registry: sendtomailrecipient.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Insert tab Links Hyperlink",
+     "parameter": "DisablePredefinedCommandsInsertTabLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Insert tab / Links / Hyperlink. Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Review tab Changes Protect Sheet",
+     "parameter": "DisablePredefinedCommandsReviewTabChangesProtectSheet",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Review tab / Changes / Protect Sheet. Registry: toolsprotectsheet.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Review tab Changes Protect Workbook",
+     "parameter": "DisablePredefinedCommandsReviewTabChangesProtectWorkbook",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Review tab / Changes / Protect Workbook. Registry: flyoutanchorprotectworkbookmenu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Review tab Changes Protect and Share Workbook",
+     "parameter": "DisablePredefinedCommandsReviewTabChangesProtectAndShareWorkbook",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Review tab / Changes / Protect and Share Workbook. Registry: toolsprotectshare.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands View tab Macros Macros",
+     "parameter": "DisablePredefinedCommandsViewTabMacrosMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - View tab / Macros / Macros. Registry: flyoutanchormacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macros",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macros. Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Record Macro",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeRecordMacro",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Record Macro. Registry: toolsmacrorecord.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macro Security",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacroSecurity",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macro Security. Registry: toolsmacrosecurity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Visual Basic",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Visual Basic. Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon All Commands",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonAllCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / Customize Ribbon / All Commands / Document Location. Registry: webaddress.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl F Home Editing Find and Select Find",
+     "parameter": "DisableShortcutKeysCtrlFHomeEditingFindAndSelectFind",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+F (Home / Editing / Find and Select / Find). Registry: find.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl K Insert Links Hyperlink",
+     "parameter": "DisableShortcutKeysCtrlKInsertLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+K (Insert / Links / Hyperlink). Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F8 Developer Code Macros",
+     "parameter": "DisableShortcutKeysAltF8DeveloperCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F8 (Developer / Code / Macros). Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F11 Developer Code Visual Basic",
+     "parameter": "DisableShortcutKeysAltF11DeveloperCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F11 (Developer / Code / Visual Basic). Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Advanced General 1",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Advanced General 1.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Advanced General 1. Settings: Number of folders in the Recent Folders list, Default sheet direction, Cursor movement, Show control characters, Microsoft Excel menu or Help key, Transition navigation keys, Ignore other applications, Zoom on roll with IntelliMouse, Show names, Show values, Edit directly in cell, Enable fill handle and cell drag-and-drop, Alert before overwriting cells, Move selection after Enter, Move. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "070c98312ea29a817731360d02c463049b09844fbc698fb6e31d089000c0a212",
+   "variables": [
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default sheet direction",
+     "parameter": "DefaultSheetDirection",
+     "type": "Dropdown",
+     "description": "Default sheet direction. Registry: defaultsheetr2l.",
+     "options": [
+      "1 - Right-to-Left",
+      "0 - Left-to-Right",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cursor movement",
+     "parameter": "CursorMovement",
+     "type": "Dropdown",
+     "description": "Cursor movement. Registry: cursorvisual.",
+     "options": [
+      "0 - Logical",
+      "1 - Visual",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show control characters",
+     "parameter": "ShowControlCharacters",
+     "type": "Dropdown",
+     "description": "Show control characters. Registry: controlcharacters, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Excel menu or Help key",
+     "parameter": "MicrosoftExcelMenuOrHelpKey",
+     "type": "String/Text",
+     "description": "Microsoft Excel menu or Help key. Whole number. Registry: menukey. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Transition navigation keys",
+     "parameter": "TransitionNavigationKeys",
+     "type": "Dropdown",
+     "description": "Transition navigation keys. Registry: fisi_33_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ignore other applications",
+     "parameter": "IgnoreOtherApplications",
+     "type": "Dropdown",
+     "description": "Ignore other applications. Registry: fddeenabled_6_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Zoom on roll with IntelliMouse",
+     "parameter": "ZoomOnRollWithIntelliMouse",
+     "type": "Dropdown",
+     "description": "Zoom on roll with IntelliMouse. Registry: frollzoom_98_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show names",
+     "parameter": "ShowNames",
+     "type": "Dropdown",
+     "description": "Show names. Registry: fshowchartnames_96_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show values",
+     "parameter": "ShowValues",
+     "type": "Dropdown",
+     "description": "Show values. Registry: fshowcharttipvalues_97_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edit directly in cell",
+     "parameter": "EditDirectlyInCell",
+     "type": "Dropdown",
+     "description": "Edit directly in cell. Registry: fnoincell_66_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable fill handle and cell drag and drop",
+     "parameter": "EnableFillHandleAndCellDragAndDrop",
+     "type": "Dropdown",
+     "description": "Enable fill handle and cell drag-and-drop. Registry: fdisabledman_36_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Alert before overwriting cells",
+     "parameter": "AlertBeforeOverwritingCells",
+     "type": "Dropdown",
+     "description": "Alert before overwriting cells. Registry: fnodragwarning_76_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Move selection after Enter",
+     "parameter": "MoveSelectionAfterEnter",
+     "type": "Dropdown",
+     "description": "Move selection after Enter. Registry: fentermove_75_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Move selection after Enter direction",
+     "parameter": "MoveSelectionAfterEnterDirection",
+     "type": "Dropdown",
+     "description": "Move selection after Enter direction. Registry: moveenterdir.",
+     "options": [
+      "0 - Down",
+      "1 - Right",
+      "2 - Up",
+      "3 - Left",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically insert a decimal point",
+     "parameter": "AutomaticallyInsertADecimalPoint",
+     "type": "Dropdown",
+     "description": "Automatically insert a decimal point. Registry: autodec, Enable = 5, Disable = 4.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cut and copy objects with cells",
+     "parameter": "CutAndCopyObjectsWithCells",
+     "type": "Dropdown",
+     "description": "Cut and copy objects with cells. Registry: fobjwcellmove_71_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Advanced General 2",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Advanced General 2.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Advanced General 2. Settings: Ask to update automatic links, Enable AutoComplete for cell values, Extend data range formats and formulas, Enable automatic percent entry, Show Paste Options button when content is pasted, Show Insert Options buttons, Show Formula bar in Normal View, Show Formula bar in Full View, Function tooltips, Comments, Number of workbooks in the Recent Workbooks list, Alternate startup file location,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d0da268867da0f2323d29a13d948f56559fe7b37ac5b5b5b99095c00f4776400",
+   "variables": [
+    {
+     "name": "Ask to update automatic links",
+     "parameter": "AskToUpdateAutomaticLinks",
+     "type": "Dropdown",
+     "description": "Ask to update automatic links. Registry: fupdateext_78_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable AutoComplete for cell values",
+     "parameter": "EnableAutoCompleteForCellValues",
+     "type": "Dropdown",
+     "description": "Enable AutoComplete for cell values. Registry: fautocomplete_128_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extend data range formats and formulas",
+     "parameter": "ExtendDataRangeFormatsAndFormulas",
+     "type": "Dropdown",
+     "description": "Extend data range formats and formulas. Registry: extendlist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable automatic percent entry",
+     "parameter": "EnableAutomaticPercentEntry",
+     "type": "Dropdown",
+     "description": "Enable automatic percent entry. Registry: fdisableautopercent_99_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Paste Options button when content is pasted",
+     "parameter": "ShowPasteOptionsButtonWhenContentIsPasted",
+     "type": "Dropdown",
+     "description": "Show Paste Options button when content is pasted. Registry: pasteoptions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Insert Options buttons",
+     "parameter": "ShowInsertOptionsButtons",
+     "type": "Dropdown",
+     "description": "Show Insert Options buttons. Registry: enableinsertcellsooui_102_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Formula bar in Normal View",
+     "parameter": "ShowFormulaBarInNormalView",
+     "type": "Dropdown",
+     "description": "Show Formula bar in Normal View. Registry: ffmlaf_1_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Formula bar in Full View",
+     "parameter": "ShowFormulaBarInFullView",
+     "type": "Dropdown",
+     "description": "Show Formula bar in Full View. Registry: ffmlafull_68_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Function tooltips",
+     "parameter": "FunctionTooltips",
+     "type": "Dropdown",
+     "description": "Function tooltips. Registry: fshowfuntips_101_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Comments",
+     "parameter": "Comments",
+     "type": "Dropdown",
+     "description": "Comments. Registry: vmdnotedisp_38_2.",
+     "options": [
+      "0 - None",
+      "1 - Comment indicator only",
+      "2 - Comment and indicator",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of workbooks in the Recent Workbooks list",
+     "parameter": "NumberOfWorkbooksInTheRecentWorkbooksList",
+     "type": "String/Text",
+     "description": "Number of workbooks in the Recent Workbooks list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Alternate startup file location",
+     "parameter": "AlternateStartupFileLocation",
+     "type": "String/Text",
+     "description": "Alternate startup file location. Text. Registry: altstartup. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Automatically Flash Fill",
+     "parameter": "AutomaticallyFlashFill",
+     "type": "Dropdown",
+     "description": "Automatically Flash Fill. Registry: flashfill, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow formatting and labels to track data points",
+     "parameter": "AllowFormattingAndLabelsToTrackDataPoints",
+     "type": "Dropdown",
+     "description": "Allow formatting and labels to track data points. Registry: charttrackingrefbased, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Alert if Excel is not the default for its associated file types",
+     "parameter": "ShowAlertIfExcelIsNotTheDefaultForItsAssociatedFileTypes",
+     "type": "Dropdown",
+     "description": "Show Alert if Excel is not the default for its associated file types. Registry: alertifnotdefault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force support for Unicode surrogates in Excel 2021 and Excel 2024",
+     "parameter": "ForceSupportForUnicodeSurrogatesInExcel2021AndExcel2024",
+     "type": "Dropdown",
+     "description": "Force support for Unicode surrogates in Excel 2021 and Excel 2024. Registry: forcesupportforunicodesurrogates, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Load pictures from Web pages not created in Excel",
+     "parameter": "LoadPicturesFromWebPagesNotCreatedInExcel",
+     "type": "Dropdown",
+     "description": "Load pictures from Web pages not created in Excel. Registry: donotloadpictures, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Cryptography",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Cryptography.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Cryptography. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Specify encryption compatibility, Set parameters for CNG context, Specify CNG hash algorithm, Use new key on password change, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "aa2e98159c820faf1fdcf017a9391cf4949e8f467a79b23879bac015abc4ec39",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify encryption compatibility",
+     "parameter": "SpecifyEncryptionCompatibility",
+     "type": "Dropdown",
+     "description": "Specify encryption compatibility. Registry: compatmode.",
+     "options": [
+      "0 - Use legacy format",
+      "1 - Use next generation format",
+      "2 - All files save with next generation format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use new key on password change",
+     "parameter": "UseNewKeyOnPasswordChange",
+     "type": "Dropdown",
+     "description": "Use new key on password change. Registry: newkeyonpwdchange, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options File Block Settings 1",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options File Block Settings 1.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options File Block Settings 1. Settings: Set default file block behavior, Excel 2007 and later workbooks and templates, Excel 2007 and later macro-enabled workbooks and templates, Excel 2007 and later add-in files, Excel 2007 and later binary workbooks, OpenDocument Spreadsheet files, Excel 97-2003 add-in files, Excel 97-2003 workbooks and templates, Excel 95-97 workbooks and templates, Excel 95 workbooks, Excel 4 workbooks, Excel 4. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1167a8ad14f84fe8380ec8d067d7833e6dd1f2e5ef6bb5fb613b883e88b27f5a",
+   "variables": [
+    {
+     "name": "Set default file block behavior",
+     "parameter": "SetDefaultFileBlockBehavior",
+     "type": "Dropdown",
+     "description": "Set default file block behavior. Registry: openinprotectedview.",
+     "options": [
+      "0 - Blocked files are not opened",
+      "1 - Blocked files open in Protected View and can not be edited",
+      "2 - Blocked files open in Protected View and can be edited",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2007 and later workbooks and templates",
+     "parameter": "Excel2007AndLaterWorkbooksAndTemplates",
+     "type": "Dropdown",
+     "description": "Excel 2007 and later workbooks and templates. Registry: xlsxandxltxfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2007 and later macro enabled workbooks and templates",
+     "parameter": "Excel2007AndLaterMacroEnabledWorkbooksAndTemplates",
+     "type": "Dropdown",
+     "description": "Excel 2007 and later macro-enabled workbooks and templates. Registry: xlsmandxltmfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2007 and later add in files",
+     "parameter": "Excel2007AndLaterAddInFiles",
+     "type": "Dropdown",
+     "description": "Excel 2007 and later add-in files. Registry: xlamfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2007 and later binary workbooks",
+     "parameter": "Excel2007AndLaterBinaryWorkbooks",
+     "type": "Dropdown",
+     "description": "Excel 2007 and later binary workbooks. Registry: xlsbfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OpenDocument Spreadsheet files",
+     "parameter": "OpenDocumentSpreadsheetFiles",
+     "type": "Dropdown",
+     "description": "OpenDocument Spreadsheet files. Registry: opendocumentspreadsheet.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 97 2003 add in files",
+     "parameter": "Excel972003AddInFiles",
+     "type": "Dropdown",
+     "description": "Excel 97-2003 add-in files. Registry: xl97addins.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 97 2003 workbooks and templates",
+     "parameter": "Excel972003WorkbooksAndTemplates",
+     "type": "Dropdown",
+     "description": "Excel 97-2003 workbooks and templates. Registry: xl97workbooksandtemplates.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 95 97 workbooks and templates",
+     "parameter": "Excel9597WorkbooksAndTemplates",
+     "type": "Dropdown",
+     "description": "Excel 95-97 workbooks and templates. Registry: xl9597workbooksandtemplates.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 95 workbooks",
+     "parameter": "Excel95Workbooks",
+     "type": "Dropdown",
+     "description": "Excel 95 workbooks. Registry: xl95workbooks.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 4 workbooks",
+     "parameter": "Excel4Workbooks",
+     "type": "Dropdown",
+     "description": "Excel 4 workbooks. Registry: xl4workbooks.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 4 worksheets",
+     "parameter": "Excel4Worksheets",
+     "type": "Dropdown",
+     "description": "Excel 4 worksheets. Registry: xl4worksheets.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 3 worksheets",
+     "parameter": "Excel3Worksheets",
+     "type": "Dropdown",
+     "description": "Excel 3 worksheets. Registry: xl3worksheets.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2 worksheets",
+     "parameter": "Excel2Worksheets",
+     "type": "Dropdown",
+     "description": "Excel 2 worksheets. Registry: xl2worksheets.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 4 macrosheets and add in files",
+     "parameter": "Excel4MacrosheetsAndAddInFiles",
+     "type": "Dropdown",
+     "description": "Excel 4 macrosheets and add-in files. Registry: xl4macros.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options File Block Settings 2",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options File Block Settings 2.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options File Block Settings 2. Settings: Excel 3 macrosheets and add-in files, Excel 2 macrosheets and add-in files, Web pages and Excel 2003 XML spreadsheets, XML files, Text files, Excel add-in files, dBase III / IV files, Microsoft Office query files, Microsoft Office data connection files, Other data source files, Offline cube files, Dif and Sylk files, Legacy converters for Excel, Microsoft Office Open XML converters for Excel,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "de6f1e2dc5718b625ed0112895162e9a8cfaaf8ab54836e7a8377322cad4c7aa",
+   "variables": [
+    {
+     "name": "Excel 3 macrosheets and add in files",
+     "parameter": "Excel3MacrosheetsAndAddInFiles",
+     "type": "Dropdown",
+     "description": "Excel 3 macrosheets and add-in files. Registry: xl3macros.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel 2 macrosheets and add in files",
+     "parameter": "Excel2MacrosheetsAndAddInFiles",
+     "type": "Dropdown",
+     "description": "Excel 2 macrosheets and add-in files. Registry: xl2macros.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web pages and Excel 2003 XML spreadsheets",
+     "parameter": "WebPagesAndExcel2003XMLSpreadsheets",
+     "type": "Dropdown",
+     "description": "Web pages and Excel 2003 XML spreadsheets. Registry: htmlandxmlssfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "XML files",
+     "parameter": "XMLFiles",
+     "type": "Dropdown",
+     "description": "XML files. Registry: xmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Text files",
+     "parameter": "TextFiles",
+     "type": "Dropdown",
+     "description": "Text files. Registry: textfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Excel add in files",
+     "parameter": "ExcelAddInFiles",
+     "type": "Dropdown",
+     "description": "Excel add-in files. Registry: xllfiles.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "DBase III IV files",
+     "parameter": "DBaseIIIIVFiles",
+     "type": "Dropdown",
+     "description": "dBase III / IV files. Registry: dbasefiles.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Office query files",
+     "parameter": "MicrosoftOfficeQueryFiles",
+     "type": "Dropdown",
+     "description": "Microsoft Office query files. Registry: officequeries.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Office data connection files",
+     "parameter": "MicrosoftOfficeDataConnectionFiles",
+     "type": "Dropdown",
+     "description": "Microsoft Office data connection files. Registry: officedataconnections.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Other data source files",
+     "parameter": "OtherDataSourceFiles",
+     "type": "Dropdown",
+     "description": "Other data source files. Registry: officedatasources.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Offline cube files",
+     "parameter": "OfflineCubeFiles",
+     "type": "Dropdown",
+     "description": "Offline cube files. Registry: offlinecubefiles.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dif and Sylk files",
+     "parameter": "DifAndSylkFiles",
+     "type": "Dropdown",
+     "description": "Dif and Sylk files. Registry: difandsylkfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy converters for Excel",
+     "parameter": "LegacyConvertersForExcel",
+     "type": "Dropdown",
+     "description": "Legacy converters for Excel. Registry: converters.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Office Open XML converters for Excel",
+     "parameter": "MicrosoftOfficeOpenXMLConvertersForExcel",
+     "type": "Dropdown",
+     "description": "Microsoft Office Open XML converters for Excel. Registry: ooxmlconverters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "File Block includes external link files",
+     "parameter": "FileBlockIncludesExternalLinkFiles",
+     "type": "Dropdown",
+     "description": "File Block includes external link files. Registry: fileblockexternallinks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options General",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options General.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options General. Settings: Enable Live Preview, Show all windows in the Taskbar, Default Sheets, Default Font, Show Mini Toolbar on selection, Show Quick Analysis options on selection. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5bc4fa86b09e2a7e4652539e857f8d8b87de417d6914c47fe95c705dba4a27ef",
+   "variables": [
+    {
+     "name": "Enable Live Preview",
+     "parameter": "EnableLivePreview",
+     "type": "Dropdown",
+     "description": "Enable Live Preview. Registry: livepreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show all windows in the Taskbar",
+     "parameter": "ShowAllWindowsInTheTaskbar",
+     "type": "Dropdown",
+     "description": "Show all windows in the Taskbar. Registry: showwindowsintaskbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Sheets",
+     "parameter": "DefaultSheets",
+     "type": "String/Text",
+     "description": "Default Sheets. Whole number from 1 to 255. Registry: defsheets. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Font",
+     "parameter": "DefaultFont",
+     "type": "String/Text",
+     "description": "Default Font. Text. Registry: font. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show Mini Toolbar on selection",
+     "parameter": "ShowMiniToolbarOnSelection",
+     "type": "Dropdown",
+     "description": "Show Mini Toolbar on selection. Registry: allowselectionfloaties, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Quick Analysis options on selection",
+     "parameter": "ShowQuickAnalysisOptionsOnSelection",
+     "type": "Dropdown",
+     "description": "Show Quick Analysis options on selection. Registry: allowquickanalysis, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options General Other",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options General Other.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options General Other. Settings: Display Developer tab in the Ribbon, R1C1 reference style, Include new rows and columns in table, Internet and network paths as hyperlinks. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a5d25979fafcbac491d2d8d341926c9f4f759bb27961cf7f6c729f4dba1bfa92",
+   "variables": [
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "R1C1 reference style",
+     "parameter": "R1C1ReferenceStyle",
+     "type": "Dropdown",
+     "description": "R1C1 reference style. Registry: frefa1_4_1, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Include new rows and columns in table",
+     "parameter": "IncludeNewRowsAndColumnsInTable",
+     "type": "Dropdown",
+     "description": "Include new rows and columns in table. Registry: autoexpandlistrange, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet and network paths as hyperlinks",
+     "parameter": "InternetAndNetworkPathsAsHyperlinks",
+     "type": "Dropdown",
+     "description": "Internet and network paths as hyperlinks. Registry: autohyperlink, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Protected View",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Protected View.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Protected View. Settings: Open files on local Intranet UNC in Protected View, Do not open files in unsafe locations in Protected View, Do not open files from the internet zone in Protected View, Turn off Protected View for attachments opened from Outlook, Set document behavior if file validation fails, Always open untrusted text-based files in Protected View, Always open untrusted database files in Protected View. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4ecd498b8c6a3805812b7ad5f3217a3c565ad951987acc6186a894fa1fd394e8",
+   "variables": [
+    {
+     "name": "Open files on local Intranet UNC in Protected View",
+     "parameter": "OpenFilesOnLocalIntranetUNCInProtectedView",
+     "type": "Dropdown",
+     "description": "Open files on local Intranet UNC in Protected View. Registry: disableintranetcheck, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files in unsafe locations in Protected View",
+     "parameter": "DoNotOpenFilesInUnsafeLocationsInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files in unsafe locations in Protected View. Registry: disableunsafelocationsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files from the internet zone in Protected View",
+     "parameter": "DoNotOpenFilesFromTheInternetZoneInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files from the internet zone in Protected View. Registry: disableinternetfilesinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Protected View for attachments opened from Outlook",
+     "parameter": "TurnOffProtectedViewForAttachmentsOpenedFromOutlook",
+     "type": "Dropdown",
+     "description": "Turn off Protected View for attachments opened from Outlook. Registry: disableattachmentsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails openinprotectedview",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsOpeninprotectedview",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - openinprotectedview. Registry: openinprotectedview.",
+     "options": [
+      "0 - Block files",
+      "1 - Open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails Checked Allow edit Unchecked Do",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsCheckedAllowEditUncheckedDo",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - Checked: Allow edit. Unchecked: Do not allow edit. Registry: disableeditfrompv.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always open untrusted text based files in Protected View",
+     "parameter": "AlwaysOpenUntrustedTextBasedFilesInProtectedView",
+     "type": "Dropdown",
+     "description": "Always open untrusted text-based files in Protected View. Registry: enableforeigntextfileprotectedview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always open untrusted database files in Protected View",
+     "parameter": "AlwaysOpenUntrustedDatabaseFilesInProtectedView",
+     "type": "Dropdown",
+     "description": "Always open untrusted database files in Protected View. Registry: enabledatabasefileprotectedview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Save",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Save.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Save. Settings: Keep the last AutoSaved versions of files for the next session, Default file location, Default file format, Prompt for workbook properties, Save AutoRecover info, AutoRecover time, AutoRecover save location, AutoRecover delay, Disable AutoRepublish, Do not show AutoRepublish warning alert, Suppress file format compatibility dialog box for OpenDocument Spreadsheet format. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "096a6195e6b7a212da2f1f7afcc72d370a56ca7f1ea885fd3883aa619e15c7cc",
+   "variables": [
+    {
+     "name": "Keep the last AutoSaved versions of files for the next session",
+     "parameter": "KeepTheLastAutoSavedVersionsOfFilesForTheNextSession",
+     "type": "Dropdown",
+     "description": "Keep the last AutoSaved versions of files for the next session. Registry: keepunsavedchanges, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default file location",
+     "parameter": "DefaultFileLocation",
+     "type": "String/Text",
+     "description": "Default file location. Text. Registry: defaultpath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default file format",
+     "parameter": "DefaultFileFormat",
+     "type": "Dropdown",
+     "description": "Default file format. Registry: defaultformat.",
+     "options": [
+      "51 - Excel Workbook (*.xlsx)",
+      "52 - Excel Macro-Enabled Workbook (*.xlsm)",
+      "50 - Excel Binary Workbook (*.xlsb)",
+      "44 - Web Page (*.htm, *.html)",
+      "56 - Excel 97-2003 Workbook (*.xls)",
+      "39 - Excel 5.0/95 Workbook (*.xls)",
+      "60 - OpenDocument Spreadsheet (*.ods)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt for workbook properties",
+     "parameter": "PromptForWorkbookProperties",
+     "type": "Dropdown",
+     "description": "Prompt for workbook properties. Registry: fpromptsuminfo_65_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save AutoRecover info",
+     "parameter": "SaveAutoRecoverInfo",
+     "type": "Dropdown",
+     "description": "Save AutoRecover info. Registry: autorecoverenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AutoRecover time",
+     "parameter": "AutoRecoverTime",
+     "type": "String/Text",
+     "description": "AutoRecover time. Whole number from 1 to 120. Registry: autorecovertime. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "AutoRecover save location",
+     "parameter": "AutoRecoverSaveLocation",
+     "type": "String/Text",
+     "description": "AutoRecover save location. Text. Registry: autorecoverpath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "AutoRecover delay",
+     "parameter": "AutoRecoverDelay",
+     "type": "String/Text",
+     "description": "AutoRecover delay. Whole number from 1 to 600. Registry: autorecoverdelay. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable AutoRepublish",
+     "parameter": "DisableAutoRepublish",
+     "type": "Dropdown",
+     "description": "Disable AutoRepublish. Registry: disableautorepublish, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not show AutoRepublish warning alert",
+     "parameter": "DoNotShowAutoRepublishWarningAlert",
+     "type": "Dropdown",
+     "description": "Do not show AutoRepublish warning alert. Registry: disableautorepublishwarning, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Suppress file format compatibility dialog box for OpenDocument Spreadsheet",
+     "parameter": "SuppressFileFormatCompatibilityDialogBoxForOpenDocumentSpreadsheet",
+     "type": "Dropdown",
+     "description": "Suppress file format compatibility dialog box for OpenDocument Spreadsheet format. Registry: disablesaveaslosswarningopendocumentspreadsheet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Security General",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Security General.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Security General. Settings: Perform file validation on pivot caches, Turn off file validation, Block Insecure Protocols in Excel Worksheet Functions, Scan encrypted macros in Excel Open XML workbooks, Force file extension to match file type, WEBSERVICE Function Notification Settings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e205ba831a2fe8a1ed695eaffb95ed7357fca94ea3c7ed2982614ddcdb506fbd",
+   "variables": [
+    {
+     "name": "Perform file validation on pivot caches",
+     "parameter": "PerformFileValidationOnPivotCaches",
+     "type": "Dropdown",
+     "description": "Perform file validation on pivot caches. Registry: pivotoptions.",
+     "options": [
+      "0 - No file validation",
+      "1 - Web and email sources",
+      "2 - Always perform validation",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off file validation",
+     "parameter": "TurnOffFileValidation",
+     "type": "Dropdown",
+     "description": "Turn off file validation. Registry: enableonload, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block Insecure Protocols in Excel Worksheet Functions",
+     "parameter": "BlockInsecureProtocolsInExcelWorksheetFunctions",
+     "type": "Dropdown",
+     "description": "Block Insecure Protocols in Excel Worksheet Functions. Registry: blockinsecureprotocolworksheetfunctions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scan encrypted macros in Excel Open XML workbooks",
+     "parameter": "ScanEncryptedMacrosInExcelOpenXMLWorkbooks",
+     "type": "Dropdown",
+     "description": "Scan encrypted macros in Excel Open XML workbooks. Registry: excelbypassencryptedmacroscan.",
+     "options": [
+      "0 - Scan encrypted macros (default)",
+      "1 - Scan if anti-virus software available",
+      "2 - Load macros without scanning",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force file extension to match file type",
+     "parameter": "ForceFileExtensionToMatchFileType",
+     "type": "Dropdown",
+     "description": "Force file extension to match file type. Registry: extensionhardening.",
+     "options": [
+      "0 - Allow different",
+      "1 - Allow different, but warn",
+      "2 - Always match file type",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "WEBSERVICE Function Notification Settings",
+     "parameter": "WEBSERVICEFunctionNotificationSettings",
+     "type": "Dropdown",
+     "description": "WEBSERVICE Function Notification Settings. Registry: webservicefunctionwarnings.",
+     "options": [
+      "0 - Enable all WEBSERVICE functions (not recommended)",
+      "1 - Disable all with notification",
+      "2 - Disable all without notification",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trust Center General",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trust Center General.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trust Center General. Settings: Turn off Trusted Documents on the network, Set maximum number of trusted documents, Set maximum number of trust records to preserve, Macro Notification Settings, Prevent Excel from running XLM macros, Store macro in Personal Macro Workbook by default, Trust access to Visual Basic Project, Disable all application add-ins, Require that application add-ins are signed by Trusted Publisher, Disable. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1a97e1aea72d608a425ffe5a726b855492a04f1352e1a674f0e5dd72362b2976",
+   "variables": [
+    {
+     "name": "Turn off Trusted Documents on the network",
+     "parameter": "TurnOffTrustedDocumentsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Turn off Trusted Documents on the network. Registry: disablenetworktrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set maximum number of trusted documents",
+     "parameter": "SetMaximumNumberOfTrustedDocuments",
+     "type": "String/Text",
+     "description": "Set maximum number of trusted documents. Whole number from 0 to 20000. Registry: maxtrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set maximum number of trust records to preserve",
+     "parameter": "SetMaximumNumberOfTrustRecordsToPreserve",
+     "type": "String/Text",
+     "description": "Set maximum number of trust records to preserve. Whole number from 0 to 20000. Registry: maxpreservetrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Macro Notification Settings vbawarnings",
+     "parameter": "MacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "4 - Disable VBA macros without notification",
+      "2 - Disable VBA macros with notification",
+      "3 - Disable VBA macros except digitally signed macros",
+      "1 - Enable VBA macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Macro Notification Settings Enable Excel 4 0 macros when VBA macros are",
+     "parameter": "MacroNotificationSettingsEnableExcel40MacrosWhenVBAMacrosAre",
+     "type": "Dropdown",
+     "description": "Macro Notification Settings - Enable Excel 4.0 macros when VBA macros are enabled. Registry: xl4macrowarningfollowvba.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Macro Notification Settings Require macros to be signed by a trusted publisher",
+     "parameter": "MacroNotificationSettingsRequireMacrosToBeSignedByATrustedPublisher",
+     "type": "Dropdown",
+     "description": "Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Macro Notification Settings Block certificates from trusted publishers that",
+     "parameter": "MacroNotificationSettingsBlockCertificatesFromTrustedPublishersThat",
+     "type": "Dropdown",
+     "description": "Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Macro Notification Settings Require Extended Key Usage EKU for certificates",
+     "parameter": "MacroNotificationSettingsRequireExtendedKeyUsageEKUForCertificates",
+     "type": "Dropdown",
+     "description": "Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent Excel from running XLM macros",
+     "parameter": "PreventExcelFromRunningXLMMacros",
+     "type": "Dropdown",
+     "description": "Prevent Excel from running XLM macros. Registry: xl4macrooff, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Store macro in Personal Macro Workbook by default",
+     "parameter": "StoreMacroInPersonalMacroWorkbookByDefault",
+     "type": "Dropdown",
+     "description": "Store macro in Personal Macro Workbook by default. Registry: fglobalsheet_37_1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trust access to Visual Basic Project",
+     "parameter": "TrustAccessToVisualBasicProject",
+     "type": "Dropdown",
+     "description": "Trust access to Visual Basic Project. Registry: accessvbom, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off trusted documents",
+     "parameter": "TurnOffTrustedDocuments",
+     "type": "Dropdown",
+     "description": "Turn off trusted documents. Registry: disabletrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block Excel XLL Add ins that come from an untrusted source",
+     "parameter": "BlockExcelXLLAddInsThatComeFromAnUntrustedSource",
+     "type": "Dropdown",
+     "description": "Block Excel XLL Add-ins that come from an untrusted source. Registry: blockxllfrominternet.",
+     "options": [
+      "1 - Block",
+      "0 - Show Additional Warning",
+      "2 - Allow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont allow Dynamic Data Exchange DDE server lookup in Excel",
+     "parameter": "DontAllowDynamicDataExchangeDDEServerLookupInExcel",
+     "type": "Dropdown",
+     "description": "Don't allow Dynamic Data Exchange (DDE) server lookup in Excel. Registry: disableddeserverlookup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont allow Dynamic Data Exchange DDE server launch in Excel",
+     "parameter": "DontAllowDynamicDataExchangeDDEServerLaunchInExcel",
+     "type": "Dropdown",
+     "description": "Don't allow Dynamic Data Exchange (DDE) server launch in Excel. Registry: disableddeserverlaunch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always prevent untrusted Microsoft Query files from opening",
+     "parameter": "AlwaysPreventUntrustedMicrosoftQueryFilesFromOpening",
+     "type": "Dropdown",
+     "description": "Always prevent untrusted Microsoft Query files from opening. Registry: enableblockunsecurequeryfiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trusted Locations 1",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trusted Locations 1.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trusted Locations 1. Settings: Allow Trusted Locations on the network, Disable all trusted locations, Trusted Location #1, Trusted Location #2, Trusted Location #3, Trusted Location #4. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4032ff324a570e3c7da9d57d9ce11dd4583573cd0486536bced6372e0805d7c1",
+   "variables": [
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trusted Locations 2",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trusted Locations 2.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trusted Locations 2. Settings: Trusted Location #5, Trusted Location #6, Trusted Location #7, Trusted Location #8, Trusted Location #9. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7bc961b957d91d3dfe912f3f1e83efa45f3861f3ca7e77463cfa2836b3fdc706",
+   "variables": [
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trusted Locations 3",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trusted Locations 3.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trusted Locations 3. Settings: Trusted Location #10, Trusted Location #11, Trusted Location #12, Trusted Location #13, Trusted Location #14. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4bc19f92698bab0680691806aca9b30e7d736e8ac82c1f81038e4e0eb16f5b68",
+   "variables": [
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trusted Locations 4",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trusted Locations 4.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trusted Locations 4. Settings: Trusted Location #15, Trusted Location #16, Trusted Location #17, Trusted Location #18, Trusted Location #19. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9cabeccaa8381eb488d0d1c3f9d9fef2a48274b7dffb4ba3432d777073368fbc",
+   "variables": [
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Excel Options Trusted Locations 5",
+   "file": "scripts/MS Excel/Windows - User - Excel - Excel Options Trusted Locations 5.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Excel Options Trusted Locations 5. Settings: Trusted Location #20. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "411cf2b5c59f7df667f12961dc66e1028dc00ee33485d848f49b51e6e177b77b",
+   "variables": [
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - File tab",
+   "file": "scripts/MS Excel/Windows - User - Excel - File tab.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: File tab. Settings: Stop checking for alt text accessibility information, Stop checking for table alt text accessibility information, Stop checking for table header accessibility information, Stop checking to ensure workbooks allow programmatic access, Stop checking for merged cells, Stop checking to ensure hyperlink text is meaningful, Stop checking to ensure non-default sheet names, Stop checking for blank. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "da1c41f5ef384f27352bcd6ff667e5b9b42073f6ad2845b68bf63ecd6266c9da",
+   "variables": [
+    {
+     "name": "Stop checking for alt text accessibility information",
+     "parameter": "StopCheckingForAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for alt text accessibility information. Registry: alttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table alt text accessibility information",
+     "parameter": "StopCheckingForTableAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table alt text accessibility information. Registry: tablealttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table header accessibility information",
+     "parameter": "StopCheckingForTableHeaderAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table header accessibility information. Registry: tableheaders, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure workbooks allow programmatic access",
+     "parameter": "StopCheckingToEnsureWorkbooksAllowProgrammaticAccess",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure workbooks allow programmatic access. Registry: programmaticaccess, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for merged cells",
+     "parameter": "StopCheckingForMergedCells",
+     "type": "Dropdown",
+     "description": "Stop checking for merged cells. Registry: mergedcells, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure hyperlink text is meaningful",
+     "parameter": "StopCheckingToEnsureHyperlinkTextIsMeaningful",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure hyperlink text is meaningful. Registry: meaningfulhyperlinks, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure non default sheet names",
+     "parameter": "StopCheckingToEnsureNonDefaultSheetNames",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure non-default sheet names. Registry: sheetnames, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for blank table rows used as formatting",
+     "parameter": "StopCheckingForBlankTableRowsUsedAsFormatting",
+     "type": "Dropdown",
+     "description": "Stop checking for blank table rows used as formatting. Registry: blanktablerows, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check for accessibility issues while editing",
+     "parameter": "CheckForAccessibilityIssuesWhileEditing",
+     "type": "Dropdown",
+     "description": "Check for accessibility issues while editing. Registry: enableaccchecker, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Miscellaneous",
+   "file": "scripts/MS Excel/Windows - User - Excel - Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Miscellaneous. Settings: Turn off file synchronization via SOAP over HTTP, Graph gallery path, Enable four-digit year display, Do not cache network files locally, OLAP PivotTable User Defined Function (UDF) security setting, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for Excel, Personal templates path for Excel, Show custom templates tab by default in Excel on the Office. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e73307fafb623244681cd12abad7c0fa50f405582ef2f1fad403aa4e8779f048",
+   "variables": [
+    {
+     "name": "Turn off file synchronization via SOAP over HTTP",
+     "parameter": "TurnOffFileSynchronizationViaSOAPOverHTTP",
+     "type": "Dropdown",
+     "description": "Turn off file synchronization via SOAP over HTTP. Registry: fsshttpoffexcel, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Graph gallery path",
+     "parameter": "GraphGalleryPath",
+     "type": "String/Text",
+     "description": "Graph gallery path. Text. Registry: gallerypath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable four digit year display",
+     "parameter": "EnableFourDigitYearDisplay",
+     "type": "Dropdown",
+     "description": "Enable four-digit year display. Registry: enablefourdigityeardisplay, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not cache network files locally",
+     "parameter": "DoNotCacheNetworkFilesLocally",
+     "type": "Dropdown",
+     "description": "Do not cache network files locally. Registry: networkresiliency, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OLAP PivotTable User Defined Function UDF security setting",
+     "parameter": "OLAPPivotTableUserDefinedFunctionUDFSecuritySetting",
+     "type": "Dropdown",
+     "description": "OLAP PivotTable User Defined Function (UDF) security setting. Registry: olapudfsecurity.",
+     "options": [
+      "1 - Allow ALL UDFs",
+      "2 - Allow safe UDFs only",
+      "3 - Allow NO UDFs",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for Excel",
+     "parameter": "DisableTheOfficeStartScreenForExcel",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for Excel. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for Excel",
+     "parameter": "PersonalTemplatesPathForExcel",
+     "type": "String/Text",
+     "description": "Personal templates path for Excel. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show custom templates tab by default in Excel on the Office Start screen and",
+     "parameter": "ShowCustomTemplatesTabByDefaultInExcelOnTheOfficeStartScreenAnd",
+     "type": "Dropdown",
+     "description": "Show custom templates tab by default in Excel on the Office Start screen and in File / New. Registry: officestartdefaulttab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Office Scripts in Excel for Windows Desktop",
+     "parameter": "DisableOfficeScriptsInExcelForWindowsDesktop",
+     "type": "Dropdown",
+     "description": "Disable Office Scripts in Excel for Windows Desktop. Registry: disableofficescripts, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Excel - Power BI",
+   "file": "scripts/MS Excel/Windows - User - Excel - Power BI.ps1",
+   "scope": "User",
+   "app": "Excel",
+   "description": "Sets Excel policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Power BI. Settings: Disable displaying organization name in the buttons to create PivotTables from Power BI datasets. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "733c085dd8a6aeffc51140a40c6510f56a2bbc57aac044dfcdfa27221dbc845f",
+   "variables": [
+    {
+     "name": "Disable displaying organization name in the buttons to create PivotTables from",
+     "parameter": "DisableDisplayingOrganizationNameInTheButtonsToCreatePivotTablesFrom",
+     "type": "Dropdown",
+     "description": "Disable displaying organization name in the buttons to create PivotTables from Power BI datasets. Registry: disablefrompowerbidatasetorganizationname, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

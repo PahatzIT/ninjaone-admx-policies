@@ -1,0 +1,1408 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Access",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Access - Application Settings Cryptography",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Cryptography.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Cryptography. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Specify encryption compatibility, Set parameters for CNG context, Specify CNG hash algorithm, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "00227fae78c53302db3bcdf06d8f4e3a3618fc51c62c355c2f63ef3d8921a6a7",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify encryption compatibility",
+     "parameter": "SpecifyEncryptionCompatibility",
+     "type": "Dropdown",
+     "description": "Specify encryption compatibility. Registry: compatmode.",
+     "options": [
+      "0 - Use legacy format",
+      "1 - Use next generation format",
+      "2 - All files save with next generation format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings General",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings General.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings General. Settings: Default direction, General Alignment, Cursor movement, Hyperlink color, Followed hyperlink color, Underline hyperlinks, Number of files in the Recent list, Number of folders in the Recent Folders list, Default database folder. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "60786502e0f071f9d07a5daa4b9052c0ac784a86d9546fc5b3ea663c75c8d6f2",
+   "variables": [
+    {
+     "name": "Default direction",
+     "parameter": "DefaultDirection",
+     "type": "Dropdown",
+     "description": "Default direction. Registry: new tables/queries/forms/reports.",
+     "options": [
+      "0 - Left-to-Right",
+      "1 - Right-to-left",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "General Alignment",
+     "parameter": "GeneralAlignment",
+     "type": "Dropdown",
+     "description": "General Alignment. Registry: general alignment.",
+     "options": [
+      "0 - Interface mode",
+      "1 - Text mode",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cursor movement",
+     "parameter": "CursorMovement",
+     "type": "Dropdown",
+     "description": "Cursor movement. Registry: cursor.",
+     "options": [
+      "0 - Logical",
+      "1 - Visual",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hyperlink color",
+     "parameter": "HyperlinkColor",
+     "type": "Dropdown",
+     "description": "Hyperlink color. Registry: hyperlinkcolor.",
+     "options": [
+      "0 - Black",
+      "1 - Maroon",
+      "2 - Green",
+      "3 - Olive",
+      "4 - Dark Blue",
+      "5 - Violet",
+      "6 - Teal",
+      "7 - Gray",
+      "8 - Silver",
+      "9 - Red",
+      "10 - Bright Green",
+      "11 - Yellow",
+      "12 - Blue",
+      "13 - Fuchsia",
+      "14 - Aqua",
+      "15 - White",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Followed hyperlink color",
+     "parameter": "FollowedHyperlinkColor",
+     "type": "Dropdown",
+     "description": "Followed hyperlink color. Registry: followedhyperlinkcolor.",
+     "options": [
+      "0 - Black",
+      "1 - Maroon",
+      "2 - Green",
+      "3 - Olive",
+      "4 - Dark Blue",
+      "5 - Violet",
+      "6 - Teal",
+      "7 - Gray",
+      "8 - Silver",
+      "9 - Red",
+      "10 - Bright Green",
+      "11 - Yellow",
+      "12 - Blue",
+      "13 - Fuchsia",
+      "14 - Aqua",
+      "15 - White",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Underline hyperlinks",
+     "parameter": "UnderlineHyperlinks",
+     "type": "Dropdown",
+     "description": "Underline hyperlinks. Registry: donotunderlinehyperlinks, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of files in the Recent list",
+     "parameter": "NumberOfFilesInTheRecentList",
+     "type": "String/Text",
+     "description": "Number of files in the Recent list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default database folder",
+     "parameter": "DefaultDatabaseFolder",
+     "type": "String/Text",
+     "description": "Default database folder. Text. Registry: default database directory. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trust Center General",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trust Center General.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trust Center General. Settings: Set maximum number of trusted documents, Set maximum number of trust records to preserve, VBA Macro Notification Settings, Block macros from running in Office files from the internet, Turn off Trusted Documents on the network, Disable all application add-ins, Require that application add-ins are signed by Trusted Publisher, Disable Trust Bar Notification for unsigned application add-ins and. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e36c51b09dca2f7bf95853a8d404f2690502c7c43e5047c473f86dde79a651f3",
+   "variables": [
+    {
+     "name": "Set maximum number of trusted documents",
+     "parameter": "SetMaximumNumberOfTrustedDocuments",
+     "type": "String/Text",
+     "description": "Set maximum number of trusted documents. Whole number from 0 to 20000. Registry: maxtrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set maximum number of trust records to preserve",
+     "parameter": "SetMaximumNumberOfTrustRecordsToPreserve",
+     "type": "String/Text",
+     "description": "Set maximum number of trust records to preserve. Whole number from 0 to 20000. Registry: maxpreservetrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "VBA Macro Notification Settings vbawarnings",
+     "parameter": "VBAMacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require macros to be signed by a trusted",
+     "parameter": "VBAMacroNotificationSettingsRequireMacrosToBeSignedByATrusted",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Block certificates from trusted publishers",
+     "parameter": "VBAMacroNotificationSettingsBlockCertificatesFromTrustedPublishers",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require Extended Key Usage EKU for",
+     "parameter": "VBAMacroNotificationSettingsRequireExtendedKeyUsageEKUFor",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Trusted Documents on the network",
+     "parameter": "TurnOffTrustedDocumentsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Turn off Trusted Documents on the network. Registry: disablenetworktrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off trusted documents",
+     "parameter": "TurnOffTrustedDocuments",
+     "type": "Dropdown",
+     "description": "Turn off trusted documents. Registry: disabletrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trusted Locations 1",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trusted Locations 1.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trusted Locations 1. Settings: Allow Trusted Locations on the network, Disable all trusted locations, Trusted Location #1, Trusted Location #2, Trusted Location #3, Trusted Location #4. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "47d850bf91dc5bcae60b0057a9cd594285475f37228202ace2766a0fe6bcb14c",
+   "variables": [
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trusted Locations 2",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trusted Locations 2.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trusted Locations 2. Settings: Trusted Location #5, Trusted Location #6, Trusted Location #7, Trusted Location #8, Trusted Location #9. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "db40fcb136837fa6082e203bee424300e059960ecd53bc43310ceeef50db2699",
+   "variables": [
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trusted Locations 3",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trusted Locations 3.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trusted Locations 3. Settings: Trusted Location #10, Trusted Location #11, Trusted Location #12, Trusted Location #13, Trusted Location #14. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ffca884723a2eeec4bfb2177c3b410e40618af38453a76929036c2034488c7aa",
+   "variables": [
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trusted Locations 4",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trusted Locations 4.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trusted Locations 4. Settings: Trusted Location #15, Trusted Location #16, Trusted Location #17, Trusted Location #18, Trusted Location #19. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3a7215febacc62bf9964e295b4d885c33c8f5e9bcab3851f359867b12ba272bc",
+   "variables": [
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Application Settings Trusted Locations 5",
+   "file": "scripts/MS Access/Windows - User - Access - Application Settings Trusted Locations 5.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Application Settings Trusted Locations 5. Settings: Trusted Location #20. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3cecea22051093fba763163a402db80570d2b662e11c4980072f70c9bb12fc1b",
+   "variables": [
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Customizable Error Messages",
+   "file": "scripts/MS Access/Windows - User - Access - Customizable Error Messages.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Customizable Error Messages. Settings: List of error messages to customize. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5ba455029030f6530940248bbad4cc15063d8ca23f90f6fded4671418a261882",
+   "variables": [
+    {
+     "name": "List of error messages to customize",
+     "parameter": "ListOfErrorMessagesToCustomize",
+     "type": "String/Text",
+     "description": "List of error messages to customize. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Disable Items in User Interface",
+   "file": "scripts/MS Access/Windows - User - Access - Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface. Settings: Disable predefined commands, Disable shortcut keys, Disable commands. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2d0aff93e6c950b4d77039f9ab4a348f789786ae6ce795ed887e369f3a0d3427",
+   "variables": [
+    {
+     "name": "Disable predefined commands",
+     "parameter": "DisablePredefinedCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands. Registry: fileopensearchtheweb, Enable = -.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Access Options Customize All Commands",
+     "parameter": "DisablePredefinedCommandsFileTabAccessOptionsCustomizeAllCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Access Options / Customize / All Commands / Email. Registry: sendtomailrecipient.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database tools Database tools Encrypt with",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsDatabaseToolsEncryptWith",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database tools / Database tools / Encrypt with Password. Registry: toolssecuritysetpwd.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Access Options Customize All Commands 2",
+     "parameter": "DisablePredefinedCommandsFileTabAccessOptionsCustomizeAllCommands2",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Access Options / Customize / All Commands / User and Group Permissions. Registry: toolssecurityperms.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Access Options Customize All Commands 3",
+     "parameter": "DisablePredefinedCommandsFileTabAccessOptionsCustomizeAllCommands3",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Access Options / Customize / All Commands / User and Group accounts. Registry: toolssecurityaccts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Access Options Customize All Commands 4",
+     "parameter": "DisablePredefinedCommandsFileTabAccessOptionsCustomizeAllCommands4",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Access Options / Customize / All Commands / User-Level Security Wizard. Registry: toolssecuritysecwiz.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Access Options Customize All Commands 5",
+     "parameter": "DisablePredefinedCommandsFileTabAccessOptionsCustomizeAllCommands5",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Access Options / Customize / All Commands / Encode/Decode Database. Registry: toolssecurityencrypt.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database tools Macro Visual Basic",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsMacroVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database tools / Macro / Visual Basic. Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database Tools Macro Run Macro",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsMacroRunMacro",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database Tools / Macro / Run Macro. Registry: accrunmacro.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database Tools Macro Convert Macros to Visual",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsMacroConvertMacrosToVisual",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database Tools / Macro / Convert Macros to Visual Basic. Registry: toolsmacroconvertmacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database Tools Macro Create Shortcut Menu from",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsMacroCreateShortcutMenuFrom",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database Tools / Macro / Create Shortcut Menu from Macro. Registry: toolsmacrocreateshortcutmenu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Database Tools Database Tools Add Ins",
+     "parameter": "DisablePredefinedCommandsDatabaseToolsDatabaseToolsAddIns",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Database Tools / Database Tools / Add-Ins. Registry: addinsmenuicon.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl F Home Find Find",
+     "parameter": "DisableShortcutKeysCtrlFHomeFindFind",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+F (Home / Find / Find). Registry: find.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl K File tab Options Customize All Commands Insert",
+     "parameter": "DisableShortcutKeysCtrlKFileTabOptionsCustomizeAllCommandsInsert",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+K (File tab / Options / Customize / All Commands / Insert Hyperlinks). Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F11 Database Tools Macro Visual Basic",
+     "parameter": "DisableShortcutKeysAltF11DatabaseToolsMacroVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F11 (Database Tools / Macro / Visual Basic). Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Miscellaneous",
+   "file": "scripts/MS Access/Windows - User - Access - Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Miscellaneous. Settings: Default file format, Do not prompt to convert older databases, Use Access 2007 compatible cache, Clear cache on close, Never cache data, Block all unmanaged add-ins, List of managed add-ins, Personal templates path for Access, Show custom templates tab by default in Access on the Office Start screen and in File / New. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "40291ec0257b7d5bcfbd329e36d44843348951e159388fbe49dcbd45bc917569",
+   "variables": [
+    {
+     "name": "Default file format",
+     "parameter": "DefaultFileFormat",
+     "type": "Dropdown",
+     "description": "Default file format. Registry: default file format.",
+     "options": [
+      "12 - Access 2007",
+      "10 - Access 2002-2003",
+      "9 - Access 2000",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not prompt to convert older databases",
+     "parameter": "DoNotPromptToConvertOlderDatabases",
+     "type": "Dropdown",
+     "description": "Do not prompt to convert older databases. Registry: noconvertdialog, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Access 2007 compatible cache",
+     "parameter": "UseAccess2007CompatibleCache",
+     "type": "Dropdown",
+     "description": "Use Access 2007 compatible cache. Registry: use2007compatiblecache, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Clear cache on close",
+     "parameter": "ClearCacheOnClose",
+     "type": "Dropdown",
+     "description": "Clear cache on close. Registry: clearcacheonclose, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Never cache data",
+     "parameter": "NeverCacheData",
+     "type": "Dropdown",
+     "description": "Never cache data. Registry: nevercache, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Personal templates path for Access",
+     "parameter": "PersonalTemplatesPathForAccess",
+     "type": "String/Text",
+     "description": "Personal templates path for Access. Text. Registry: personaltemplatesaccess. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show custom templates tab by default in Access on the Office Start screen and",
+     "parameter": "ShowCustomTemplatesTabByDefaultInAccessOnTheOfficeStartScreenAnd",
+     "type": "Dropdown",
+     "description": "Show custom templates tab by default in Access on the Office Start screen and in File / New. Registry: officestartdefaulttab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Access - Tools Security",
+   "file": "scripts/MS Access/Windows - User - Access - Tools Security.ps1",
+   "scope": "User",
+   "app": "Access",
+   "description": "Sets Access policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Tools Security. Settings: Modal Trust Decision Only, Path to shared Workgroup information file for secured MDB files. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4ee0168bf4a9f5bf2b41a9193ce8163e923fb34966da7d5ca9285c51b8a7fce7",
+   "variables": [
+    {
+     "name": "Modal Trust Decision Only",
+     "parameter": "ModalTrustDecisionOnly",
+     "type": "Dropdown",
+     "description": "Modal Trust Decision Only. Registry: modaltrustdecisiononly, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Path to shared Workgroup information file for secured MDB files",
+     "parameter": "PathToSharedWorkgroupInformationFileForSecuredMDBFiles",
+     "type": "String/Text",
+     "description": "Path to shared Workgroup information file for secured MDB files. Text. Registry: systemdb. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

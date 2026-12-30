@@ -1,0 +1,686 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - VS Code",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - VS Code - Chat 1",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Chat 1.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Chat 1. Settings: AgentsVoice, BrowserChatTools, ChatAgentAllowedNetworkDomains, ChatAgentDeniedNetworkDomains, ChatAgentExtensionTools, ChatAgentHostCustomTerminalTool, ChatAgentHostGitHubEnvironments, ChatAgentMode, ChatAgentNetworkFilter, ChatAllowedMcpServers, ChatAllowManagedHooksOnly, ChatAllowManagedMcpServersOnly, ChatApprovedAccountOrganizations, ChatCanvases, ChatCopilotConnectors,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e4923410d742e719a568561149443126ee2155bea23c8743ce9f71e169733e12",
+   "variables": [
+    {
+     "name": "Agents Voice",
+     "parameter": "AgentsVoice",
+     "type": "Dropdown",
+     "description": "AgentsVoice. Registry: AgentsVoice.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Browser Chat Tools",
+     "parameter": "BrowserChatTools",
+     "type": "Dropdown",
+     "description": "BrowserChatTools. Registry: BrowserChatTools.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Agent Allowed Network Domains",
+     "parameter": "ChatAgentAllowedNetworkDomains",
+     "type": "String/Text",
+     "description": "ChatAgentAllowedNetworkDomains. List, separate entries with a comma. Registry: ChatAgentAllowedNetworkDomains. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Agent Denied Network Domains",
+     "parameter": "ChatAgentDeniedNetworkDomains",
+     "type": "String/Text",
+     "description": "ChatAgentDeniedNetworkDomains. List, separate entries with a comma. Registry: ChatAgentDeniedNetworkDomains. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Agent Extension Tools",
+     "parameter": "ChatAgentExtensionTools",
+     "type": "Dropdown",
+     "description": "ChatAgentExtensionTools. Registry: ChatAgentExtensionTools.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Agent Host Custom Terminal Tool",
+     "parameter": "ChatAgentHostCustomTerminalTool",
+     "type": "Dropdown",
+     "description": "ChatAgentHostCustomTerminalTool. Registry: ChatAgentHostCustomTerminalTool.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Agent Host Git Hub Environments",
+     "parameter": "ChatAgentHostGitHubEnvironments",
+     "type": "Dropdown",
+     "description": "ChatAgentHostGitHubEnvironments. Registry: ChatAgentHostGitHubEnvironments.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Agent Mode",
+     "parameter": "ChatAgentMode",
+     "type": "Dropdown",
+     "description": "ChatAgentMode. Registry: ChatAgentMode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Agent Network Filter",
+     "parameter": "ChatAgentNetworkFilter",
+     "type": "Dropdown",
+     "description": "ChatAgentNetworkFilter. Registry: ChatAgentNetworkFilter.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Allowed Mcp Servers",
+     "parameter": "ChatAllowedMcpServers",
+     "type": "String/Text",
+     "description": "ChatAllowedMcpServers. List, separate entries with a comma. Registry: ChatAllowedMcpServers. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Allow Managed Hooks Only",
+     "parameter": "ChatAllowManagedHooksOnly",
+     "type": "Dropdown",
+     "description": "ChatAllowManagedHooksOnly. Registry: ChatAllowManagedHooksOnly.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Allow Managed Mcp Servers Only",
+     "parameter": "ChatAllowManagedMcpServersOnly",
+     "type": "Dropdown",
+     "description": "ChatAllowManagedMcpServersOnly. Registry: ChatAllowManagedMcpServersOnly.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Approved Account Organizations",
+     "parameter": "ChatApprovedAccountOrganizations",
+     "type": "String/Text",
+     "description": "ChatApprovedAccountOrganizations. List, separate entries with a comma. Registry: ChatApprovedAccountOrganizations. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Canvases",
+     "parameter": "ChatCanvases",
+     "type": "Dropdown",
+     "description": "ChatCanvases. Registry: ChatCanvases.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Copilot Connectors",
+     "parameter": "ChatCopilotConnectors",
+     "type": "Dropdown",
+     "description": "ChatCopilotConnectors. Registry: ChatCopilotConnectors.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Customization Marketplace",
+     "parameter": "ChatCustomizationMarketplace",
+     "type": "Dropdown",
+     "description": "ChatCustomizationMarketplace. Registry: ChatCustomizationMarketplace.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Default Configuration",
+     "parameter": "ChatDefaultConfiguration",
+     "type": "String/Text",
+     "description": "ChatDefaultConfiguration. List, separate entries with a comma. Registry: ChatDefaultConfiguration. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Default Model",
+     "parameter": "ChatDefaultModel",
+     "type": "String/Text",
+     "description": "ChatDefaultModel. Text. Registry: ChatDefaultModel. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Chat 2",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Chat 2.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Chat 2. Settings: ChatDeniedMcpServers, ChatEditorPreferCopilotHarness, ChatEnabledPlugins, ChatExtraMarketplaces, ChatHooks, ChatMCP, ChatPluginsEnabled, ChatSessionsDecisionModels, ChatStrictPluginOnlyCustomization, ChatTemporaryDefaultToLocalHarness, ChatToolsAutoApprove, ChatToolsEligibleForAutoApproval, Claude3PIntegration, Codex3PIntegration, CopilotCliCommand, CopilotNextEditSuggestions,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "672e0fdbd67b8c83cac648487c8fc160d8680fcd409a59e0a5bb0a465357d6e9",
+   "variables": [
+    {
+     "name": "Chat Denied Mcp Servers",
+     "parameter": "ChatDeniedMcpServers",
+     "type": "String/Text",
+     "description": "ChatDeniedMcpServers. List, separate entries with a comma. Registry: ChatDeniedMcpServers. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Editor Prefer Copilot Harness",
+     "parameter": "ChatEditorPreferCopilotHarness",
+     "type": "Dropdown",
+     "description": "ChatEditorPreferCopilotHarness. Registry: ChatEditorPreferCopilotHarness.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Enabled Plugins",
+     "parameter": "ChatEnabledPlugins",
+     "type": "String/Text",
+     "description": "ChatEnabledPlugins. List, separate entries with a comma. Registry: ChatEnabledPlugins. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Extra Marketplaces",
+     "parameter": "ChatExtraMarketplaces",
+     "type": "String/Text",
+     "description": "ChatExtraMarketplaces. List, separate entries with a comma. Registry: ChatExtraMarketplaces. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Chat Hooks",
+     "parameter": "ChatHooks",
+     "type": "Dropdown",
+     "description": "ChatHooks. Registry: ChatHooks.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat MCP",
+     "parameter": "ChatMCP",
+     "type": "Dropdown",
+     "description": "ChatMCP. Registry: ChatMCP.",
+     "options": [
+      "none - No access to MCP servers.",
+      "registry - Allows access to MCP servers listed in the registry that VS Code is...",
+      "all - Allow access to any installed MCP server.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Plugins Enabled",
+     "parameter": "ChatPluginsEnabled",
+     "type": "Dropdown",
+     "description": "ChatPluginsEnabled. Registry: ChatPluginsEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Sessions Decision Models",
+     "parameter": "ChatSessionsDecisionModels",
+     "type": "Dropdown",
+     "description": "ChatSessionsDecisionModels. Registry: ChatSessionsDecisionModels.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Strict Plugin Only Customization",
+     "parameter": "ChatStrictPluginOnlyCustomization",
+     "type": "Dropdown",
+     "description": "ChatStrictPluginOnlyCustomization. Registry: ChatStrictPluginOnlyCustomization.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Temporary Default To Local Harness",
+     "parameter": "ChatTemporaryDefaultToLocalHarness",
+     "type": "Dropdown",
+     "description": "ChatTemporaryDefaultToLocalHarness. Registry: ChatTemporaryDefaultToLocalHarness.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Tools Auto Approve",
+     "parameter": "ChatToolsAutoApprove",
+     "type": "Dropdown",
+     "description": "ChatToolsAutoApprove. Registry: ChatToolsAutoApprove.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Chat Tools Eligible For Auto Approval",
+     "parameter": "ChatToolsEligibleForAutoApproval",
+     "type": "String/Text",
+     "description": "ChatToolsEligibleForAutoApproval. List, separate entries with a comma. Registry: ChatToolsEligibleForAutoApproval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Claude3PIntegration",
+     "parameter": "Claude3PIntegration",
+     "type": "Dropdown",
+     "description": "Claude3PIntegration. Registry: Claude3PIntegration.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Codex3PIntegration",
+     "parameter": "Codex3PIntegration",
+     "type": "Dropdown",
+     "description": "Codex3PIntegration. Registry: Codex3PIntegration.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Cli Command",
+     "parameter": "CopilotCliCommand",
+     "type": "Dropdown",
+     "description": "CopilotCliCommand. Registry: CopilotCliCommand.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Next Edit Suggestions",
+     "parameter": "CopilotNextEditSuggestions",
+     "type": "Dropdown",
+     "description": "CopilotNextEditSuggestions. Registry: CopilotNextEditSuggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Otel Capture Content",
+     "parameter": "CopilotOtelCaptureContent",
+     "type": "Dropdown",
+     "description": "CopilotOtelCaptureContent. Registry: CopilotOtelCaptureContent.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Otel Capture Identity",
+     "parameter": "CopilotOtelCaptureIdentity",
+     "type": "Dropdown",
+     "description": "CopilotOtelCaptureIdentity. Registry: CopilotOtelCaptureIdentity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Chat 3",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Chat 3.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Chat 3. Settings: CopilotOtelEnabled, CopilotOtelEndpoint, CopilotOtelHeaders, CopilotOtelOtlpProtocol, CopilotOtelOutfile, CopilotOtelProtocol, CopilotOtelResourceAttributes, CopilotOtelServiceName, CopilotReviewAgent, CopilotReviewSelection, CopilotSessionSync, DictationEnabled, DictationLLMCleanup, DictationModel, McpEnterpriseManagedAuthIdp, McpGalleryServiceUrl. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "021c418fbb26837bdc833b812bf0cc56301fef1d900eb040778db47b22efb82b",
+   "variables": [
+    {
+     "name": "Copilot Otel Enabled",
+     "parameter": "CopilotOtelEnabled",
+     "type": "Dropdown",
+     "description": "CopilotOtelEnabled. Registry: CopilotOtelEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Otel Endpoint",
+     "parameter": "CopilotOtelEndpoint",
+     "type": "String/Text",
+     "description": "CopilotOtelEndpoint. Text. Registry: CopilotOtelEndpoint. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Otel Headers",
+     "parameter": "CopilotOtelHeaders",
+     "type": "String/Text",
+     "description": "CopilotOtelHeaders. List, separate entries with a comma. Registry: CopilotOtelHeaders. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Otel Otlp Protocol",
+     "parameter": "CopilotOtelOtlpProtocol",
+     "type": "String/Text",
+     "description": "CopilotOtelOtlpProtocol. Text. Registry: CopilotOtelOtlpProtocol. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Otel Outfile",
+     "parameter": "CopilotOtelOutfile",
+     "type": "String/Text",
+     "description": "CopilotOtelOutfile. Text. Registry: CopilotOtelOutfile. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Otel Protocol",
+     "parameter": "CopilotOtelProtocol",
+     "type": "Dropdown",
+     "description": "CopilotOtelProtocol. Registry: CopilotOtelProtocol.",
+     "options": [
+      "otlp-http - Use OTLP over HTTP.",
+      "otlp-grpc - Use OTLP over gRPC.",
+      "console - Console exporter is not selected by enterprise managed settings.",
+      "file - Use the enterprise-managed file exporter.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Otel Resource Attributes",
+     "parameter": "CopilotOtelResourceAttributes",
+     "type": "String/Text",
+     "description": "CopilotOtelResourceAttributes. List, separate entries with a comma. Registry: CopilotOtelResourceAttributes. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Otel Service Name",
+     "parameter": "CopilotOtelServiceName",
+     "type": "String/Text",
+     "description": "CopilotOtelServiceName. Text. Registry: CopilotOtelServiceName. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Review Agent",
+     "parameter": "CopilotReviewAgent",
+     "type": "Dropdown",
+     "description": "CopilotReviewAgent. Registry: CopilotReviewAgent.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Review Selection",
+     "parameter": "CopilotReviewSelection",
+     "type": "Dropdown",
+     "description": "CopilotReviewSelection. Registry: CopilotReviewSelection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Session Sync",
+     "parameter": "CopilotSessionSync",
+     "type": "Dropdown",
+     "description": "CopilotSessionSync. Registry: CopilotSessionSync.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dictation Enabled",
+     "parameter": "DictationEnabled",
+     "type": "Dropdown",
+     "description": "DictationEnabled. Registry: DictationEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dictation LLM Cleanup",
+     "parameter": "DictationLLMCleanup",
+     "type": "Dropdown",
+     "description": "DictationLLMCleanup. Registry: DictationLLMCleanup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dictation Model",
+     "parameter": "DictationModel",
+     "type": "Dropdown",
+     "description": "DictationModel. Registry: DictationModel.",
+     "options": [
+      "nemotron-3.5-asr-streaming-0.6b - Use the on-device transcription model. Audio does not leave the device.",
+      "mai - Use the cloud transcription service. Audio is streamed to the service.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mcp Enterprise Managed Auth Idp",
+     "parameter": "McpEnterpriseManagedAuthIdp",
+     "type": "String/Text",
+     "description": "McpEnterpriseManagedAuthIdp. List, separate entries with a comma. Registry: McpEnterpriseManagedAuthIdp. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Mcp Gallery Service Url",
+     "parameter": "McpGalleryServiceUrl",
+     "type": "String/Text",
+     "description": "McpGalleryServiceUrl. Text. Registry: McpGalleryServiceUrl. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Extensions",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Extensions.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Extensions. Settings: AllowedExtensions, ExtensionGalleryAuthProvider, ExtensionGalleryServiceUrl, ExtensionsAutoUpdate, ExtensionsAutoUpdateDelay. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "74db078dd2aafd32ddb6ae8d8b524ae4eed1f6be98f587086edc2b173be8173d",
+   "variables": [
+    {
+     "name": "Allowed Extensions",
+     "parameter": "AllowedExtensions",
+     "type": "String/Text",
+     "description": "AllowedExtensions. List, separate entries with a comma. Registry: AllowedExtensions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extension Gallery Auth Provider",
+     "parameter": "ExtensionGalleryAuthProvider",
+     "type": "Dropdown",
+     "description": "ExtensionGalleryAuthProvider. Registry: ExtensionGalleryAuthProvider.",
+     "options": [
+      "github - Authenticate to the Extensions Marketplace using GitHub.",
+      "microsoft - Authenticate to the Extensions Marketplace using a Microsoft (Entra ID) account.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extension Gallery Service Url",
+     "parameter": "ExtensionGalleryServiceUrl",
+     "type": "String/Text",
+     "description": "ExtensionGalleryServiceUrl. Text. Registry: ExtensionGalleryServiceUrl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extensions Auto Update",
+     "parameter": "ExtensionsAutoUpdate",
+     "type": "Dropdown",
+     "description": "ExtensionsAutoUpdate. Registry: ExtensionsAutoUpdate.",
+     "options": [
+      "on - Download and install updates automatically only for enabled extensions.",
+      "off - Extensions are not automatically updated.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extensions Auto Update Delay",
+     "parameter": "ExtensionsAutoUpdateDelay",
+     "type": "String/Text",
+     "description": "ExtensionsAutoUpdateDelay. Whole number. Registry: ExtensionsAutoUpdateDelay. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Integrated Terminal",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Integrated Terminal.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Integrated Terminal. Settings: ChatToolsTerminalEnableAutoApprove. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5a5c03dfd51fa309261f78a1c42ceb87bba2de3ea5c6fcc08143de73cf15606a",
+   "variables": [
+    {
+     "name": "Chat Tools Terminal Enable Auto Approve",
+     "parameter": "ChatToolsTerminalEnableAutoApprove",
+     "type": "Dropdown",
+     "description": "ChatToolsTerminalEnableAutoApprove. Registry: ChatToolsTerminalEnableAutoApprove.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Telemetry",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Telemetry.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Telemetry. Settings: EnableFeedback, TelemetryLevel. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a3df7c1098c1792efc52a4ce99c532f4ae66e3087c3221d40a369475606c9ad3",
+   "variables": [
+    {
+     "name": "Enable Feedback",
+     "parameter": "EnableFeedback",
+     "type": "Dropdown",
+     "description": "EnableFeedback. Registry: EnableFeedback.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Telemetry Level",
+     "parameter": "TelemetryLevel",
+     "type": "Dropdown",
+     "description": "TelemetryLevel. Registry: TelemetryLevel.",
+     "options": [
+      "all - Sends usage data, errors, and crash reports.",
+      "error - Sends general error telemetry and crash reports.",
+      "crash - Sends OS level crash reports.",
+      "off - Disables all product telemetry.",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - VS Code - Update",
+   "file": "scripts/VS Code/Windows - Computer - VS Code - Update.ps1",
+   "scope": "Computer",
+   "app": "VS Code",
+   "description": "Sets VS Code policies for the computer. Topic: Update. Settings: UpdateMode, UpdateRestartWhenIdle. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2f8eddaede12508751f31b75d7285f7dfb9103f057f4f616a01619f61b6c9124",
+   "variables": [
+    {
+     "name": "Update Mode",
+     "parameter": "UpdateMode",
+     "type": "Dropdown",
+     "description": "UpdateMode. Registry: UpdateMode.",
+     "options": [
+      "none - Disable updates.",
+      "manual - Disable automatic background update checks. Updates will be available if you...",
+      "start - Check for updates only on startup. Disable automatic background update checks.",
+      "default - Enable automatic update checks. Code will check for updates automatically...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update Restart When Idle",
+     "parameter": "UpdateRestartWhenIdle",
+     "type": "Dropdown",
+     "description": "UpdateRestartWhenIdle. Registry: UpdateRestartWhenIdle.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

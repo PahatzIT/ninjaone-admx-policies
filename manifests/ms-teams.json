@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Teams",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Teams - General",
+   "file": "scripts/MS Teams/Windows - User - Teams - General.ps1",
+   "scope": "User",
+   "app": "Teams",
+   "description": "Sets Teams policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: General. Settings: Prevent Microsoft Teams from starting automatically after installation, Restrict sign in to Teams to accounts in specific tenants. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8fb9ecbcd52b5f25afd13dbc077aa343dcea0c323062e93756c05538e3a6f175",
+   "variables": [
+    {
+     "name": "Prevent Microsoft Teams from starting automatically after installation",
+     "parameter": "PreventMicrosoftTeamsFromStartingAutomaticallyAfterInstallation",
+     "type": "Dropdown",
+     "description": "Prevent Microsoft Teams from starting automatically after installation. Registry: preventfirstlaunchafterinstall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict sign in to Teams to accounts in specific tenants",
+     "parameter": "RestrictSignInToTeamsToAccountsInSpecificTenants",
+     "type": "String/Text",
+     "description": "Restrict sign in to Teams to accounts in specific tenants. Text. Registry: restrictteamssignintoaccountsfromtenantlist. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

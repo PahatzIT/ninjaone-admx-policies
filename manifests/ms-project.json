@@ -1,0 +1,2336 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Project",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Project - Miscellaneous",
+   "file": "scripts/MS Project/Windows - User - Project - Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Miscellaneous. Settings: Most Recently Used Template List Length, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for Project, Personal templates path for Project, Show custom templates tab by default in Project on the Office Start screen and in File / New. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "eeb6378d5bb17eea7f3f7281132f328ffe6b0d39dd63ebd3d0d248bbb49d8789",
+   "variables": [
+    {
+     "name": "Most Recently Used Template List Length",
+     "parameter": "MostRecentlyUsedTemplateListLength",
+     "type": "String/Text",
+     "description": "Most Recently Used Template List Length. Whole number from 0 to 9. Registry: recenttemplateslist. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for Project",
+     "parameter": "DisableTheOfficeStartScreenForProject",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for Project. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for Project",
+     "parameter": "PersonalTemplatesPathForProject",
+     "type": "String/Text",
+     "description": "Personal templates path for Project. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show custom templates tab by default in Project on the Office Start screen and",
+     "parameter": "ShowCustomTemplatesTabByDefaultInProjectOnTheOfficeStartScreenAnd",
+     "type": "Dropdown",
+     "description": "Show custom templates tab by default in Project on the Office Start screen and in File / New. Registry: officestartdefaulttab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Calculation",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Calculation.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Calculation. Settings: Automatic Calculation, Calculate all open projects, Updating task status updates resource status, Move start of remaining parts before status date forward to status date, And move end of completed parts forward to status date, Move end of completed parts after status date back to status date, And move start of remaining parts back to status date, Default task Earned Value method, Baseline for. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "98ee3d08962bf0de3911714a70b5e5675ea8d7a6ef5798d39b92e1499ea22e0a",
+   "variables": [
+    {
+     "name": "Automatic Calculation",
+     "parameter": "AutomaticCalculation",
+     "type": "Dropdown",
+     "description": "Automatic Calculation. Registry: auto calc, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Calculate all open projects",
+     "parameter": "CalculateAllOpenProjects",
+     "type": "Dropdown",
+     "description": "Calculate all open projects. Registry: calcall, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Updating task status updates resource status",
+     "parameter": "UpdatingTaskStatusUpdatesResourceStatus",
+     "type": "Dropdown",
+     "description": "Updating task status updates resource status. Registry: auto track resources, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Move start of remaining parts before status date forward to status date",
+     "parameter": "MoveStartOfRemainingPartsBeforeStatusDateForwardToStatusDate",
+     "type": "Dropdown",
+     "description": "Move start of remaining parts before status date forward to status date. Registry: moveremaining, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "And move end of completed parts forward to status date",
+     "parameter": "AndMoveEndOfCompletedPartsForwardToStatusDate",
+     "type": "Dropdown",
+     "description": "And move end of completed parts forward to status date. Registry: andmovecompleted, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Move end of completed parts after status date back to status date",
+     "parameter": "MoveEndOfCompletedPartsAfterStatusDateBackToStatusDate",
+     "type": "Dropdown",
+     "description": "Move end of completed parts after status date back to status date. Registry: movecompleted, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "And move start of remaining parts back to status date",
+     "parameter": "AndMoveStartOfRemainingPartsBackToStatusDate",
+     "type": "Dropdown",
+     "description": "And move start of remaining parts back to status date. Registry: andmoveremaining, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default task Earned Value method",
+     "parameter": "DefaultTaskEarnedValueMethod",
+     "type": "Dropdown",
+     "description": "Default task Earned Value method. Registry: evmethod.",
+     "options": [
+      "0 - % Complete",
+      "1 - Physical % Complete",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Baseline for Earned Value calculations",
+     "parameter": "BaselineForEarnedValueCalculations",
+     "type": "Dropdown",
+     "description": "Baseline for Earned Value calculations. Registry: evbaseline.",
+     "options": [
+      "1 - Baseline",
+      "12 - Baseline 1",
+      "13 - Baseline 2",
+      "14 - Baseline 3",
+      "15 - Baseline 4",
+      "16 - Baseline 5",
+      "17 - Baseline 6",
+      "18 - Baseline 7",
+      "19 - Baseline 8",
+      "20 - Baseline 9",
+      "21 - Baseline 10",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edits to total task complete will be spread to the status date",
+     "parameter": "EditsToTotalTaskCompleteWillBeSpreadToTheStatusDate",
+     "type": "Dropdown",
+     "description": "Edits to total task % complete will be spread to the status date. Registry: edits to total task %complete will be spread to the status date, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Inserted projects are calculated like summary tasks",
+     "parameter": "InsertedProjectsAreCalculatedLikeSummaryTasks",
+     "type": "Dropdown",
+     "description": "Inserted projects are calculated like summary tasks. Registry: inserted projects are calculated like summary tasks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Actual costs are always calculated by Microsoft Project",
+     "parameter": "ActualCostsAreAlwaysCalculatedByMicrosoftProject",
+     "type": "Dropdown",
+     "description": "Actual costs are always calculated by Microsoft Project. Registry: actual costs are always calculated by microsoft office project, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edits to total actual cost will be spread to the status date",
+     "parameter": "EditsToTotalActualCostWillBeSpreadToTheStatusDate",
+     "type": "Dropdown",
+     "description": "Edits to total actual cost will be spread to the status date. Registry: edits to total actual cost will be spread to the status date, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default fixed costs accrual",
+     "parameter": "DefaultFixedCostsAccrual",
+     "type": "Dropdown",
+     "description": "Default fixed costs accrual. Registry: default fixed costs accrual.",
+     "options": [
+      "1 - Start",
+      "3 - Prorated",
+      "2 - End",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Calculate multiple critical paths",
+     "parameter": "CalculateMultipleCriticalPaths",
+     "type": "Dropdown",
+     "description": "Calculate multiple critical paths. Registry: calculate multiple critical paths, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tasks are critical if slack is less than or equal to",
+     "parameter": "TasksAreCriticalIfSlackIsLessThanOrEqualTo",
+     "type": "String/Text",
+     "description": "Tasks are critical if slack is less than or equal to. Whole number from 0 to 9999. Registry: show as critical if slack. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Calendar",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Calendar.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Calendar. Settings: Week starts on, Fiscal year starts in, Use starting year for FY numbering, Default start time, Default end time, Hours per day, Hours per week, Days per month. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ffb7bd25ca6d3d8a34633dc90f5cd356e8889f1c3b3dbc138208fd0826bdb7d8",
+   "variables": [
+    {
+     "name": "Week starts on",
+     "parameter": "WeekStartsOn",
+     "type": "Dropdown",
+     "description": "Week starts on. Registry: start week day.",
+     "options": [
+      "6 - Saturday",
+      "0 - Sunday",
+      "1 - Monday",
+      "2 - Tuesday",
+      "3 - Wednesday",
+      "4 - Thursday",
+      "5 - Friday",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Fiscal year starts in",
+     "parameter": "FiscalYearStartsIn",
+     "type": "Dropdown",
+     "description": "Fiscal year starts in. Registry: fiscal year starts in.",
+     "options": [
+      "1 - January",
+      "2 - February",
+      "3 - March",
+      "4 - April",
+      "5 - May",
+      "6 - June",
+      "7 - July",
+      "8 - August",
+      "9 - September",
+      "10 - October",
+      "11 - November",
+      "12 - December",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use starting year for FY numbering",
+     "parameter": "UseStartingYearForFYNumbering",
+     "type": "Dropdown",
+     "description": "Use starting year for FY numbering. Registry: use starting year for fy numbering, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default start time",
+     "parameter": "DefaultStartTime",
+     "type": "String/Text",
+     "description": "Default start time. Whole number up to 14400. Registry: default start time. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default end time",
+     "parameter": "DefaultEndTime",
+     "type": "String/Text",
+     "description": "Default end time. Whole number up to 14400. Registry: default end time. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hours per day",
+     "parameter": "HoursPerDay",
+     "type": "String/Text",
+     "description": "Hours per day. Text. Registry: default hours/day. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hours per week",
+     "parameter": "HoursPerWeek",
+     "type": "String/Text",
+     "description": "Hours per week. Text. Registry: default hours/week. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Days per month",
+     "parameter": "DaysPerMonth",
+     "type": "String/Text",
+     "description": "Days per month. Whole number from 0 to 100. Registry: default days/month. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Cryptography",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Cryptography.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Cryptography. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Set parameters for CNG context, Specify CNG hash algorithm, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d70ae600d249aa9b4f0fd080e5470d4d938e911482e6ab678e0ad64fd57b49b2",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Edit",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Edit.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Edit. Settings: Allow cell drag and drop, Move selection after enter, Ask to update automatic links, Edit directly in cell, Minutes, Hours, Days, Weeks, Months, Years, Add space before label, Hyperlink color, Followed hyperlink color, Underline hyperlinks. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "832833f8e2802595f5745f6cd04c2a2d2219f19f7537707935811095d8f69c72",
+   "variables": [
+    {
+     "name": "Allow cell drag and drop",
+     "parameter": "AllowCellDragAndDrop",
+     "type": "Dropdown",
+     "description": "Allow cell drag and drop. Registry: drag and drop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Move selection after enter",
+     "parameter": "MoveSelectionAfterEnter",
+     "type": "Dropdown",
+     "description": "Move selection after enter. Registry: entermove, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ask to update automatic links",
+     "parameter": "AskToUpdateAutomaticLinks",
+     "type": "Dropdown",
+     "description": "Ask to update automatic links. Registry: prompt for update links, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edit directly in cell",
+     "parameter": "EditDirectlyInCell",
+     "type": "Dropdown",
+     "description": "Edit directly in cell. Registry: incelledit, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Minutes",
+     "parameter": "Minutes",
+     "type": "Dropdown",
+     "description": "Minutes. Registry: minutelabeldisplay.",
+     "options": [
+      "0 - m",
+      "1 - min",
+      "2 - minute",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hours",
+     "parameter": "Hours",
+     "type": "Dropdown",
+     "description": "Hours. Registry: hourlabeldisplay.",
+     "options": [
+      "0 - h",
+      "1 - hr",
+      "2 - hour",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Days",
+     "parameter": "Days",
+     "type": "Dropdown",
+     "description": "Days. Registry: daylabeldisplay.",
+     "options": [
+      "0 - d",
+      "1 - dy",
+      "2 - day",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Weeks",
+     "parameter": "Weeks",
+     "type": "Dropdown",
+     "description": "Weeks. Registry: weeklabeldisplay.",
+     "options": [
+      "0 - w",
+      "1 - wk",
+      "2 - week",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Months",
+     "parameter": "Months",
+     "type": "Dropdown",
+     "description": "Months. Registry: monthlabeldisplay.",
+     "options": [
+      "0 - mo",
+      "1 - mon",
+      "2 - month",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Years",
+     "parameter": "Years",
+     "type": "Dropdown",
+     "description": "Years. Registry: yearlabeldisplay.",
+     "options": [
+      "0 - y",
+      "1 - yr",
+      "2 - year",
+      "3",
+      "4",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add space before label",
+     "parameter": "AddSpaceBeforeLabel",
+     "type": "Dropdown",
+     "description": "Add space before label. Registry: spacebeforetimelabel, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hyperlink color",
+     "parameter": "HyperlinkColor",
+     "type": "Dropdown",
+     "description": "Hyperlink color. Registry: webnotfollowedcolor.",
+     "options": [
+      "16 - Automatic",
+      "0 - Black",
+      "1 - Red",
+      "2 - Yellow",
+      "3 - Lime",
+      "4 - Aqua",
+      "5 - Blue",
+      "6 - Fuchsia",
+      "7 - White",
+      "8 - Maroon",
+      "9 - Green",
+      "10 - Olive",
+      "11 - Navy",
+      "12 - Purple",
+      "13 - Teal",
+      "14 - Gray",
+      "15 - Silver",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Followed hyperlink color",
+     "parameter": "FollowedHyperlinkColor",
+     "type": "Dropdown",
+     "description": "Followed hyperlink color. Registry: webfollowedcolor.",
+     "options": [
+      "16 - Automatic",
+      "0 - Black",
+      "1 - Red",
+      "2 - Yellow",
+      "3 - Lime",
+      "4 - Aqua",
+      "5 - Blue",
+      "6 - Fuchsia",
+      "7 - White",
+      "8 - Maroon",
+      "9 - Green",
+      "10 - Olive",
+      "11 - Navy",
+      "12 - Purple",
+      "13 - Teal",
+      "14 - Gray",
+      "15 - Silver",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Underline hyperlinks",
+     "parameter": "UnderlineHyperlinks",
+     "type": "Dropdown",
+     "description": "Underline hyperlinks. Registry: webunderlinehyperlinks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options General",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options General.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options General. Settings: Undo Levels, Open last file on startup, Prompt for project info for new projects, Set AutoFilter on for new projects, Number of projects in the Recent Projects list, Number of folders in the Recent Folders list, Automatically add new resources and tasks, Default standard rate, Default overtime rate. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "db9341ed891512f20d08eb725ef1f5434e55d9c783046d5843f8c7bfc6021cde",
+   "variables": [
+    {
+     "name": "Undo Levels",
+     "parameter": "UndoLevels",
+     "type": "String/Text",
+     "description": "Undo Levels. Whole number from 1 to 99. Registry: undolevels. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Open last file on startup",
+     "parameter": "OpenLastFileOnStartup",
+     "type": "Dropdown",
+     "description": "Open last file on startup. Registry: start with last file, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt for project info for new projects",
+     "parameter": "PromptForProjectInfoForNewProjects",
+     "type": "Dropdown",
+     "description": "Prompt for project info for new projects. Registry: ask for summary info at new, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set AutoFilter on for new projects",
+     "parameter": "SetAutoFilterOnForNewProjects",
+     "type": "Dropdown",
+     "description": "Set AutoFilter on for new projects. Registry: set autofilter on for new projects, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of projects in the Recent Projects list",
+     "parameter": "NumberOfProjectsInTheRecentProjectsList",
+     "type": "String/Text",
+     "description": "Number of projects in the Recent Projects list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Automatically add new resources and tasks",
+     "parameter": "AutomaticallyAddNewResourcesAndTasks",
+     "type": "Dropdown",
+     "description": "Automatically add new resources and tasks. Registry: auto add resources, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default standard rate",
+     "parameter": "DefaultStandardRate",
+     "type": "String/Text",
+     "description": "Default standard rate. Text. Registry: std. rate. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default overtime rate",
+     "parameter": "DefaultOvertimeRate",
+     "type": "String/Text",
+     "description": "Default overtime rate. Text. Registry: ovt. rate. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options General Other",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options General Other.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options General Other. Settings: Display Developer tab in the Ribbon. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c7228e0158d783d6d1e3e9e9c551e7082cc5a718f353a74bfb27cec1fc0a6045",
+   "variables": [
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Interface",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Interface.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Interface. Settings: Disable Internal ID Matching, Resource Assigments, Edits to work, units or duration, Edits to start and finish dates, Deletions in the Name column, Display Project Guide, Project Guide Functionality and Layout page, Project Guide Content. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1829e22383bcf89acf1ab98fc8528b67b02dc309f330128a6ce7386e1318fb20",
+   "variables": [
+    {
+     "name": "Disable Internal ID Matching",
+     "parameter": "DisableInternalIDMatching",
+     "type": "Dropdown",
+     "description": "Disable Internal ID Matching. Registry: disable internal id matching, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Resource Assigments",
+     "parameter": "ResourceAssigments",
+     "type": "Dropdown",
+     "description": "Resource Assigments. Registry: resourceassignooui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edits to work units or duration",
+     "parameter": "EditsToWorkUnitsOrDuration",
+     "type": "Dropdown",
+     "description": "Edits to work, units or duration. Registry: changedurationooui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edits to start and finish dates",
+     "parameter": "EditsToStartAndFinishDates",
+     "type": "Dropdown",
+     "description": "Edits to start and finish dates. Registry: enterdateooui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Deletions in the Name column",
+     "parameter": "DeletionsInTheNameColumn",
+     "type": "Dropdown",
+     "description": "Deletions in the Name column. Registry: deletenameooui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display Project Guide",
+     "parameter": "DisplayProjectGuide",
+     "type": "Dropdown",
+     "description": "Display Project Guide. Registry: gbuidisplaytoggle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Project Guide Functionality and Layout page Project Guide Functionality and",
+     "parameter": "ProjectGuideFunctionalityAndLayoutPageProjectGuideFunctionalityAnd",
+     "type": "Dropdown",
+     "description": "Project Guide Functionality and Layout page - Project Guide Functionality and Layout page. Registry: usedefaultstartpage.",
+     "options": [
+      "1 - Use Microsoft Project's Default page",
+      "0 - Use a custom page",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Project Guide Functionality and Layout page URL",
+     "parameter": "ProjectGuideFunctionalityAndLayoutPageURL",
+     "type": "String/Text",
+     "description": "Project Guide Functionality and Layout page - URL. Text. Registry: gbuidefaultstartpageurl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Project Guide Content Project Guide Content",
+     "parameter": "ProjectGuideContentProjectGuideContent",
+     "type": "Dropdown",
+     "description": "Project Guide Content - Project Guide Content. Registry: usedefaultxmlschema.",
+     "options": [
+      "1 - Use Microsoft Project's default content",
+      "0 - Use custom content",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Project Guide Content XML file for custom content",
+     "parameter": "ProjectGuideContentXMLFileForCustomContent",
+     "type": "String/Text",
+     "description": "Project Guide Content - XML file for custom content. Text. Registry: gbuixmlschemapath. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Save",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Save.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Save. Settings: Save Microsoft Project files as, Projects, User Templates, Auto Save every, Save Interval, Save Active Project only, Prompt before saving, Local Project Cache Location, Local Project Cache Size Limit in MB. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1d9da4c45343bf52a195c3d651456ba6ab93768a21c37b7da1a0074757d1fee0",
+   "variables": [
+    {
+     "name": "Save Microsoft Project files as",
+     "parameter": "SaveMicrosoftProjectFilesAs",
+     "type": "Dropdown",
+     "description": "Save Microsoft Project files as. Registry: defaultsaveformat.",
+     "options": [
+      "MSProject.MPP.12 - Project (*.mpp)",
+      "MSProject.MPT.12 - Template (*.mpt)",
+      "MSProject.MPP.9 - Project 2000-2003 (*.mpp)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Projects",
+     "parameter": "Projects",
+     "type": "String/Text",
+     "description": "Projects. Text. Registry: defaultprojectspath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "User Templates",
+     "parameter": "UserTemplates",
+     "type": "String/Text",
+     "description": "User Templates. Text. Registry: defaultusertemplatespath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Auto Save every",
+     "parameter": "AutoSaveEvery",
+     "type": "Dropdown",
+     "description": "Auto Save every. Registry: automaticsave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save Interval",
+     "parameter": "SaveInterval",
+     "type": "String/Text",
+     "description": "Save Interval. Whole number from 1 to 120. Registry: automaticsaveinterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Save Active Project only",
+     "parameter": "SaveActiveProjectOnly",
+     "type": "Dropdown",
+     "description": "Save Active Project only. Registry: automaticsaveoption, Enable = 1, Disable = 2.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt before saving",
+     "parameter": "PromptBeforeSaving",
+     "type": "Dropdown",
+     "description": "Prompt before saving. Registry: automaticsaveprompt, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Project Cache Location",
+     "parameter": "LocalProjectCacheLocation",
+     "type": "String/Text",
+     "description": "Local Project Cache Location. Text. Registry: cachelocation. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Local Project Cache Size Limit in MB",
+     "parameter": "LocalProjectCacheSizeLimitInMB",
+     "type": "String/Text",
+     "description": "Local Project Cache Size Limit in MB. Whole number. Registry: cachesizeperprofile. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Schedule",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Schedule.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Schedule. Settings: Show scheduling messages, Show assignment units as, Set default start date for new tasks, Set new tasks to be automatically scheduled, Update manually scheduled tasks when editing links, Tasks can be made inactive, Show tasks schedule warnings, Keep tasks on nearest working day, Show tasks schedule suggestions, Duration is entered in, Work is entered in, Default task type, New tasks are effort. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "210b65ce8919a18c89c1fe5b3269d3a5c003d9cc6e5a495c69a580abfcaa19ad",
+   "variables": [
+    {
+     "name": "Show scheduling messages",
+     "parameter": "ShowSchedulingMessages",
+     "type": "Dropdown",
+     "description": "Show scheduling messages. Registry: schedule messages, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show assignment units as",
+     "parameter": "ShowAssignmentUnitsAs",
+     "type": "Dropdown",
+     "description": "Show assignment units as. Registry: show assignment units as a:.",
+     "options": [
+      "0 - Percentage",
+      "1 - Decimal",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set default start date for new tasks",
+     "parameter": "SetDefaultStartDateForNewTasks",
+     "type": "Dropdown",
+     "description": "Set default start date for new tasks. Registry: new tasks start on current date, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set new tasks to be automatically scheduled",
+     "parameter": "SetNewTasksToBeAutomaticallyScheduled",
+     "type": "Dropdown",
+     "description": "Set new tasks to be automatically scheduled. Registry: newtasksaremanuallyscheduled, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update manually scheduled tasks when editing links",
+     "parameter": "UpdateManuallyScheduledTasksWhenEditingLinks",
+     "type": "Dropdown",
+     "description": "Update manually scheduled tasks when editing links. Registry: updatemanuallyscheduledtaskswheneditinglinks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tasks can be made inactive",
+     "parameter": "TasksCanBeMadeInactive",
+     "type": "Dropdown",
+     "description": "Tasks can be made inactive. Registry: canmakeinactivetasks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show tasks schedule warnings",
+     "parameter": "ShowTasksScheduleWarnings",
+     "type": "Dropdown",
+     "description": "Show tasks schedule warnings. Registry: showtaskwarnings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keep tasks on nearest working day",
+     "parameter": "KeepTasksOnNearestWorkingDay",
+     "type": "Dropdown",
+     "description": "Keep tasks on nearest working day. Registry: keeptaskonnearestworkingtimewhenmadeautoscheduled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show tasks schedule suggestions",
+     "parameter": "ShowTasksScheduleSuggestions",
+     "type": "Dropdown",
+     "description": "Show tasks schedule suggestions. Registry: showtasksuggestions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Duration is entered in",
+     "parameter": "DurationIsEnteredIn",
+     "type": "Dropdown",
+     "description": "Duration is entered in. Registry: default duration units.",
+     "options": [
+      "3 - Minutes",
+      "5 - Hours",
+      "7 - Days",
+      "9 - Weeks",
+      "11 - Months",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Work is entered in",
+     "parameter": "WorkIsEnteredIn",
+     "type": "Dropdown",
+     "description": "Work is entered in. Registry: default work units.",
+     "options": [
+      "3 - Minutes",
+      "5 - Hours",
+      "7 - Days",
+      "9 - Weeks",
+      "11 - Months",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default task type",
+     "parameter": "DefaultTaskType",
+     "type": "Dropdown",
+     "description": "Default task type. Registry: default task type.",
+     "options": [
+      "1 - Fixed Duration",
+      "0 - Fixed Units",
+      "2 - Fixed Work",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New tasks are effort driven",
+     "parameter": "NewTasksAreEffortDriven",
+     "type": "Dropdown",
+     "description": "New tasks are effort driven. Registry: new tasks effort driven, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Autolink inserted or moved tasks",
+     "parameter": "AutolinkInsertedOrMovedTasks",
+     "type": "Dropdown",
+     "description": "Autolink inserted or moved tasks. Registry: edit with auto link, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Split in progress tasks",
+     "parameter": "SplitInProgressTasks",
+     "type": "Dropdown",
+     "description": "Split in-progress tasks. Registry: auto split tasks, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tasks will always honor their constraint dates",
+     "parameter": "TasksWillAlwaysHonorTheirConstraintDates",
+     "type": "Dropdown",
+     "description": "Tasks will always honor their constraint dates. Registry: honorconstraints, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show that tasks have estimated durations",
+     "parameter": "ShowThatTasksHaveEstimatedDurations",
+     "type": "Dropdown",
+     "description": "Show that tasks have estimated durations. Registry: show estimated durations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New tasks have estimated durations",
+     "parameter": "NewTasksHaveEstimatedDurations",
+     "type": "Dropdown",
+     "description": "New tasks have estimated durations. Registry: new tasks have estimated durations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Security General",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Security General.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Security General. Settings: Enable untrusted intranet zone access to Project server, Previous-version file formats, Security Level. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4a577bd073308fb635ab9e4ead854ce599f660b6d6f32118c6619f6e43268164",
+   "variables": [
+    {
+     "name": "Enable untrusted intranet zone access to Project server",
+     "parameter": "EnableUntrustedIntranetZoneAccessToProjectServer",
+     "type": "Dropdown",
+     "description": "Enable untrusted intranet zone access to Project server. Registry: trustwss, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Previous version file formats",
+     "parameter": "PreviousVersionFileFormats",
+     "type": "Dropdown",
+     "description": "Previous-version file formats. Registry: legacyfiles.",
+     "options": [
+      "0 - Do not open or save",
+      "1 - Prompt when opening and saving",
+      "2 - Allow opening and saving",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Security Level",
+     "parameter": "SecurityLevel",
+     "type": "Dropdown",
+     "description": "Security Level. Registry: level.",
+     "options": [
+      "1 - Low (not recommended)",
+      "2 - Medium",
+      "3 - High",
+      "4 - Very High",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Trust Center 1",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Trust Center 1.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Trust Center 1. Settings: Disable all application add-ins, VBA Macro Notification Settings, Block macros from running in Office files from the internet, Require that application add-ins are signed by Trusted Publisher, Disable Trust Bar Notification for unsigned application add-ins and block them, Allow Trusted Locations on the network, Disable all trusted locations, Trusted Location #1, Trusted Location #2, Trusted. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "811278e90de01627806c54b548b58ddaa1df3746bc4d7c07894b3696ecd4fc70",
+   "variables": [
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings",
+     "parameter": "VBAMacroNotificationSettings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Trust Center 2",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Trust Center 2.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Trust Center 2. Settings: Trusted Location #4, Trusted Location #5, Trusted Location #6, Trusted Location #7, Trusted Location #8. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e0711f82277f373c1d77e1cecd846722635e7a53e1e78d8989e5114049fe11ff",
+   "variables": [
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Trust Center 3",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Trust Center 3.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Trust Center 3. Settings: Trusted Location #9, Trusted Location #10, Trusted Location #11, Trusted Location #12, Trusted Location #13. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d621a40d5af3dc89963dfe3c61b59cc106b61dd2ea068084dffae25e2985bb53",
+   "variables": [
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Trust Center 4",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Trust Center 4.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Trust Center 4. Settings: Trusted Location #14, Trusted Location #15, Trusted Location #16, Trusted Location #17, Trusted Location #18. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0bc5ab8c952731f5fc8e15bc800e6c91f47380eb558e86505a7016b2b2836eb6",
+   "variables": [
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options Trust Center 5",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options Trust Center 5.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options Trust Center 5. Settings: Trusted Location #19, Trusted Location #20. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4752021dd78061740610b55f9b25cc4f88809a79c2c265116b60818e1831cddc",
+   "variables": [
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Project - Project Options View",
+   "file": "scripts/MS Project/Windows - User - Project - Project Options View.ps1",
+   "scope": "User",
+   "app": "Project",
+   "description": "Sets Project policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Project Options View. Settings: Calendar Type, Project Summary Task, Default View, Date Format, Default Project Currency, Automatically add new items to the global project, Status Bar, Windows in Taskbar, Scroll Bars, Entry Bar, OLE Link Indicators, Project Screentips. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f4040e346be5eab595dcebcd194cd960b16dcfac83ca4bf438bceb9bbf62a97a",
+   "variables": [
+    {
+     "name": "Calendar Type",
+     "parameter": "CalendarType",
+     "type": "Dropdown",
+     "description": "Calendar Type. Registry: calendar type.",
+     "options": [
+      "1 - Gregorian Calendar",
+      "6 - Hijri Calendar",
+      "7 - Thai Buddhist",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Project Summary Task",
+     "parameter": "ProjectSummaryTask",
+     "type": "Dropdown",
+     "description": "Project Summary Task. Registry: show project summary, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default View",
+     "parameter": "DefaultView",
+     "type": "Dropdown",
+     "description": "Default View. Registry: default view.",
+     "options": [
+      "Bar Rollup",
+      "Calendar",
+      "Descriptive Network Diagram",
+      "Detail Gantt",
+      "Gantt Chart",
+      "Leveling Gantt",
+      "Milestone Date Rollup",
+      "Milestone Rollup",
+      "Network Diagram",
+      "Relationship Diagram",
+      "Resource Allocation",
+      "Resource Form",
+      "Resource Graph",
+      "Resource Name Form - Resource Names Form",
+      "Resource Sheet",
+      "Resource Usage",
+      "Task Details Form",
+      "Task Entry",
+      "Task Form",
+      "Task Name Form",
+      "Task Sheet",
+      "Task Usage",
+      "Tracking Gantt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Date Format",
+     "parameter": "DateFormat",
+     "type": "Dropdown",
+     "description": "Date Format. Registry: date format.",
+     "options": [
+      "0 - 1/31/00 12:33 PM",
+      "1 - 1/31/00",
+      "20 - 1/31/2000",
+      "2 - January 31, 2000 12:33 PM",
+      "3 - January 31, 2000",
+      "4 - Jan 31 12:33 PM",
+      "5 - Jan 31 '00",
+      "6 - January 31",
+      "7 - Jan 31",
+      "8 - Mon 1/31/00 12:33 PM",
+      "9 - Mon 1/31/00",
+      "10 - Mon Jan 31, '00",
+      "11 - Mon 12:33 PM",
+      "15 - Mon Jan 31",
+      "16 - Mon 1/31",
+      "17 - Mon 31",
+      "12 - 1/31",
+      "13 - 31",
+      "14 - 12:33 PM",
+      "18 - W1/1",
+      "19 - W1/1/00 12:33 PM",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Project Currency",
+     "parameter": "DefaultProjectCurrency",
+     "type": "Dropdown",
+     "description": "Default Project Currency. Registry: currency.",
+     "options": [
+      "AED - United Arab Emirates, Dirhams",
+      "AFA - Afghanistan, Afghanis",
+      "ALL - Albania, Leke",
+      "AMD - Armenia, Drams",
+      "AOA - Angola, Kwanza",
+      "ARS - Argentina, Pesos",
+      "AUD - Australia, Dollars",
+      "AWG - Aruba, Guilders (also called Florins)",
+      "AZM - Azerbaijan, Manats",
+      "BAM - Bosnia and Herzegovina, Convertible Marka",
+      "BBD - Barbados, Dollars",
+      "BDT - Bangladesh, Taka",
+      "BGN - Bulgaria, Leva",
+      "BHD - Bahrain, Dinars",
+      "BIF - Burundi, Francs",
+      "BMD - Bermuda, Dollars",
+      "BND - Brunei Darussalam, Dollars",
+      "BOB - Bolivia, Bolivianos",
+      "BRL - Brazil, Brazil Real",
+      "BSD - Bahamas, Dollars",
+      "BTN - Bhutan, Ngultrum",
+      "BWP - Botswana, Pulas",
+      "BYR - Belarus, Rubles",
+      "BZD - Belize, Dollars",
+      "CAD - Canada, Dollars",
+      "CDF - Congo (DRC)//Kinshasa, Congolese Francs",
+      "CHF - Switzerland, Francs",
+      "CLP - Chile, Pesos",
+      "CNY - China, Yuan Renminbi",
+      "COP - Colombia, Pesos",
+      "CRC - Costa Rica, Colones",
+      "CSD - Serbia, Dinars",
+      "CUP - Cuba, Pesos",
+      "CVE - Cabo Verde, Escudos",
+      "CZK - Czech Republic, Koruny",
+      "DJF - Djibouti, Francs",
+      "DKK - Denmark, Kroner",
+      "DOP - Dominican Republic, Pesos",
+      "DZD - Algeria, Algeria Dinars",
+      "EGP - Egypt, Pounds",
+      "ERN - Eritrea, Nakfa",
+      "ETB - Ethiopia, Birr",
+      "EUR - Euro Member Countries, Euro",
+      "FJD - Fiji, Dollars",
+      "FKP - Falkland Islands, Pounds",
+      "GBP - United Kingdom, Pounds",
+      "GEL - Georgia, Lari",
+      "GGP - Guernsey, Pounds",
+      "GHC - Ghana, Cedis",
+      "GIP - Gibraltar, Pounds",
+      "GMD - Gambia, Dalasi",
+      "GNF - Guinea, Francs",
+      "GTQ - Guatemala, Quetzales",
+      "GYD - Guyana, Dollars",
+      "HKD - Hong Kong, Dollars",
+      "HNL - Honduras, Lempiras",
+      "HRK - Croatia, Kuna",
+      "HTG - Haiti, Gourdes",
+      "HUF - Hungary, Forint",
+      "IDR - Indonesia, Rupiahs",
+      "ILS - Israel, New Shekels",
+      "IMP - Isle of Man, Pounds",
+      "INR - India, Rupees",
+      "IQD - Iraq, Dinars",
+      "IRR - Iran, Rials",
+      "ISK - Iceland, Kronur",
+      "JEP - Jersey, Pounds",
+      "JMD - Jamaica, Dollars",
+      "JOD - Jordan, Dinars",
+      "JPY - Japan, Yen",
+      "KES - Kenya, Shillings",
+      "KGS - Kyrgyzstan, Soms",
+      "KHR - Cambodia, Riels",
+      "KMF - Comoros, Francs",
+      "KPW - North Korea, Won",
+      "KRW - Korea, Won",
+      "KWD - Kuwait, Dinars",
+      "KYD - Cayman Islands, Dollars",
+      "KZT - Kazakhstan, Tenge",
+      "LAK - Laos, Kips",
+      "LBP - Lebanon, Pounds",
+      "LKR - Sri Lanka, Rupees",
+      "LRD - Liberia, Dollars",
+      "LSL - Lesotho, Maloti",
+      "LTL - Lithuania, Litai",
+      "LYD - Libya, Dinars",
+      "MAD - Morocco, Dirhams",
+      "MDL - Moldova, Lei",
+      "MGA - Madagascar, Ariary",
+      "MKD - North Macedonia, Denars",
+      "MMK - Myanmar (Burma), Kyats",
+      "MNT - Mongolia, Tugriks",
+      "MOP - Macao, Patacas",
+      "MRO - Mauritania, Ouguiyas",
+      "MUR - Mauritius, Rupees",
+      "MVR - Maldives (Maldive Islands), Rufiyaa",
+      "MWK - Malawi, Kwachas",
+      "MXN - Mexico, Pesos",
+      "MYR - Malaysia, Ringgits",
+      "MZM - Mozambique, Meticais",
+      "NAD - Namibia, Dollars",
+      "NGN - Nigeria, Nairas",
+      "NIO - Nicaragua, Cordobas",
+      "NOK - Norway, Krone",
+      "NPR - Nepal, Nepal Rupees",
+      "NZD - New Zealand, Dollars",
+      "OMR - Oman, Rials",
+      "PAB - Panama, Balboa",
+      "PEN - Peru, Nuevos Soles",
+      "PGK - Papua New Guinea, Kina",
+      "PHP - Philippines, Pesos",
+      "PKR - Pakistan, Rupees",
+      "PLN - Poland, Zlotych",
+      "PYG - Paraguay, Guarani",
+      "QAR - Qatar, Rials",
+      "RON - Romania, New Lei",
+      "RUB - Russia, Rubles",
+      "RWF - Rwanda, Rwanda Francs",
+      "SAR - Saudi Arabia, Riyals",
+      "SBD - Solomon Islands, Dollars",
+      "SCR - Seychelles, Rupees",
+      "SDD - Sudan, Dinars",
+      "SEK - Sweden, Kronor",
+      "SGD - Singapore, Dollars",
+      "SHP - Saint Helena, Pounds",
+      "SLL - Sierra Leone, Leones",
+      "SOS - Somalia, Shillings",
+      "SPL - Seborga, Luigini",
+      "SRD - Suriname, Dollars",
+      "STD - S o Tome and Principe, Dobras",
+      "SVC - El Salvador, Colones",
+      "SYP - Syria, Pounds",
+      "SZL - Swaziland, Emalangeni",
+      "THB - Thailand, Baht",
+      "TJS - Tajikistan, Somoni",
+      "TMM - Turkmenistan, Manats",
+      "TND - Tunisia, Dinars",
+      "TOP - Tonga, Pa'anga",
+      "TRY - Turkey, Lira",
+      "TTD - Trinidad and Tobago, Dollars",
+      "TVD - Tuvalu, Tuvalu Dollars",
+      "TWD - Taiwan, New Dollars",
+      "TZS - Tanzania, Shillings",
+      "UAH - Ukraine, Hryvnia",
+      "UGX - Uganda, Shillings",
+      "USD - United States of America, Dollars",
+      "UYU - Uruguay, Pesos",
+      "UZS - Uzbekistan, Sums",
+      "VES - Venezuela, Bol var",
+      "VND - Vietnam, Dong",
+      "VUV - Vanuatu, Vatu",
+      "WST - Samoa, Tala",
+      "XAF - Communaut Financi re Africaine BEAC, Francs",
+      "XAG - Silver, Ounces",
+      "XAU - Gold, Ounces",
+      "XCD - East Caribbean Dollars",
+      "XDR - International Monetary Fund (IMF) Special Drawing Rights",
+      "XOF - Communaut Financi re Africaine BCEAO, Francs",
+      "XPD - Palladium Ounces",
+      "XPF - Comptoirs Fran ais du Pacifique Francs",
+      "XPT - Platinum, Ounces",
+      "YER - Yemen, Rials",
+      "ZAR - South Africa, Rand",
+      "ZMK - Zambia, Kwacha",
+      "ZWD - Zimbabwe, Zimbabwe Dollars",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically add new items to the global project",
+     "parameter": "AutomaticallyAddNewItemsToTheGlobalProject",
+     "type": "Dropdown",
+     "description": "Automatically add new items to the global project. Registry: automatically add items to the global, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Status Bar",
+     "parameter": "StatusBar",
+     "type": "Dropdown",
+     "description": "Status Bar. Registry: show status bar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Windows in Taskbar",
+     "parameter": "WindowsInTaskbar",
+     "type": "Dropdown",
+     "description": "Windows in Taskbar. Registry: show windows in taskbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scroll Bars",
+     "parameter": "ScrollBars",
+     "type": "Dropdown",
+     "description": "Scroll Bars. Registry: show scroll bars, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Entry Bar",
+     "parameter": "EntryBar",
+     "type": "Dropdown",
+     "description": "Entry Bar. Registry: show entry bar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OLE Link Indicators",
+     "parameter": "OLELinkIndicators",
+     "type": "Dropdown",
+     "description": "OLE Link Indicators. Registry: show ole link indicators, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Project Screentips",
+     "parameter": "ProjectScreentips",
+     "type": "Dropdown",
+     "description": "Project Screentips. Registry: show tooltips, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

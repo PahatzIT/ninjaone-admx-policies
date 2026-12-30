@@ -1,0 +1,2428 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS PowerPoint",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - PowerPoint - General",
+   "file": "scripts/MS PowerPoint/Windows - Computer - PowerPoint - General.ps1",
+   "scope": "Computer",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for the computer. Topic: General. Settings: Turn on an external converter as the default for a file extension. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c59af867779e1f3b3184c238c165ff6fce4527ba475b9354543c010ff124e725",
+   "variables": [
+    {
+     "name": "Turn on an external converter as the default for a file extension",
+     "parameter": "TurnOnAnExternalConverterAsTheDefaultForAFileExtension",
+     "type": "String/Text",
+     "description": "Turn on an external converter as the default for a file extension. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Collaboration Settings",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Collaboration Settings.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Collaboration Settings. Settings: Prevent co-authoring, Turn off revision tracking, Don't automatically save changes when working in the same PowerPoint presentation as others. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6c30e58819f15243e8fd706af6bcf9889022c520ad5511891a5821e257bfaa02",
+   "variables": [
+    {
+     "name": "Prevent co authoring",
+     "parameter": "PreventCoAuthoring",
+     "type": "Dropdown",
+     "description": "Prevent co-authoring. Registry: disablecoauthoring, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off revision tracking",
+     "parameter": "TurnOffRevisionTracking",
+     "type": "Dropdown",
+     "description": "Turn off revision tracking. Registry: disablerevisiontracking, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont automatically save changes when working in the same PowerPoint",
+     "parameter": "DontAutomaticallySaveChangesWhenWorkingInTheSamePowerPoint",
+     "type": "Dropdown",
+     "description": "Don't automatically save changes when working in the same PowerPoint presentation as others. Registry: disableautosavewhencoauthoring, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Customizable Error Messages",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Customizable Error Messages.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Customizable Error Messages. Settings: List of error messages to customize. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "41598c3339cd1a4a74566946df0f13370db1cd76bf4474abf39be5ff79febd0a",
+   "variables": [
+    {
+     "name": "List of error messages to customize",
+     "parameter": "ListOfErrorMessagesToCustomize",
+     "type": "String/Text",
+     "description": "List of error messages to customize. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Disable Items in User Interface General",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Disable Items in User Interface General.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface General. Settings: Disable commands, Disable shortcut keys. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7ab073646464c2e665019e9071ba914c198adc71430d868374dc43eb5a8bd005",
+   "variables": [
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Disable Items in User Interface Predefined 1",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Disable Items in User Interface Predefined 1.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface Predefined 1. Settings: Disable predefined commands, Disable shortcut keys. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b2c4fa50c87dfe8cab3707c84cc96f641187a6beee2c6e7094ac6bedbaea718b",
+   "variables": [
+    {
+     "name": "Disable predefined commands",
+     "parameter": "DisablePredefinedCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon All Commands Web",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonAllCommandsWeb",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / Customize Ribbon / All Commands / Web Page Preview. Registry: filewebpagepreview.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Share Send Using E mail",
+     "parameter": "DisablePredefinedCommandsFileTabShareSendUsingEMail",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Share / Send Using E-mail. Registry: sendtomailrecipient.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Insert tab Links Hyperlink",
+     "parameter": "DisablePredefinedCommandsInsertTabLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Insert tab / Links / Hyperlink. Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Review tab Language Language",
+     "parameter": "DisablePredefinedCommandsReviewTabLanguageLanguage",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Review tab / Language / Language. Registry: toolslanguage.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macros",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macros. Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macro Security",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacroSecurity",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macro Security. Registry: toolsmacrosecurity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Visual Basic",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Visual Basic. Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options Customize Ribbon All Commands",
+     "parameter": "DisablePredefinedCommandsFileTabOptionsCustomizeRibbonAllCommands",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options / Customize Ribbon / All Commands / Address. Registry: webaddress.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Slide Show tab Start Slide Show Broadcast Slide",
+     "parameter": "DisablePredefinedCommandsSlideShowTabStartSlideShowBroadcastSlide",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Slide Show tab / Start Slide Show / Broadcast Slide Show. Registry: slideshowbroadcast.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl F Home Editing Find",
+     "parameter": "DisableShortcutKeysCtrlFHomeEditingFind",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+F (Home / Editing / Find). Registry: find.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl K Insert Links Hyperlink",
+     "parameter": "DisableShortcutKeysCtrlKInsertLinksHyperlink",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+K (Insert / Links / Hyperlink). Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F8 Developer Code Macros",
+     "parameter": "DisableShortcutKeysAltF8DeveloperCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F8 (Developer / Code / Macros). Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Alt F11 Developer Code Visual Basic",
+     "parameter": "DisableShortcutKeysAltF11DeveloperCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Alt+F11 (Developer / Code / Visual Basic). Registry: toolsmacrovbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shortcut keys Ctrl F5 Slide Show Start Slide Show Broadcast Slide Show",
+     "parameter": "DisableShortcutKeysCtrlF5SlideShowStartSlideShowBroadcastSlideShow",
+     "type": "Dropdown",
+     "description": "Disable shortcut keys - Ctrl+F5 (Slide Show / Start Slide Show / Broadcast Slide Show). Registry: slideshowbroadcast.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Disable Items in User Interface Predefined 2",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Disable Items in User Interface Predefined 2.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface Predefined 2. Settings: Hide built in table styles, Turn off automatically advancing slides (Use Timings) initially, Turn off audio recording for screen recording, Turn off microphone recording by default when recording a slide show, Turn on recording ribbon tab, Turn off camera recording by default when recording a slide show. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3fa9ae13d34afeca39540bec51742cc2f228916b68fd7595b69f7fdbfce3b4b5",
+   "variables": [
+    {
+     "name": "Hide built in table styles",
+     "parameter": "HideBuiltInTableStyles",
+     "type": "Dropdown",
+     "description": "Hide built in table styles. Registry: hidebuiltintablestyles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off automatically advancing slides Use Timings initially",
+     "parameter": "TurnOffAutomaticallyAdvancingSlidesUseTimingsInitially",
+     "type": "Dropdown",
+     "description": "Turn off automatically advancing slides (Use Timings) initially. Registry: forceautoadvanceinitiallyoff, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off audio recording for screen recording",
+     "parameter": "TurnOffAudioRecordingForScreenRecording",
+     "type": "Dropdown",
+     "description": "Turn off audio recording for screen recording. Registry: muteaudiodefaultvalue, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off microphone recording by default when recording a slide show",
+     "parameter": "TurnOffMicrophoneRecordingByDefaultWhenRecordingASlideShow",
+     "type": "Dropdown",
+     "description": "Turn off microphone recording by default when recording a slide show. Registry: muteaudiodefaultvalueinrecordingpresenterview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn on recording ribbon tab",
+     "parameter": "TurnOnRecordingRibbonTab",
+     "type": "Dropdown",
+     "description": "Turn on recording ribbon tab. Registry: enablerecordingribbontab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off camera recording by default when recording a slide show",
+     "parameter": "TurnOffCameraRecordingByDefaultWhenRecordingASlideShow",
+     "type": "Dropdown",
+     "description": "Turn off camera recording by default when recording a slide show. Registry: videooffdefaultvalueinrecordingpresenterview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - File Tab",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - File Tab.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: File Tab. Settings: Stop checking for alt text accessibility information, Stop checking for table alt text accessibility information, Stop checking to ensure hyperlink text is meaningful, Stop checking for media files which might need captions, Stop checking for Section with valid name, Stop checking for section with unique name, Stop checking for text color contrast, Stop checking for table header accessibility. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cd3b972288fe4a3358e0af3adcc790d13a8aa532d311f5bc596a70a0b084dd10",
+   "variables": [
+    {
+     "name": "Stop checking for alt text accessibility information",
+     "parameter": "StopCheckingForAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for alt text accessibility information. Registry: alttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table alt text accessibility information",
+     "parameter": "StopCheckingForTableAltTextAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table alt text accessibility information. Registry: tablealttext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure hyperlink text is meaningful",
+     "parameter": "StopCheckingToEnsureHyperlinkTextIsMeaningful",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure hyperlink text is meaningful. Registry: hyperlinktext, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for media files which might need captions",
+     "parameter": "StopCheckingForMediaFilesWhichMightNeedCaptions",
+     "type": "Dropdown",
+     "description": "Stop checking for media files which might need captions. Registry: closedcaptions, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for Section with valid name",
+     "parameter": "StopCheckingForSectionWithValidName",
+     "type": "Dropdown",
+     "description": "Stop checking for Section with valid name. Registry: hassectionname, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for section with unique name",
+     "parameter": "StopCheckingForSectionWithUniqueName",
+     "type": "Dropdown",
+     "description": "Stop checking for section with unique name. Registry: msoridpptacccheckerhasuniquesectionname, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for text color contrast",
+     "parameter": "StopCheckingForTextColorContrast",
+     "type": "Dropdown",
+     "description": "Stop checking for text color contrast. Registry: textcontrast, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for table header accessibility information",
+     "parameter": "StopCheckingForTableHeaderAccessibilityInformation",
+     "type": "Dropdown",
+     "description": "Stop checking for table header accessibility information. Registry: headerrow, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for blank table rows and columns",
+     "parameter": "StopCheckingForBlankTableRowsAndColumns",
+     "type": "Dropdown",
+     "description": "Stop checking for blank table rows and columns. Registry: blankrowcol, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking for merged and split cells",
+     "parameter": "StopCheckingForMergedAndSplitCells",
+     "type": "Dropdown",
+     "description": "Stop checking for merged and split cells. Registry: simplestructure, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking that slide titles exist",
+     "parameter": "StopCheckingThatSlideTitlesExist",
+     "type": "Dropdown",
+     "description": "Stop checking that slide titles exist. Registry: hastitle, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure each slide has a unique title",
+     "parameter": "StopCheckingToEnsureEachSlideHasAUniqueTitle",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure each slide has a unique title. Registry: uniquetitle, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure a meaningful order of objects on slides",
+     "parameter": "StopCheckingToEnsureAMeaningfulOrderOfObjectsOnSlides",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure a meaningful order of objects on slides. Registry: nonplaceholdershapes, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stop checking to ensure presentations allow programmatic access",
+     "parameter": "StopCheckingToEnsurePresentationsAllowProgrammaticAccess",
+     "type": "Dropdown",
+     "description": "Stop checking to ensure presentations allow programmatic access. Registry: irm, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check for accessibility issues while editing",
+     "parameter": "CheckForAccessibilityIssuesWhileEditing",
+     "type": "Dropdown",
+     "description": "Check for accessibility issues while editing. Registry: enableaccchecker, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - Miscellaneous",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - Miscellaneous.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Miscellaneous. Settings: Turn off file synchronization via SOAP over HTTP, Disable Slide Update, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for PowerPoint, Personal templates path for PowerPoint, Show custom templates tab by default in PowerPoint on the Office Start screen and in File / New. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "669d81f0c1db35fe16ff2b02e91294a00c1555398329b6512295fece8ec37a36",
+   "variables": [
+    {
+     "name": "Turn off file synchronization via SOAP over HTTP",
+     "parameter": "TurnOffFileSynchronizationViaSOAPOverHTTP",
+     "type": "Dropdown",
+     "description": "Turn off file synchronization via SOAP over HTTP. Registry: fsshttpoffpowerpoint, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Slide Update",
+     "parameter": "DisableSlideUpdate",
+     "type": "Dropdown",
+     "description": "Disable Slide Update. Registry: disableslideupdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for PowerPoint",
+     "parameter": "DisableTheOfficeStartScreenForPowerPoint",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for PowerPoint. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for PowerPoint",
+     "parameter": "PersonalTemplatesPathForPowerPoint",
+     "type": "String/Text",
+     "description": "Personal templates path for PowerPoint. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show custom templates tab by default in PowerPoint on the Office Start screen",
+     "parameter": "ShowCustomTemplatesTabByDefaultInPowerPointOnTheOfficeStartScreen",
+     "type": "Dropdown",
+     "description": "Show custom templates tab by default in PowerPoint on the Office Start screen and in File / New. Registry: officestartdefaulttab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Advanced General 1",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Advanced General 1.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Advanced General 1. Settings: When selecting, automatically select entire word, Allow text to be dragged and dropped, Maximum number of undos, Use smart cut and paste, Number of presentations in the Recent Presentations list, Show all windows in the Taskbar, Show vertical ruler, Show menu on right mouse click, Show popup toolbar, End with black slide, Print in background, Print TrueType fonts as graphics. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cdca08693efa163d839f65e3b1cfa0b5098544720ebc69124946340e0c860a03",
+   "variables": [
+    {
+     "name": "When selecting automatically select entire word",
+     "parameter": "WhenSelectingAutomaticallySelectEntireWord",
+     "type": "Dropdown",
+     "description": "When selecting, automatically select entire word. Registry: wordselection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow text to be dragged and dropped",
+     "parameter": "AllowTextToBeDraggedAndDropped",
+     "type": "Dropdown",
+     "description": "Allow text to be dragged and dropped. Registry: draganddrop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Maximum number of undos",
+     "parameter": "MaximumNumberOfUndos",
+     "type": "String/Text",
+     "description": "Maximum number of undos. Whole number from 3 to 150. Registry: number of undos. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Use smart cut and paste",
+     "parameter": "UseSmartCutAndPaste",
+     "type": "Dropdown",
+     "description": "Use smart cut and paste. Registry: smartcutpaste, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of presentations in the Recent Presentations list",
+     "parameter": "NumberOfPresentationsInTheRecentPresentationsList",
+     "type": "String/Text",
+     "description": "Number of presentations in the Recent Presentations list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show all windows in the Taskbar",
+     "parameter": "ShowAllWindowsInTheTaskbar",
+     "type": "Dropdown",
+     "description": "Show all windows in the Taskbar. Registry: showwindowsintaskbar, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show vertical ruler",
+     "parameter": "ShowVerticalRuler",
+     "type": "Dropdown",
+     "description": "Show vertical ruler. Registry: verticalruler, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show menu on right mouse click",
+     "parameter": "ShowMenuOnRightMouseClick",
+     "type": "Dropdown",
+     "description": "Show menu on right mouse click. Registry: ssrightmouse, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show popup toolbar",
+     "parameter": "ShowPopupToolbar",
+     "type": "Dropdown",
+     "description": "Show popup toolbar. Registry: ssmenubutton, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "End with black slide",
+     "parameter": "EndWithBlackSlide",
+     "type": "Dropdown",
+     "description": "End with black slide. Registry: ssendonblankslide, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print in background",
+     "parameter": "PrintInBackground",
+     "type": "Dropdown",
+     "description": "Print in background. Registry: backgroundprint, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print TrueType fonts as graphics",
+     "parameter": "PrintTrueTypeFontsAsGraphics",
+     "type": "Dropdown",
+     "description": "Print TrueType fonts as graphics. Registry: send truetype fonts as bitmaps, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Advanced General 2",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Advanced General 2.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Advanced General 2. Settings: Number of folders in the Recent Folders list, Print inserted objects at printer resolution, Allow formatting and labels to track data points, Do not allow PowerPoint to automatically extend the display when presenting on a laptop or tablet, Allow PowerPoint to also automatically extend the display when presenting on a desktop, Display enterprise themes, Slide navigation, Show slide animation. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3f7be28d3d0ea4d97f2b62f11b07abcc0bbe9675d1b6a356207d0b940883e30b",
+   "variables": [
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Print inserted objects at printer resolution",
+     "parameter": "PrintInsertedObjectsAtPrinterResolution",
+     "type": "Dropdown",
+     "description": "Print inserted objects at printer resolution. Registry: send printer information to ole servers, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow formatting and labels to track data points",
+     "parameter": "AllowFormattingAndLabelsToTrackDataPoints",
+     "type": "Dropdown",
+     "description": "Allow formatting and labels to track data points. Registry: charttrackingrefbased, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not allow PowerPoint to automatically extend the display when presenting on",
+     "parameter": "DoNotAllowPowerPointToAutomaticallyExtendTheDisplayWhenPresentingOn",
+     "type": "Dropdown",
+     "description": "Do not allow PowerPoint to automatically extend the display when presenting on a laptop or tablet. Registry: disablesettopology, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow PowerPoint to also automatically extend the display when presenting on a",
+     "parameter": "AllowPowerPointToAlsoAutomaticallyExtendTheDisplayWhenPresentingOnA",
+     "type": "Dropdown",
+     "description": "Allow PowerPoint to also automatically extend the display when presenting on a desktop. Registry: allowautoextendfordesktop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display enterprise themes Only show enterprise themes",
+     "parameter": "DisplayEnterpriseThemesOnlyShowEnterpriseThemes",
+     "type": "Dropdown",
+     "description": "Display enterprise themes - Only show enterprise themes. Registry: themesgalleryshowcorporateonly.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display enterprise themes Enterprise themes category title",
+     "parameter": "DisplayEnterpriseThemesEnterpriseThemesCategoryTitle",
+     "type": "String/Text",
+     "description": "Display enterprise themes - Enterprise themes category title. Text. Registry: themesgallerycorporatesectiontitle. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Slide navigation Add slide navigation controls",
+     "parameter": "SlideNavigationAddSlideNavigationControls",
+     "type": "Dropdown",
+     "description": "Slide navigation - Add slide navigation controls. Registry: hidenavigation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Slide navigation Colors",
+     "parameter": "SlideNavigationColors",
+     "type": "Dropdown",
+     "description": "Slide navigation - Colors. Registry: framecolors.",
+     "options": [
+      "BrowserColors - Browser colors",
+      "PresentationSchemeTextColor - Presentation colors (text color)",
+      "PresentationSchemeAccentColor - Presentation colors (accent color)",
+      "WhiteTextOnBlack - White text on black",
+      "BlackTextOnWhite - Black text on white",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show slide animation while browsing",
+     "parameter": "ShowSlideAnimationWhileBrowsing",
+     "type": "Dropdown",
+     "description": "Show slide animation while browsing. Registry: showslideanimation, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Resize graphics to fit browser window",
+     "parameter": "ResizeGraphicsToFitBrowserWindow",
+     "type": "Dropdown",
+     "description": "Resize graphics to fit browser window. Registry: donotresizegraphics, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Cryptography",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Cryptography.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Cryptography. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Specify encryption compatibility, Set parameters for CNG context, Specify CNG hash algorithm, Use new key on password change, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "bddfe9a4554f48237a4dfa0e5daecf6213381d2612b92a1c3deffbd1983c2ed5",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify encryption compatibility",
+     "parameter": "SpecifyEncryptionCompatibility",
+     "type": "Dropdown",
+     "description": "Specify encryption compatibility. Registry: compatmode.",
+     "options": [
+      "0 - Use legacy format",
+      "1 - Use next generation format",
+      "2 - All files save with next generation",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use new key on password change",
+     "parameter": "UseNewKeyOnPasswordChange",
+     "type": "Dropdown",
+     "description": "Use new key on password change. Registry: newkeyonpwdchange, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options File Block Settings",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options File Block Settings.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options File Block Settings. Settings: Set default file block behavior, PowerPoint 2007 and later presentations, shows, templates, themes and add-in files, OpenDocument Presentation files, PowerPoint 97-2003 presentations, shows, templates and add-in files, Web Pages, Outline files, Legacy converters for PowerPoint, Graphic Filters, Microsoft Office Open XML converters for PowerPoint, PowerPoint beta converters, PowerPoint beta files. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "da1042843df017abf92c4772c34607630e55f65424fc2a564717b702041b1955",
+   "variables": [
+    {
+     "name": "Set default file block behavior",
+     "parameter": "SetDefaultFileBlockBehavior",
+     "type": "Dropdown",
+     "description": "Set default file block behavior. Registry: openinprotectedview.",
+     "options": [
+      "0 - Blocked files are not opened",
+      "1 - Blocked files open in Protected View and can not be edited",
+      "2 - Blocked files open in Protected View and can be edited",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerPoint 2007 and later presentations shows templates themes and add in",
+     "parameter": "PowerPoint2007AndLaterPresentationsShowsTemplatesThemesAndAddIn",
+     "type": "Dropdown",
+     "description": "PowerPoint 2007 and later presentations, shows, templates, themes and add-in files. Registry: openxmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OpenDocument Presentation files",
+     "parameter": "OpenDocumentPresentationFiles",
+     "type": "Dropdown",
+     "description": "OpenDocument Presentation files. Registry: opendocumentpresentation.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerPoint 97 2003 presentations shows templates and add in files",
+     "parameter": "PowerPoint972003PresentationsShowsTemplatesAndAddInFiles",
+     "type": "Dropdown",
+     "description": "PowerPoint 97-2003 presentations, shows, templates and add-in files. Registry: binaryfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web Pages",
+     "parameter": "WebPages",
+     "type": "Dropdown",
+     "description": "Web Pages. Registry: htmlfiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Outline files",
+     "parameter": "OutlineFiles",
+     "type": "Dropdown",
+     "description": "Outline files. Registry: outlines.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Legacy converters for PowerPoint",
+     "parameter": "LegacyConvertersForPowerPoint",
+     "type": "Dropdown",
+     "description": "Legacy converters for PowerPoint. Registry: converters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Graphic Filters",
+     "parameter": "GraphicFilters",
+     "type": "Dropdown",
+     "description": "Graphic Filters. Registry: graphicfilters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Office Open XML converters for PowerPoint",
+     "parameter": "MicrosoftOfficeOpenXMLConvertersForPowerPoint",
+     "type": "Dropdown",
+     "description": "Microsoft Office Open XML converters for PowerPoint. Registry: ooxmlconverters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerPoint beta converters",
+     "parameter": "PowerPointBetaConverters",
+     "type": "Dropdown",
+     "description": "PowerPoint beta converters. Registry: powerpoint12betafilesfromconverters.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerPoint beta files",
+     "parameter": "PowerPointBetaFiles",
+     "type": "Dropdown",
+     "description": "PowerPoint beta files. Registry: powerpoint12betafiles.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked, use open policy",
+      "3 - Block",
+      "4 - Open in Protected View",
+      "5 - Allow editing and open in Protected View",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options General",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options General.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options General. Settings: Enable Live Preview, Show Mini Toolbar on selection, Prompt the user if PowerPoint is not the default application for its file extensions, Don't allow Summary Zoom, Slide Zoom, and Section Zoom in a PowerPoint presentation, Turn off QuickStarter, Wait to show users a cloud-based presentation until all content is downloaded, Don't allow the use of Live Subtitles, Use modern comments in PowerPoint. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a71675b8d48608394e86a995aeece6ecd82a080375885f9d92bf88e985a29fc5",
+   "variables": [
+    {
+     "name": "Enable Live Preview",
+     "parameter": "EnableLivePreview",
+     "type": "Dropdown",
+     "description": "Enable Live Preview. Registry: livepreview, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Mini Toolbar on selection",
+     "parameter": "ShowMiniToolbarOnSelection",
+     "type": "Dropdown",
+     "description": "Show Mini Toolbar on selection. Registry: allowselectionfloaties, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt the user if PowerPoint is not the default application for its file",
+     "parameter": "PromptTheUserIfPowerPointIsNotTheDefaultApplicationForItsFile",
+     "type": "Dropdown",
+     "description": "Prompt the user if PowerPoint is not the default application for its file extensions. Registry: alertifnotdefault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont allow Summary Zoom Slide Zoom and Section Zoom in a PowerPoint",
+     "parameter": "DontAllowSummaryZoomSlideZoomAndSectionZoomInAPowerPoint",
+     "type": "Dropdown",
+     "description": "Don't allow Summary Zoom, Slide Zoom, and Section Zoom in a PowerPoint presentation. Registry: disablesummaryslidesectionzoom, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off QuickStarter",
+     "parameter": "TurnOffQuickStarter",
+     "type": "Dropdown",
+     "description": "Turn off QuickStarter. Registry: disablequickstarter, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Wait to show users a cloud based presentation until all content is downloaded",
+     "parameter": "WaitToShowUsersACloudBasedPresentationUntilAllContentIsDownloaded",
+     "type": "Dropdown",
+     "description": "Wait to show users a cloud-based presentation until all content is downloaded. Registry: disableincrementaldownload, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Dont allow the use of Live Subtitles",
+     "parameter": "DontAllowTheUseOfLiveSubtitles",
+     "type": "Dropdown",
+     "description": "Don't allow the use of Live Subtitles. Registry: disablelivesubtitles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use modern comments in PowerPoint",
+     "parameter": "UseModernCommentsInPowerPoint",
+     "type": "Dropdown",
+     "description": "Use modern comments in PowerPoint. Registry: enablemoderncommentscreatenew, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options General Other",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options General Other.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options General Other. Settings: Replace straight quotes with smart quotes, AutoFit title text to placeholder, AutoFit body text to placeholder, Check grammar with spelling, Check spelling as you type, Display Developer tab in the Ribbon, PowerPoint Designer Options. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "27af02d016f695a18a3841dccd37f6d3df4002e0c18f651cd89a59f7a0a53598",
+   "variables": [
+    {
+     "name": "Replace straight quotes with smart quotes",
+     "parameter": "ReplaceStraightQuotesWithSmartQuotes",
+     "type": "Dropdown",
+     "description": "Replace straight quotes with smart quotes. Registry: smartquotes, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AutoFit title text to placeholder",
+     "parameter": "AutoFitTitleTextToPlaceholder",
+     "type": "Dropdown",
+     "description": "AutoFit title text to placeholder. Registry: autofittexttitle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "AutoFit body text to placeholder",
+     "parameter": "AutoFitBodyTextToPlaceholder",
+     "type": "Dropdown",
+     "description": "AutoFit body text to placeholder. Registry: autofittextbody, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check grammar with spelling",
+     "parameter": "CheckGrammarWithSpelling",
+     "type": "Dropdown",
+     "description": "Check grammar with spelling. Registry: powerpointspellingoptions, Enable = 5, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check spelling as you type",
+     "parameter": "CheckSpellingAsYouType",
+     "type": "Dropdown",
+     "description": "Check spelling as you type. Registry: background spell checking, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PowerPoint Designer Options",
+     "parameter": "PowerPointDesignerOptions",
+     "type": "Dropdown",
+     "description": "PowerPoint Designer Options. Registry: enablesuggestionservicegrouppolicy.",
+     "options": [
+      "0 - Disable PowerPoint Designer",
+      "73187 - Enable PowerPoint Designer",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Protected View",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Protected View.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Protected View. Settings: Open files on local Intranet UNC in Protected View, Do not open files in unsafe locations in Protected View, Do not open files from the internet zone in Protected View, Turn off Protected View for attachments opened from Outlook, Set document behavior if file validation fails. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "39737e35edddacf41afd9b84bf6575526e213aa671ee240bfad8b07623c2a8f0",
+   "variables": [
+    {
+     "name": "Open files on local Intranet UNC in Protected View",
+     "parameter": "OpenFilesOnLocalIntranetUNCInProtectedView",
+     "type": "Dropdown",
+     "description": "Open files on local Intranet UNC in Protected View. Registry: disableintranetcheck, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files in unsafe locations in Protected View",
+     "parameter": "DoNotOpenFilesInUnsafeLocationsInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files in unsafe locations in Protected View. Registry: disableunsafelocationsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not open files from the internet zone in Protected View",
+     "parameter": "DoNotOpenFilesFromTheInternetZoneInProtectedView",
+     "type": "Dropdown",
+     "description": "Do not open files from the internet zone in Protected View. Registry: disableinternetfilesinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Protected View for attachments opened from Outlook",
+     "parameter": "TurnOffProtectedViewForAttachmentsOpenedFromOutlook",
+     "type": "Dropdown",
+     "description": "Turn off Protected View for attachments opened from Outlook. Registry: disableattachmentsinpv, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails openinprotectedview",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsOpeninprotectedview",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - openinprotectedview. Registry: openinprotectedview.",
+     "options": [
+      "0 - Block files",
+      "1 - Open in Protected View",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set document behavior if file validation fails Checked Allow edit Unchecked Do",
+     "parameter": "SetDocumentBehaviorIfFileValidationFailsCheckedAllowEditUncheckedDo",
+     "type": "Dropdown",
+     "description": "Set document behavior if file validation fails - Checked: Allow edit. Unchecked: Do not allow edit. Registry: disableeditfrompv.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Save",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Save.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Save. Settings: Keep the last AutoSaved versions of files for the next session, Disable Package For CD, Suppress file format compatibility dialog box for OpenDocument Presentation format, Default file location, Save AutoRecover info, Default file format. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "23437d3006567ce18da3d239111981d59f83e8b18c8e392d11580640bf6df678",
+   "variables": [
+    {
+     "name": "Keep the last AutoSaved versions of files for the next session",
+     "parameter": "KeepTheLastAutoSavedVersionsOfFilesForTheNextSession",
+     "type": "Dropdown",
+     "description": "Keep the last AutoSaved versions of files for the next session. Registry: keepunsavedchanges, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Package For CD",
+     "parameter": "DisablePackageForCD",
+     "type": "Dropdown",
+     "description": "Disable Package For CD. Registry: disablepackageforcd, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Suppress file format compatibility dialog box for OpenDocument Presentation",
+     "parameter": "SuppressFileFormatCompatibilityDialogBoxForOpenDocumentPresentation",
+     "type": "Dropdown",
+     "description": "Suppress file format compatibility dialog box for OpenDocument Presentation format. Registry: disablesaveaslosswarningopendocumentpresentation, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default file location",
+     "parameter": "DefaultFileLocation",
+     "type": "String/Text",
+     "description": "Default file location. Text. Registry: default. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Save AutoRecover info Enable save AutoRecover info",
+     "parameter": "SaveAutoRecoverInfoEnableSaveAutoRecoverInfo",
+     "type": "Dropdown",
+     "description": "Save AutoRecover info - Enable save AutoRecover info. Registry: saveautorecoveryinfo.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save AutoRecover info AutoRecover save frequency minutes",
+     "parameter": "SaveAutoRecoverInfoAutoRecoverSaveFrequencyMinutes",
+     "type": "String/Text",
+     "description": "Save AutoRecover info - AutoRecover save frequency (minutes). Whole number from 1 to 9999. Registry: frequencytosaveautorecoveryinfo. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Save AutoRecover info AutoRecover save location",
+     "parameter": "SaveAutoRecoverInfoAutoRecoverSaveLocation",
+     "type": "String/Text",
+     "description": "Save AutoRecover info - AutoRecover save location. Text. Registry: pathtoautorecoveryinfo. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default file format",
+     "parameter": "DefaultFileFormat",
+     "type": "Dropdown",
+     "description": "Default file format. Registry: defaultformat.",
+     "options": [
+      "27 - PowerPoint Presentation (*.pptx)",
+      "28 - PowerPoint Macro-Enabled Presentation (*.pptm)",
+      "0 - PowerPoint 97-2003 Presentation (*.ppt)",
+      "52 - OpenDocument Presentation (*.odp)",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Security General",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Security General.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Security General. Settings: Turn off file validation, Scan encrypted macros in PowerPoint Open XML presentations, Run Programs, OLE Active Content, Make hidden markup visible, Unblock automatic download of linked images. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d9856a7640d2633bc8c71215c8fefffc6017789a498e1f24b3fbabe33512bd2a",
+   "variables": [
+    {
+     "name": "Turn off file validation",
+     "parameter": "TurnOffFileValidation",
+     "type": "Dropdown",
+     "description": "Turn off file validation. Registry: enableonload, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scan encrypted macros in PowerPoint Open XML presentations",
+     "parameter": "ScanEncryptedMacrosInPowerPointOpenXMLPresentations",
+     "type": "Dropdown",
+     "description": "Scan encrypted macros in PowerPoint Open XML presentations. Registry: powerpointbypassencryptedmacroscan.",
+     "options": [
+      "0 - Scan encrypted macros (default)",
+      "1 - Scan if anti-virus software available",
+      "2 - Load macros without scanning",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Run Programs",
+     "parameter": "RunPrograms",
+     "type": "Dropdown",
+     "description": "Run Programs. Registry: runprograms.",
+     "options": [
+      "0 - disable (don't run any programs)",
+      "1 - enable (prompt user before running)",
+      "2 - enable all (run without prompting)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OLE Active Content",
+     "parameter": "OLEActiveContent",
+     "type": "Dropdown",
+     "description": "OLE Active Content. Registry: enableoleactions.",
+     "options": [
+      "0 - disable (don't allow activating OLE Active Content)",
+      "1 - enable (prompt user before activating OLE Active Content)",
+      "2 - enable all (allow activating OLE Active Content without prompting)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Make hidden markup visible",
+     "parameter": "MakeHiddenMarkupVisible",
+     "type": "Dropdown",
+     "description": "Make hidden markup visible. Registry: markupopensave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Unblock automatic download of linked images",
+     "parameter": "UnblockAutomaticDownloadOfLinkedImages",
+     "type": "Dropdown",
+     "description": "Unblock automatic download of linked images. Registry: downloadimages, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trust Center General",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trust Center General.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trust Center General. Settings: Turn off Trusted Documents on the network, Turn off trusted documents, Block macros from running in Office files from the internet, Set maximum number of trusted documents, Set maximum number of trust records to preserve, VBA Macro Notification Settings, Trust access to Visual Basic Project, Disable all application add-ins, Require that application add-ins are signed by Trusted Publisher,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8afa73ef9564ca3b9d00d3e57659e067cb9afaf057a59d00441d16f2513c49ef",
+   "variables": [
+    {
+     "name": "Turn off Trusted Documents on the network",
+     "parameter": "TurnOffTrustedDocumentsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Turn off Trusted Documents on the network. Registry: disablenetworktrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off trusted documents",
+     "parameter": "TurnOffTrustedDocuments",
+     "type": "Dropdown",
+     "description": "Turn off trusted documents. Registry: disabletrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set maximum number of trusted documents",
+     "parameter": "SetMaximumNumberOfTrustedDocuments",
+     "type": "String/Text",
+     "description": "Set maximum number of trusted documents. Whole number from 0 to 20000. Registry: maxtrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set maximum number of trust records to preserve",
+     "parameter": "SetMaximumNumberOfTrustRecordsToPreserve",
+     "type": "String/Text",
+     "description": "Set maximum number of trust records to preserve. Whole number from 0 to 20000. Registry: maxpreservetrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "VBA Macro Notification Settings vbawarnings",
+     "parameter": "VBAMacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require macros to be signed by a trusted",
+     "parameter": "VBAMacroNotificationSettingsRequireMacrosToBeSignedByATrusted",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Block certificates from trusted publishers",
+     "parameter": "VBAMacroNotificationSettingsBlockCertificatesFromTrustedPublishers",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require Extended Key Usage EKU for",
+     "parameter": "VBAMacroNotificationSettingsRequireExtendedKeyUsageEKUFor",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trust access to Visual Basic Project",
+     "parameter": "TrustAccessToVisualBasicProject",
+     "type": "Dropdown",
+     "description": "Trust access to Visual Basic Project. Registry: accessvbom, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trusted Locations 1",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trusted Locations 1.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trusted Locations 1. Settings: Allow Trusted Locations on the network, Disable all trusted locations, Trusted Location #1, Trusted Location #2, Trusted Location #3, Trusted Location #4. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d4c3cf754ae48b6bf6f65a0814d89bca1814459fef814ff1e6494c7c1303214a",
+   "variables": [
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trusted Locations 2",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trusted Locations 2.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trusted Locations 2. Settings: Trusted Location #5, Trusted Location #6, Trusted Location #7, Trusted Location #8, Trusted Location #9. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8a4198072de8b9037787b342b0340d6b08baf5615a07eb8c289461e64d5349aa",
+   "variables": [
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trusted Locations 3",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trusted Locations 3.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trusted Locations 3. Settings: Trusted Location #10, Trusted Location #11, Trusted Location #12, Trusted Location #13, Trusted Location #14. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4db86eb1b9fadfd67dbf044e7f86b787a7a91bcef2878345e2b2a154e931250a",
+   "variables": [
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trusted Locations 4",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trusted Locations 4.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trusted Locations 4. Settings: Trusted Location #15, Trusted Location #16, Trusted Location #17, Trusted Location #18, Trusted Location #19. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a976ec06496b3d639d450ed7b3f0832b1fcae3e718d199d90e4bd170a9fb5557",
+   "variables": [
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - PowerPoint - PowerPoint Options Trusted Locations 5",
+   "file": "scripts/MS PowerPoint/Windows - User - PowerPoint - PowerPoint Options Trusted Locations 5.ps1",
+   "scope": "User",
+   "app": "PowerPoint",
+   "description": "Sets PowerPoint policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: PowerPoint Options Trusted Locations 5. Settings: Trusted Location #20. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f9a943efca744dd073429b988f0bb94c010a707b3e0ef88ac11c7c9b5f2e3a94",
+   "variables": [
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

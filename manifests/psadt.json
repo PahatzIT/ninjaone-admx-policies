@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - PSADT",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - PSADT - Assets",
+   "file": "scripts/PSADT/Windows - Computer - PSADT - Assets.ps1",
+   "scope": "Computer",
+   "app": "PSADT",
+   "description": "Sets PSADT policies for the computer. Topic: Assets. Settings: Logo, Logo (Dark Mode), Banner. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "84f4a23c6f2b8f79bb56522cf539cad50541510833a924448c5f20022fca15e4",
+   "variables": [
+    {
+     "name": "Logo",
+     "parameter": "Logo",
+     "type": "String/Text",
+     "description": "Logo. Text. Registry: Logo. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Logo Dark Mode",
+     "parameter": "LogoDarkMode",
+     "type": "String/Text",
+     "description": "Logo (Dark Mode). Text. Registry: LogoDark. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Banner",
+     "parameter": "Banner",
+     "type": "String/Text",
+     "description": "Banner. Text. Registry: Banner. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PSADT - MSI",
+   "file": "scripts/PSADT/Windows - Computer - PSADT - MSI.ps1",
+   "scope": "Computer",
+   "app": "PSADT",
+   "description": "Sets PSADT policies for the computer. Topic: MSI. Settings: InstallParams, LoggingOptions, LogPath, LogPathNoAdminRights, MutexWaitTime, SilentParams, UninstallParams. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "500b56ebd4083a6b9c6ff7319c81168da162844664c6e42b4f76dcbefa949c8a",
+   "variables": [
+    {
+     "name": "Install Params",
+     "parameter": "InstallParams",
+     "type": "String/Text",
+     "description": "InstallParams. Text. Registry: InstallParams. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Logging Options",
+     "parameter": "LoggingOptions",
+     "type": "String/Text",
+     "description": "LoggingOptions. Text. Registry: LoggingOptions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Path",
+     "parameter": "LogPath",
+     "type": "String/Text",
+     "description": "LogPath. Text. Registry: LogPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Path No Admin Rights",
+     "parameter": "LogPathNoAdminRights",
+     "type": "String/Text",
+     "description": "LogPathNoAdminRights. Text. Registry: LogPathNoAdminRights. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Mutex Wait Time",
+     "parameter": "MutexWaitTime",
+     "type": "String/Text",
+     "description": "MutexWaitTime. Whole number. Registry: MutexWaitTime. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Silent Params",
+     "parameter": "SilentParams",
+     "type": "String/Text",
+     "description": "SilentParams. Text. Registry: SilentParams. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Uninstall Params",
+     "parameter": "UninstallParams",
+     "type": "String/Text",
+     "description": "UninstallParams. Text. Registry: UninstallParams. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PSADT - Toolkit",
+   "file": "scripts/PSADT/Windows - Computer - PSADT - Toolkit.ps1",
+   "scope": "Computer",
+   "app": "PSADT",
+   "description": "Sets PSADT policies for the computer. Topic: Toolkit. Settings: CachePath, CompanyName, CompressLogs, FileCopyMode, LogAppend, LogDebugMessage, LogMaxHistory, LogMaxSize, LogPath, LogPathNoAdminRights, LogToHierarchy, LogToSubfolder, LogStyle, LogWriteToHost, LogHostOutputToStdStreams, RegPath, RegPathNoAdminRights, TempPath, TempPathNoAdminRights. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d90f77da9ada17e33fb26bc1decab71080afdf50a16db3162754976b96f07f6d",
+   "variables": [
+    {
+     "name": "Cache Path",
+     "parameter": "CachePath",
+     "type": "String/Text",
+     "description": "CachePath. Text. Registry: CachePath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Company Name",
+     "parameter": "CompanyName",
+     "type": "String/Text",
+     "description": "CompanyName. Text. Registry: CompanyName. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Compress Logs",
+     "parameter": "CompressLogs",
+     "type": "Dropdown",
+     "description": "CompressLogs. Registry: CompressLogs, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "File Copy Mode",
+     "parameter": "FileCopyMode",
+     "type": "Dropdown",
+     "description": "FileCopyMode. Registry: FileCopyMode.",
+     "options": [
+      "Native",
+      "Robocopy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Append",
+     "parameter": "LogAppend",
+     "type": "Dropdown",
+     "description": "LogAppend. Registry: LogAppend, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Debug Message",
+     "parameter": "LogDebugMessage",
+     "type": "Dropdown",
+     "description": "LogDebugMessage. Registry: LogDebugMessage, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Max History",
+     "parameter": "LogMaxHistory",
+     "type": "String/Text",
+     "description": "LogMaxHistory. Whole number. Registry: LogMaxHistory. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Max Size",
+     "parameter": "LogMaxSize",
+     "type": "String/Text",
+     "description": "LogMaxSize. Whole number. Registry: LogMaxSize. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Path",
+     "parameter": "LogPath",
+     "type": "String/Text",
+     "description": "LogPath. Text. Registry: LogPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Path No Admin Rights",
+     "parameter": "LogPathNoAdminRights",
+     "type": "String/Text",
+     "description": "LogPathNoAdminRights. Text. Registry: LogPathNoAdminRights. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log To Hierarchy",
+     "parameter": "LogToHierarchy",
+     "type": "Dropdown",
+     "description": "LogToHierarchy. Registry: LogToHierarchy, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log To Subfolder",
+     "parameter": "LogToSubfolder",
+     "type": "Dropdown",
+     "description": "LogToSubfolder. Registry: LogToSubfolder, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Style",
+     "parameter": "LogStyle",
+     "type": "Dropdown",
+     "description": "LogStyle. Registry: LogStyle.",
+     "options": [
+      "CMTrace",
+      "Legacy",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Write To Host",
+     "parameter": "LogWriteToHost",
+     "type": "Dropdown",
+     "description": "LogWriteToHost. Registry: LogWriteToHost, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Log Host Output To Std Streams",
+     "parameter": "LogHostOutputToStdStreams",
+     "type": "Dropdown",
+     "description": "LogHostOutputToStdStreams. Registry: LogHostOutputToStdStreams, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Reg Path",
+     "parameter": "RegPath",
+     "type": "String/Text",
+     "description": "RegPath. Text. Registry: RegPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Reg Path No Admin Rights",
+     "parameter": "RegPathNoAdminRights",
+     "type": "String/Text",
+     "description": "RegPathNoAdminRights. Text. Registry: RegPathNoAdminRights. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Temp Path",
+     "parameter": "TempPath",
+     "type": "String/Text",
+     "description": "TempPath. Text. Registry: TempPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Temp Path No Admin Rights",
+     "parameter": "TempPathNoAdminRights",
+     "type": "String/Text",
+     "description": "TempPathNoAdminRights. Text. Registry: TempPathNoAdminRights. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - PSADT - UI",
+   "file": "scripts/PSADT/Windows - Computer - PSADT - UI.ps1",
+   "scope": "Computer",
+   "app": "PSADT",
+   "description": "Sets PSADT policies for the computer. Topic: UI. Settings: BalloonNotifications, FluentAccentColor, DialogStyle, DefaultExitCode, DefaultPromptPersistInterval, DefaultTimeout, DeferExitCode, LanguageOverride, PromptToSaveTimeout, RestartPromptPersistInterval. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "fed3bd53b788afdf19957f5795c25ed9cdd2de05538067c2da2088d81bf8940b",
+   "variables": [
+    {
+     "name": "Balloon Notifications",
+     "parameter": "BalloonNotifications",
+     "type": "Dropdown",
+     "description": "BalloonNotifications. Registry: BalloonNotifications, Enable = True.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Fluent Accent Color",
+     "parameter": "FluentAccentColor",
+     "type": "String/Text",
+     "description": "FluentAccentColor. Text. Registry: FluentAccentColor. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Dialog Style",
+     "parameter": "DialogStyle",
+     "type": "Dropdown",
+     "description": "DialogStyle. Registry: DialogStyle.",
+     "options": [
+      "Fluent",
+      "Classic",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Exit Code",
+     "parameter": "DefaultExitCode",
+     "type": "String/Text",
+     "description": "DefaultExitCode. Whole number. Registry: DefaultExitCode. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Prompt Persist Interval",
+     "parameter": "DefaultPromptPersistInterval",
+     "type": "String/Text",
+     "description": "DefaultPromptPersistInterval. Whole number. Registry: DefaultPromptPersistInterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Timeout",
+     "parameter": "DefaultTimeout",
+     "type": "String/Text",
+     "description": "DefaultTimeout. Whole number. Registry: DefaultTimeout. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Defer Exit Code",
+     "parameter": "DeferExitCode",
+     "type": "String/Text",
+     "description": "DeferExitCode. Whole number. Registry: DeferExitCode. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Language Override",
+     "parameter": "LanguageOverride",
+     "type": "Dropdown",
+     "description": "LanguageOverride. Registry: LanguageOverride.",
+     "options": [
+      "ar - Arabic",
+      "bg - Bulgarian",
+      "cs - Czech",
+      "da - Danish",
+      "de - German",
+      "en - English",
+      "el - Greek",
+      "es - Spanish",
+      "fi - Finnish",
+      "fr - French",
+      "he - Hebrew",
+      "hu - Hungarian",
+      "it - Italian",
+      "ja - Japanese",
+      "ko - Korean",
+      "lv - Latvian",
+      "nl - Dutch",
+      "nb - Norwegian (Bokm l)",
+      "pl - Polish",
+      "pt - Portuguese (Portugal)",
+      "pt-BR - Portuguese (Brazil)",
+      "ru - Russian",
+      "sk - Slovak",
+      "sv - Swedish",
+      "tr - Turkish",
+      "zh-CN - Chinese (Simplified)",
+      "zh-HK - Chinese (Traditional)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt To Save Timeout",
+     "parameter": "PromptToSaveTimeout",
+     "type": "String/Text",
+     "description": "PromptToSaveTimeout. Whole number. Registry: PromptToSaveTimeout. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Restart Prompt Persist Interval",
+     "parameter": "RestartPromptPersistInterval",
+     "type": "String/Text",
+     "description": "RestartPromptPersistInterval. Whole number. Registry: RestartPromptPersistInterval. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

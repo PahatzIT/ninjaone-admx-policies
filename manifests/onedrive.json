@@ -1,0 +1,724 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - OneDrive",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - OneDrive - General 1",
+   "file": "scripts/OneDrive/Windows - Computer - OneDrive - General 1.ps1",
+   "scope": "Computer",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for the computer. Topic: General 1. Settings: Set the sync app update ring, Limit the sync app upload rate to a percentage of throughput, Prevent the sync app from generating network traffic until users sign in, Silently sign in users to the OneDrive sync app with their Windows credentials, Set the maximum size of a user's OneDrive that can download automatically, Set a custom name for the OneDrive folder, Use OneDrive Files On-Demand,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "58c0b0cd1f3b31d264a5c29a68766e546899b9fc19725a7bd08b21e512a8a927",
+   "variables": [
+    {
+     "name": "Set the sync app update ring",
+     "parameter": "SetTheSyncAppUpdateRing",
+     "type": "Dropdown",
+     "description": "Set the sync app update ring. Registry: GPOSetUpdateRing.",
+     "options": [
+      "0 - Deferred",
+      "5 - Production",
+      "4 - Insiders",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Limit the sync app upload rate to a percentage of throughput",
+     "parameter": "LimitTheSyncAppUploadRateToAPercentageOfThroughput",
+     "type": "String/Text",
+     "description": "Limit the sync app upload rate to a percentage of throughput. Whole number from 10 to 99. Registry: AutomaticUploadBandwidthPercentage. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent the sync app from generating network traffic until users sign in",
+     "parameter": "PreventTheSyncAppFromGeneratingNetworkTrafficUntilUsersSignIn",
+     "type": "Dropdown",
+     "description": "Prevent the sync app from generating network traffic until users sign in. Registry: PreventNetworkTrafficPreUserSignIn, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Silently sign in users to the OneDrive sync app with their Windows credentials",
+     "parameter": "SilentlySignInUsersToTheOneDriveSyncAppWithTheirWindowsCredentials",
+     "type": "Dropdown",
+     "description": "Silently sign in users to the OneDrive sync app with their Windows credentials. Registry: SilentAccountConfig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set the maximum size of a users OneDrive that can download automatically",
+     "parameter": "SetTheMaximumSizeOfAUsersOneDriveThatCanDownloadAutomatically",
+     "type": "String/Text",
+     "description": "Set the maximum size of a user's OneDrive that can download automatically. List of name=value, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set a custom name for the OneDrive folder",
+     "parameter": "SetACustomNameForTheOneDriveFolder",
+     "type": "String/Text",
+     "description": "Set a custom name for the OneDrive folder. List of name=value, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Use OneDrive Files On Demand",
+     "parameter": "UseOneDriveFilesOnDemand",
+     "type": "Dropdown",
+     "description": "Use OneDrive Files On-Demand. Registry: FilesOnDemandEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Convert synced team site files to online only files",
+     "parameter": "ConvertSyncedTeamSiteFilesToOnlineOnlyFiles",
+     "type": "Dropdown",
+     "description": "Convert synced team site files to online-only files. Registry: DehydrateSyncedTeamSites, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow syncing OneDrive accounts for only specific organizations",
+     "parameter": "AllowSyncingOneDriveAccountsForOnlySpecificOrganizations",
+     "type": "String/Text",
+     "description": "Allow syncing OneDrive accounts for only specific organizations. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Block syncing OneDrive accounts for specific organizations",
+     "parameter": "BlockSyncingOneDriveAccountsForSpecificOrganizations",
+     "type": "String/Text",
+     "description": "Block syncing OneDrive accounts for specific organizations. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify SharePoint Server URL and organization name SharePoint Server 2019 URL",
+     "parameter": "SpecifySharePointServerURLAndOrganizationNameSharePointServer2019URL",
+     "type": "String/Text",
+     "description": "Specify SharePoint Server URL and organization name - SharePoint Server 2019 URL. Text. Registry: SharePointOnPremFrontDoorUrl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify SharePoint Server URL and organization name Organization name",
+     "parameter": "SpecifySharePointServerURLAndOrganizationNameOrganizationName",
+     "type": "String/Text",
+     "description": "Specify SharePoint Server URL and organization name - Organization name. Text. Registry: SharePointOnPremTenantName. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify the OneDrive location in a hybrid environment",
+     "parameter": "SpecifyTheOneDriveLocationInAHybridEnvironment",
+     "type": "Dropdown",
+     "description": "Specify the OneDrive location in a hybrid environment. Registry: SharePointOnPremPrioritization.",
+     "options": [
+      "0 - SharePoint Online",
+      "1 - SharePoint Server 2019",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable OpenID Connect OIDC authentication for syncing content from an on prem",
+     "parameter": "EnableOpenIDConnectOIDCAuthenticationForSyncingContentFromAnOnPrem",
+     "type": "Dropdown",
+     "description": "Enable OpenID Connect (OIDC) authentication for syncing content from an on-prem SharePoint Server using the OneDrive sync app. Registry: SharePointOnPremOIDC.",
+     "options": [
+      "0 - Disable OIDC Authentication",
+      "1 - Enable OIDC Authentication",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify the Application ID URI for your Entra application for OIDC",
+     "parameter": "SpecifyTheApplicationIDURIForYourEntraApplicationForOIDC",
+     "type": "String/Text",
+     "description": "Specify the Application ID URI for your Entra application for OIDC. Text. Registry: SharePointOnPremApplicationIdUri. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent users from moving their Windows known folders to OneDrive",
+     "parameter": "PreventUsersFromMovingTheirWindowsKnownFoldersToOneDrive",
+     "type": "Dropdown",
+     "description": "Prevent users from moving their Windows known folders to OneDrive. Registry: KFMBlockOptIn.",
+     "options": [
+      "1 - Yes",
+      "2 - No",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt users to move Windows known folders to OneDrive",
+     "parameter": "PromptUsersToMoveWindowsKnownFoldersToOneDrive",
+     "type": "String/Text",
+     "description": "Prompt users to move Windows known folders to OneDrive. Text. Registry: KFMOptInWithWizard. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - OneDrive - General 2",
+   "file": "scripts/OneDrive/Windows - Computer - OneDrive - General 2.ps1",
+   "scope": "Computer",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for the computer. Topic: General 2. Settings: Silently move Windows known folders to OneDrive, Prevent users from redirecting their Windows known folders to their PC, Always use the user's Windows display language when provisioning known folders in OneDrive, Configure team site libraries to sync automatically, Require users to confirm large delete operations, Prevent users from syncing libraries and folders shared from other. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2df3122dd09c4b2275705e538b9ba2591edd027713eb0506ce818d11d95e633c",
+   "variables": [
+    {
+     "name": "Silently move Windows known folders to OneDrive Tenant ID",
+     "parameter": "SilentlyMoveWindowsKnownFoldersToOneDriveTenantID",
+     "type": "String/Text",
+     "description": "Silently move Windows known folders to OneDrive - Tenant ID. Text. Registry: KFMSilentOptIn. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Silently move Windows known folders to OneDrive Show notification to users",
+     "parameter": "SilentlyMoveWindowsKnownFoldersToOneDriveShowNotificationToUsers",
+     "type": "Dropdown",
+     "description": "Silently move Windows known folders to OneDrive - Show notification to users after folders have been redirected. Registry: KFMSilentOptInWithNotification.",
+     "options": [
+      "0 - No",
+      "1 - Yes",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Silently move Windows known folders to OneDrive Desktop",
+     "parameter": "SilentlyMoveWindowsKnownFoldersToOneDriveDesktop",
+     "type": "Dropdown",
+     "description": "Silently move Windows known folders to OneDrive - Desktop. Registry: KFMSilentOptInDesktop.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Silently move Windows known folders to OneDrive Documents",
+     "parameter": "SilentlyMoveWindowsKnownFoldersToOneDriveDocuments",
+     "type": "Dropdown",
+     "description": "Silently move Windows known folders to OneDrive - Documents. Registry: KFMSilentOptInDocuments.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Silently move Windows known folders to OneDrive Pictures",
+     "parameter": "SilentlyMoveWindowsKnownFoldersToOneDrivePictures",
+     "type": "Dropdown",
+     "description": "Silently move Windows known folders to OneDrive - Pictures. Registry: KFMSilentOptInPictures.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users from redirecting their Windows known folders to their PC",
+     "parameter": "PreventUsersFromRedirectingTheirWindowsKnownFoldersToTheirPC",
+     "type": "Dropdown",
+     "description": "Prevent users from redirecting their Windows known folders to their PC. Registry: KFMBlockOptOut, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always use the users Windows display language when provisioning known folders",
+     "parameter": "AlwaysUseTheUsersWindowsDisplayLanguageWhenProvisioningKnownFolders",
+     "type": "Dropdown",
+     "description": "Always use the user's Windows display language when provisioning known folders in OneDrive. Registry: KfmForceWindowsDisplayLanguage, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure team site libraries to sync automatically",
+     "parameter": "ConfigureTeamSiteLibrariesToSyncAutomatically",
+     "type": "String/Text",
+     "description": "Configure team site libraries to sync automatically. List of name=value, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Require users to confirm large delete operations",
+     "parameter": "RequireUsersToConfirmLargeDeleteOperations",
+     "type": "Dropdown",
+     "description": "Require users to confirm large delete operations. Registry: ForcedLocalMassDeleteDetection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users from syncing libraries and folders shared from other",
+     "parameter": "PreventUsersFromSyncingLibrariesAndFoldersSharedFromOther",
+     "type": "Dropdown",
+     "description": "Prevent users from syncing libraries and folders shared from other organizations. Registry: BlockExternalSync, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow OneDrive to disable Windows permission inheritance in folders synced",
+     "parameter": "AllowOneDriveToDisableWindowsPermissionInheritanceInFoldersSynced",
+     "type": "Dropdown",
+     "description": "Allow OneDrive to disable Windows permission inheritance in folders synced read-only. Registry: PermitDisablePermissionInheritance, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable automatic upload bandwidth management for OneDrive",
+     "parameter": "EnableAutomaticUploadBandwidthManagementForOneDrive",
+     "type": "Dropdown",
+     "description": "Enable automatic upload bandwidth management for OneDrive. Registry: EnableAutomaticUploadBandwidthManagement, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block file downloads when users are low on disk space",
+     "parameter": "BlockFileDownloadsWhenUsersAreLowOnDiskSpace",
+     "type": "String/Text",
+     "description": "Block file downloads when users are low on disk space. Whole number from 0 to 10240000. Registry: MinDiskSpaceLimitInMB. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Warn users who are low on disk space",
+     "parameter": "WarnUsersWhoAreLowOnDiskSpace",
+     "type": "String/Text",
+     "description": "Warn users who are low on disk space. Whole number from 0 to 10240000. Registry: WarningMinDiskSpaceLimitInMB. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide the Deleted files are removed everywhere reminder",
+     "parameter": "HideTheDeletedFilesAreRemovedEverywhereReminder",
+     "type": "Dropdown",
+     "description": "Hide the \"Deleted files are removed everywhere\" reminder. Registry: DisableFirstDeleteDialog, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt users when they delete multiple OneDrive files on their local computer",
+     "parameter": "PromptUsersWhenTheyDeleteMultipleOneDriveFilesOnTheirLocalComputer",
+     "type": "String/Text",
+     "description": "Prompt users when they delete multiple OneDrive files on their local computer. Whole number from 0 to 100000. Registry: LocalMassDeleteFileDeleteThreshold. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Exclude specific kinds of files from being uploaded",
+     "parameter": "ExcludeSpecificKindsOfFilesFromBeingUploaded",
+     "type": "String/Text",
+     "description": "Exclude specific kinds of files from being uploaded. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - OneDrive - General 3",
+   "file": "scripts/OneDrive/Windows - Computer - OneDrive - General 3.ps1",
+   "scope": "Computer",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for the computer. Topic: General 3. Settings: Exclude specific kinds of folders from being uploaded, Disable the default ignored extension and folder lists, Prevent users at your organization from changing the default ignored extension and folder lists, Cause sync client to ignore normal web proxy detection logic, Enable sync health reporting for OneDrive, Allow users to contact Microsoft for feedback and support, Prevent users at your. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3c154748bf86aefa11536f71e82aa4a8f0974b06a2d9c9bafb8477f8bba7480b",
+   "variables": [
+    {
+     "name": "Exclude specific kinds of folders from being uploaded",
+     "parameter": "ExcludeSpecificKindsOfFoldersFromBeingUploaded",
+     "type": "String/Text",
+     "description": "Exclude specific kinds of folders from being uploaded. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the default ignored extension and folder lists",
+     "parameter": "DisableTheDefaultIgnoredExtensionAndFolderLists",
+     "type": "Dropdown",
+     "description": "Disable the default ignored extension and folder lists. Registry: DisableDefaultODIgnoreList, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users at your organization from changing the default ignored extension",
+     "parameter": "PreventUsersAtYourOrganizationFromChangingTheDefaultIgnoredExtension",
+     "type": "Dropdown",
+     "description": "Prevent users at your organization from changing the default ignored extension and folder lists. Registry: DisableChangesToODIgnoreList, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cause sync client to ignore normal web proxy detection logic",
+     "parameter": "CauseSyncClientToIgnoreNormalWebProxyDetectionLogic",
+     "type": "Dropdown",
+     "description": "Cause sync client to ignore normal web proxy detection logic. Registry: IgnoreWebProxy, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable sync health reporting for OneDrive",
+     "parameter": "EnableSyncHealthReportingForOneDrive",
+     "type": "Dropdown",
+     "description": "Enable sync health reporting for OneDrive. Registry: EnableSyncAdminReports, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow users to contact Microsoft for feedback and support Send Feedback",
+     "parameter": "AllowUsersToContactMicrosoftForFeedbackAndSupportSendFeedback",
+     "type": "Dropdown",
+     "description": "Allow users to contact Microsoft for feedback and support - Send Feedback. Registry: EnableSendFeedback.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow users to contact Microsoft for feedback and support Receive user",
+     "parameter": "AllowUsersToContactMicrosoftForFeedbackAndSupportReceiveUser",
+     "type": "Dropdown",
+     "description": "Allow users to contact Microsoft for feedback and support - Receive user satisfication surveys. Registry: EnableSurveyCampaigns.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow users to contact Microsoft for feedback and support Contact OneDrive",
+     "parameter": "AllowUsersToContactMicrosoftForFeedbackAndSupportContactOneDrive",
+     "type": "Dropdown",
+     "description": "Allow users to contact Microsoft for feedback and support - Contact OneDrive Support. Registry: EnableContactSupport.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users at your organization from enabling offline mode in OneDrive on",
+     "parameter": "PreventUsersAtYourOrganizationFromEnablingOfflineModeInOneDriveOn",
+     "type": "Dropdown",
+     "description": "Prevent users at your organization from enabling offline mode in OneDrive on the web. Registry: DisableOfflineMode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users at your organization from enabling offline mode in OneDrive on 2",
+     "parameter": "PreventUsersAtYourOrganizationFromEnablingOfflineModeInOneDriveOn2",
+     "type": "Dropdown",
+     "description": "Prevent users at your organization from enabling offline mode in OneDrive on the web for libraries and folders that are shared from other organizations. Registry: DisableOfflineModeForExternalLibraries, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent the sync app from automatically signing in users with existing",
+     "parameter": "PreventTheSyncAppFromAutomaticallySigningInUsersWithExisting",
+     "type": "String/Text",
+     "description": "Prevent the sync app from automatically signing in users with existing credentials. Whole number from 0 to 128. Registry: DisableAutoConfig. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide toast and activity center notifications that prompt users to sign in to",
+     "parameter": "HideToastAndActivityCenterNotificationsThatPromptUsersToSignInTo",
+     "type": "Dropdown",
+     "description": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials. Registry: DisableNewAccountDetection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hard delete the contents of a folder shortcut when unmounted",
+     "parameter": "HardDeleteTheContentsOfAFolderShortcutWhenUnmounted",
+     "type": "Dropdown",
+     "description": "Hard-delete the contents of a folder shortcut when unmounted. Registry: AddedFolderHardDeleteOnUnmount, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hard delete the contents of a folder shortcut when user loses permissions to",
+     "parameter": "HardDeleteTheContentsOfAFolderShortcutWhenUserLosesPermissionsTo",
+     "type": "Dropdown",
+     "description": "Hard-delete the contents of a folder shortcut when user loses permissions to the folder. Registry: AddedFolderUnmountOnPermissionsLoss, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt users to confirm when they delete shared content",
+     "parameter": "PromptUsersToConfirmWhenTheyDeleteSharedContent",
+     "type": "Dropdown",
+     "description": "Prompt users to confirm when they delete shared content. Registry: SharedContentDeleteConfirmation, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - OneDrive - General 4",
+   "file": "scripts/OneDrive/Windows - Computer - OneDrive - General 4.ps1",
+   "scope": "Computer",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for the computer. Topic: General 4. Settings: Prevent the usage of OneDrive for file storage, Prevent OneDrive from generating network traffic until the user signs in to OneDrive, Prevent the usage of OneDrive for file storage on Windows 8.1, Prevent OneDrive files from syncing over metered connections, Save documents to OneDrive by default. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1efbcaec05a08f00a2e670e9b439f359044cb0995a0a32b05dc04e749a4ae95f",
+   "variables": [
+    {
+     "name": "Prevent the usage of OneDrive for file storage",
+     "parameter": "PreventTheUsageOfOneDriveForFileStorage",
+     "type": "Dropdown",
+     "description": "Prevent the usage of OneDrive for file storage. Registry: DisableFileSyncNGSC, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent OneDrive from generating network traffic until the user signs in to",
+     "parameter": "PreventOneDriveFromGeneratingNetworkTrafficUntilTheUserSignsInTo",
+     "type": "Dropdown",
+     "description": "Prevent OneDrive from generating network traffic until the user signs in to OneDrive. Registry: PreventNetworkTrafficPreUserSignIn, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent the usage of OneDrive for file storage on Windows 8 1",
+     "parameter": "PreventTheUsageOfOneDriveForFileStorageOnWindows81",
+     "type": "Dropdown",
+     "description": "Prevent the usage of OneDrive for file storage on Windows 8.1. Registry: DisableFileSync, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent OneDrive files from syncing over metered connections",
+     "parameter": "PreventOneDriveFilesFromSyncingOverMeteredConnections",
+     "type": "Dropdown",
+     "description": "Prevent OneDrive files from syncing over metered connections. Registry: DisableMeteredNetworkFileSync.",
+     "options": [
+      "0 - Block syncing on all metered connections",
+      "1 - Block syncing on metered connections only when roaming",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save documents to OneDrive by default",
+     "parameter": "SaveDocumentsToOneDriveByDefault",
+     "type": "Dropdown",
+     "description": "Save documents to OneDrive by default. Registry: DisableLibrariesDefaultSaveToOneDrive, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - OneDrive - List Sync",
+   "file": "scripts/OneDrive/Windows - Computer - OneDrive - List Sync.ps1",
+   "scope": "Computer",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for the computer. Topic: List Sync. Settings: Prevent Lists sync from running on this device, Prevent users from syncing lists shared from other organizations, Prevent users from getting silently signed in to offline experiences on the web. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "05dfd76a8ff9942cdeeb5223d6c3be4fbdcefdcd18aaeb06c18af0710ebc9817",
+   "variables": [
+    {
+     "name": "Prevent Lists sync from running on this device",
+     "parameter": "PreventListsSyncFromRunningOnThisDevice",
+     "type": "Dropdown",
+     "description": "Prevent Lists sync from running on this device. Registry: DisableNucleusSync, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users from syncing lists shared from other organizations",
+     "parameter": "PreventUsersFromSyncingListsSharedFromOtherOrganizations",
+     "type": "Dropdown",
+     "description": "Prevent users from syncing lists shared from other organizations. Registry: BlockExternalListSync, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent users from getting silently signed in to offline experiences on the",
+     "parameter": "PreventUsersFromGettingSilentlySignedInToOfflineExperiencesOnThe",
+     "type": "Dropdown",
+     "description": "Prevent users from getting silently signed in to offline experiences on the web. Registry: DisableNucleusSilentConfig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneDrive - General",
+   "file": "scripts/OneDrive/Windows - User - OneDrive - General.ps1",
+   "scope": "User",
+   "app": "OneDrive",
+   "description": "Sets OneDrive policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: General. Settings: Prevent users from syncing personal OneDrive accounts, Set the default location for the OneDrive folder, Prevent users from changing the location of their OneDrive folder, Start OneDrive automatically when signing in to Windows, Limit the sync app upload speed to a fixed rate, Limit the sync app download speed to a fixed rate, Disable the tutorial that appears at the end of OneDrive Setup,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "afa70203f54e2e9ff772677ec17ca89c103b78df03391a5f17cc249b92347bfe",
+   "variables": [
+    {
+     "name": "Prevent users from syncing personal OneDrive accounts",
+     "parameter": "PreventUsersFromSyncingPersonalOneDriveAccounts",
+     "type": "Dropdown",
+     "description": "Prevent users from syncing personal OneDrive accounts. Registry: DisablePersonalSync, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set the default location for the OneDrive folder",
+     "parameter": "SetTheDefaultLocationForTheOneDriveFolder",
+     "type": "String/Text",
+     "description": "Set the default location for the OneDrive folder. List of name=value, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent users from changing the location of their OneDrive folder",
+     "parameter": "PreventUsersFromChangingTheLocationOfTheirOneDriveFolder",
+     "type": "String/Text",
+     "description": "Prevent users from changing the location of their OneDrive folder. List of name=value, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Start OneDrive automatically when signing in to Windows",
+     "parameter": "StartOneDriveAutomaticallyWhenSigningInToWindows",
+     "type": "Dropdown",
+     "description": "Start OneDrive automatically when signing in to Windows. Registry: EnableAutoStart, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Limit the sync app upload speed to a fixed rate",
+     "parameter": "LimitTheSyncAppUploadSpeedToAFixedRate",
+     "type": "String/Text",
+     "description": "Limit the sync app upload speed to a fixed rate. Whole number from 1 to 100000. Registry: UploadBandwidthLimit. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Limit the sync app download speed to a fixed rate",
+     "parameter": "LimitTheSyncAppDownloadSpeedToAFixedRate",
+     "type": "String/Text",
+     "description": "Limit the sync app download speed to a fixed rate. Whole number from 1 to 100000. Registry: DownloadBandwidthLimit. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the tutorial that appears at the end of OneDrive Setup",
+     "parameter": "DisableTheTutorialThatAppearsAtTheEndOfOneDriveSetup",
+     "type": "Dropdown",
+     "description": "Disable the tutorial that appears at the end of OneDrive Setup. Registry: DisableTutorial, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable animation that appears during OneDrive Setup",
+     "parameter": "DisableAnimationThatAppearsDuringOneDriveSetup",
+     "type": "Dropdown",
+     "description": "Disable animation that appears during OneDrive Setup. Registry: DisableFREAnimation, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Continue syncing when devices have battery saver mode turned on",
+     "parameter": "ContinueSyncingWhenDevicesHaveBatterySaverModeTurnedOn",
+     "type": "Dropdown",
+     "description": "Continue syncing when devices have battery saver mode turned on. Registry: DisablePauseOnBatterySaver, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Continue syncing on metered networks",
+     "parameter": "ContinueSyncingOnMeteredNetworks",
+     "type": "Dropdown",
+     "description": "Continue syncing on metered networks. Registry: DisablePauseOnMeteredNetwork, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

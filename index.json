@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "version": "26.12.1",
+  "categoryPrefix": "Windows Policies - ",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "categories": [
+    {
+      "category": "Windows Policies - 1Password",
+      "manifest": "manifests/1password.json",
+      "scripts": 4,
+      "fields": 39
+    },
+    {
+      "category": "Windows Policies - Adobe",
+      "manifest": "manifests/adobe.json",
+      "scripts": 70,
+      "fields": 849
+    },
+    {
+      "category": "Windows Policies - Brave",
+      "manifest": "manifests/brave.json",
+      "scripts": 2,
+      "fields": 29
+    },
+    {
+      "category": "Windows Policies - Chrome",
+      "manifest": "manifests/chrome.json",
+      "scripts": 1,
+      "fields": 15
+    },
+    {
+      "category": "Windows Policies - Chromium Browsers",
+      "manifest": "manifests/chromium-browsers.json",
+      "scripts": 40,
+      "fields": 537
+    },
+    {
+      "category": "Windows Policies - Citrix",
+      "manifest": "manifests/citrix.json",
+      "scripts": 26,
+      "fields": 294
+    },
+    {
+      "category": "Windows Policies - Computer",
+      "manifest": "manifests/computer.json",
+      "scripts": 283,
+      "fields": 2636
+    },
+    {
+      "category": "Windows Policies - Devolutions",
+      "manifest": "manifests/devolutions.json",
+      "scripts": 10,
+      "fields": 157
+    },
+    {
+      "category": "Windows Policies - Edge",
+      "manifest": "manifests/edge.json",
+      "scripts": 33,
+      "fields": 402
+    },
+    {
+      "category": "Windows Policies - Firefox",
+      "manifest": "manifests/firefox.json",
+      "scripts": 22,
+      "fields": 309
+    },
+    {
+      "category": "Windows Policies - LibreOffice",
+      "manifest": "manifests/libreoffice.json",
+      "scripts": 53,
+      "fields": 807
+    },
+    {
+      "category": "Windows Policies - Make Me Admin",
+      "manifest": "manifests/make-me-admin.json",
+      "scripts": 2,
+      "fields": 24
+    },
+    {
+      "category": "Windows Policies - MS Access",
+      "manifest": "manifests/ms-access.json",
+      "scripts": 12,
+      "fields": 141
+    },
+    {
+      "category": "Windows Policies - MS Excel",
+      "manifest": "manifests/ms-excel.json",
+      "scripts": 22,
+      "fields": 253
+    },
+    {
+      "category": "Windows Policies - MS Office",
+      "manifest": "manifests/ms-office.json",
+      "scripts": 26,
+      "fields": 296
+    },
+    {
+      "category": "Windows Policies - MS Office User",
+      "manifest": "manifests/ms-office-user.json",
+      "scripts": 95,
+      "fields": 1120
+    },
+    {
+      "category": "Windows Policies - MS OneNote",
+      "manifest": "manifests/ms-onenote.json",
+      "scripts": 9,
+      "fields": 89
+    },
+    {
+      "category": "Windows Policies - MS Outlook",
+      "manifest": "manifests/ms-outlook.json",
+      "scripts": 48,
+      "fields": 481
+    },
+    {
+      "category": "Windows Policies - MS PowerPoint",
+      "manifest": "manifests/ms-powerpoint.json",
+      "scripts": 23,
+      "fields": 224
+    },
+    {
+      "category": "Windows Policies - MS Project",
+      "manifest": "manifests/ms-project.json",
+      "scripts": 17,
+      "fields": 201
+    },
+    {
+      "category": "Windows Policies - MS Publisher",
+      "manifest": "manifests/ms-publisher.json",
+      "scripts": 6,
+      "fields": 53
+    },
+    {
+      "category": "Windows Policies - MS Teams",
+      "manifest": "manifests/ms-teams.json",
+      "scripts": 1,
+      "fields": 2
+    },
+    {
+      "category": "Windows Policies - MS Visio",
+      "manifest": "manifests/ms-visio.json",
+      "scripts": 15,
+      "fields": 169
+    },
+    {
+      "category": "Windows Policies - MS Word",
+      "manifest": "manifests/ms-word.json",
+      "scripts": 30,
+      "fields": 378
+    },
+    {
+      "category": "Windows Policies - OneDrive",
+      "manifest": "manifests/onedrive.json",
+      "scripts": 6,
+      "fields": 67
+    },
+    {
+      "category": "Windows Policies - PowerToys",
+      "manifest": "manifests/powertoys.json",
+      "scripts": 6,
+      "fields": 82
+    },
+    {
+      "category": "Windows Policies - PSADT",
+      "manifest": "manifests/psadt.json",
+      "scripts": 4,
+      "fields": 39
+    },
+    {
+      "category": "Windows Policies - Skype for Business",
+      "manifest": "manifests/skype-for-business.json",
+      "scripts": 1,
+      "fields": 15
+    },
+    {
+      "category": "Windows Policies - Slack",
+      "manifest": "manifests/slack.json",
+      "scripts": 1,
+      "fields": 13
+    },
+    {
+      "category": "Windows Policies - User",
+      "manifest": "manifests/user.json",
+      "scripts": 55,
+      "fields": 451
+    },
+    {
+      "category": "Windows Policies - Visual Studio",
+      "manifest": "manifests/visual-studio.json",
+      "scripts": 6,
+      "fields": 34
+    },
+    {
+      "category": "Windows Policies - VS Code",
+      "manifest": "manifests/vs-code.json",
+      "scripts": 7,
+      "fields": 62
+    },
+    {
+      "category": "Windows Policies - WinGet",
+      "manifest": "manifests/winget.json",
+      "scripts": 2,
+      "fields": 27
+    },
+    {
+      "category": "Windows Policies - WSL",
+      "manifest": "manifests/wsl.json",
+      "scripts": 1,
+      "fields": 16
+    },
+    {
+      "category": "Windows Policies - Zoom",
+      "manifest": "manifests/zoom.json",
+      "scripts": 36,
+      "fields": 645
+    }
+  ],
+  "scripts": 975,
+  "fields": 10956
+}

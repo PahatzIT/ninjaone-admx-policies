@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - WSL",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - WSL - General",
+   "file": "scripts/WSL/Windows - Computer - WSL - General.ps1",
+   "scope": "Computer",
+   "app": "WSL",
+   "description": "Sets WSL policies for the computer. Topic: General. Settings: Allow the Windows Subsystem for Linux, Allow the Inbox version of the Windows Subsystem for Linux, Allow WSL1, Allow custom kernel configuration, Allow custom system distribution configuration, Allow kernel command line configuration, Allow the debug shell, Allow nested virtualization, Allow kernel debugging, Allow custom networking configuration, Allow user setting firewall configuration,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "03c2651db87edb2f8f7de5027542ac6c046fcb6e7a4940738c265452acac68f1",
+   "variables": [
+    {
+     "name": "Allow the Windows Subsystem for Linux",
+     "parameter": "AllowTheWindowsSubsystemForLinux",
+     "type": "Dropdown",
+     "description": "Allow the Windows Subsystem for Linux. Registry: AllowWSL, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow the Inbox version of the Windows Subsystem for Linux",
+     "parameter": "AllowTheInboxVersionOfTheWindowsSubsystemForLinux",
+     "type": "Dropdown",
+     "description": "Allow the Inbox version of the Windows Subsystem for Linux. Registry: AllowInboxWSL, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow WSL1",
+     "parameter": "AllowWSL1",
+     "type": "Dropdown",
+     "description": "Allow WSL1. Registry: AllowWSL1, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow custom kernel configuration",
+     "parameter": "AllowCustomKernelConfiguration",
+     "type": "Dropdown",
+     "description": "Allow custom kernel configuration. Registry: AllowKernelUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow custom system distribution configuration",
+     "parameter": "AllowCustomSystemDistributionConfiguration",
+     "type": "Dropdown",
+     "description": "Allow custom system distribution configuration. Registry: AllowSystemDistroUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow kernel command line configuration",
+     "parameter": "AllowKernelCommandLineConfiguration",
+     "type": "Dropdown",
+     "description": "Allow kernel command line configuration. Registry: AllowKernelCommandLineUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow the debug shell",
+     "parameter": "AllowTheDebugShell",
+     "type": "Dropdown",
+     "description": "Allow the debug shell. Registry: AllowDebugShell, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow nested virtualization",
+     "parameter": "AllowNestedVirtualization",
+     "type": "Dropdown",
+     "description": "Allow nested virtualization. Registry: AllowNestedVirtualization, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow kernel debugging",
+     "parameter": "AllowKernelDebugging",
+     "type": "Dropdown",
+     "description": "Allow kernel debugging. Registry: AllowKernelDebugUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow custom networking configuration",
+     "parameter": "AllowCustomNetworkingConfiguration",
+     "type": "Dropdown",
+     "description": "Allow custom networking configuration. Registry: AllowNetworkingModeUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow user setting firewall configuration",
+     "parameter": "AllowUserSettingFirewallConfiguration",
+     "type": "Dropdown",
+     "description": "Allow user setting firewall configuration. Registry: AllowFirewallUserSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow passthrough disk mount",
+     "parameter": "AllowPassthroughDiskMount",
+     "type": "Dropdown",
+     "description": "Allow passthrough disk mount. Registry: AllowDiskMount, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure default networking mode",
+     "parameter": "ConfigureDefaultNetworkingMode",
+     "type": "Dropdown",
+     "description": "Configure default networking mode. Registry: DefaultNetworkingMode.",
+     "options": [
+      "0 - None",
+      "1 - NAT",
+      "3 - Mirrored",
+      "4 - Consomme",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow WSL container",
+     "parameter": "AllowWSLContainer",
+     "type": "Dropdown",
+     "description": "Allow WSL container. Registry: AllowWSLContainer, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow privileged WSL containers",
+     "parameter": "AllowPrivilegedWSLContainers",
+     "type": "Dropdown",
+     "description": "Allow privileged WSL containers. Registry: AllowWSLContainerPrivileged, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allowlist for WSL container registries",
+     "parameter": "AllowlistForWSLContainerRegistries",
+     "type": "String/Text",
+     "description": "Allowlist for WSL container registries. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Slack",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Slack - General",
+   "file": "scripts/Slack/Windows - Computer - Slack - General.ps1",
+   "scope": "Computer",
+   "app": "Slack",
+   "description": "Sets Slack policies for the computer. Topic: General. Settings: Client Environment, Hardware Acceleration, Download Path, Hide On Startup, Default SignIn Team, Release Channel, Auto Update. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6a15174e6e2aeb26457179f9b05904446f887f9183f0f0e4d2b88a9cc671a8ea",
+   "variables": [
+    {
+     "name": "Client Environment",
+     "parameter": "ClientEnvironment",
+     "type": "Dropdown",
+     "description": "Client Environment. Registry: ClientEnvironment.",
+     "options": [
+      "1000 - Commercial",
+      "1001 - GovSlack",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client Environment 2",
+     "parameter": "ClientEnvironment2",
+     "type": "Dropdown",
+     "description": "Client Environment. Registry: ClientEnvironment.",
+     "options": [
+      "1000 - Commercial",
+      "1001 - GovSlack",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hardware Acceleration",
+     "parameter": "HardwareAcceleration",
+     "type": "Dropdown",
+     "description": "Hardware Acceleration. Registry: HardwareAcceleration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hardware Acceleration 2",
+     "parameter": "HardwareAcceleration2",
+     "type": "Dropdown",
+     "description": "Hardware Acceleration. Registry: HardwareAcceleration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Download Path",
+     "parameter": "DownloadPath",
+     "type": "String/Text",
+     "description": "Download Path. Text. Registry: DownloadPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Download Path 2",
+     "parameter": "DownloadPath2",
+     "type": "String/Text",
+     "description": "Download Path. Text. Registry: DownloadPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide On Startup",
+     "parameter": "HideOnStartup",
+     "type": "Dropdown",
+     "description": "Hide On Startup. Registry: HideOnStartup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide On Startup 2",
+     "parameter": "HideOnStartup2",
+     "type": "Dropdown",
+     "description": "Hide On Startup. Registry: HideOnStartup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default SignIn Team",
+     "parameter": "DefaultSignInTeam",
+     "type": "String/Text",
+     "description": "Default SignIn Team. Text. Registry: DefaultSignInTeam. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Release Channel",
+     "parameter": "ReleaseChannel",
+     "type": "Dropdown",
+     "description": "Release Channel. Registry: ReleaseChannel.",
+     "options": [
+      "prod - Production",
+      "beta",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Release Channel 2",
+     "parameter": "ReleaseChannel2",
+     "type": "Dropdown",
+     "description": "Release Channel. Registry: ReleaseChannel.",
+     "options": [
+      "prod - Production",
+      "beta",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Update",
+     "parameter": "AutoUpdate",
+     "type": "Dropdown",
+     "description": "Auto Update. Registry: AutoUpdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Update 2",
+     "parameter": "AutoUpdate2",
+     "type": "Dropdown",
+     "description": "Auto Update. Registry: AutoUpdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

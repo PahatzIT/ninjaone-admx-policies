@@ -1,0 +1,991 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS OneNote",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - OneNote - Disable Items in User Interface",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface. Settings: Disable commands, Disable shortcut keys. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e8cf39b8c5e395ef41b6eb2054cedf46388abf9fc05ee2db56ac3f9b0847d0e6",
+   "variables": [
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Audio and Video",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Audio and Video.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Audio and Video. Settings: Disable audio search, Disable Linked Audio feature, Specify number of bits to sample when recording, Specify rate to sample audio (bits/second), Specify number of channels to record, Rewind from start of paragraph by the following number of seconds, Choose default codec to be used for Video notebook. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b34620de8d5628fb5e9b0c5da5cced44174ccfaae6e2f426520adf4c0ffed8e9",
+   "variables": [
+    {
+     "name": "Disable audio search",
+     "parameter": "DisableAudioSearch",
+     "type": "Dropdown",
+     "description": "Disable audio search. Registry: enableaudiosearch, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Linked Audio feature",
+     "parameter": "DisableLinkedAudioFeature",
+     "type": "Dropdown",
+     "description": "Disable Linked Audio feature. Registry: disablerecording, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify number of bits to sample when recording",
+     "parameter": "SpecifyNumberOfBitsToSampleWhenRecording",
+     "type": "String/Text",
+     "description": "Specify number of bits to sample when recording. Whole number from 8 to 48. Registry: defaultbitdepth. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify rate to sample audio bits second",
+     "parameter": "SpecifyRateToSampleAudioBitsSecond",
+     "type": "String/Text",
+     "description": "Specify rate to sample audio (bits/second). Whole number from 8 to 192. Registry: defaultsamplerate. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify number of channels to record",
+     "parameter": "SpecifyNumberOfChannelsToRecord",
+     "type": "String/Text",
+     "description": "Specify number of channels to record. Whole number from 1 to 2. Registry: defaultchannels. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Rewind from start of paragraph by the following number of seconds",
+     "parameter": "RewindFromStartOfParagraphByTheFollowingNumberOfSeconds",
+     "type": "String/Text",
+     "description": "Rewind from start of paragraph by the following number of seconds. Whole number from 0 to 999. Registry: rewind. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Choose default codec to be used for Video notebook",
+     "parameter": "ChooseDefaultCodecToBeUsedForVideoNotebook",
+     "type": "Dropdown",
+     "description": "Choose default codec to be used for Video notebook. Registry: videocaptureprofile.",
+     "options": [
+      "1 - Color Pocket PCs (150 Kbps)",
+      "2 - Dial-up Modems or Single-channel ISDN (28.8 to 56 Kbps)",
+      "3 - LAN, Cable Modem, or xDSL (100 to 768 Kbps)",
+      "4 - Dial-up Modems or LAN (28.8 to 100 Kbps)",
+      "5 - Dial-up Modems (28.8 Kbps)",
+      "6 - Dial-up Modems (56 Kbps)",
+      "7 - Local Area Network (100 Kbps)",
+      "8 - Local Area Network (256 Kbps)",
+      "9 - Local Area Network (384 Kbps)",
+      "10 - Broadband (NTSC, 700 Kbps)",
+      "11 - Broadband (NTSC, 1400 Kbps)",
+      "12 - Broadband (PAL, 384 Kbps)",
+      "13 - Broadband (PAL, 700 Kbps)",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Editing",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Editing.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Editing. Settings: Turn off link creation with [[ ]], Turn off auto calculator, Show Paste Options buttons, Auto Numbering Recognition, Auto Bullet Recognition, Default Font Name, Default Font Size, Auto Keyboard Switching, Include link to source when pasting from the Internet, OneNote text prediction. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "14890f1d89f002ff6716910e54a6b37e8fd818af4e7765ac63178017c6b832e8",
+   "variables": [
+    {
+     "name": "Turn off link creation with",
+     "parameter": "TurnOffLinkCreationWith",
+     "type": "Dropdown",
+     "description": "Turn off link creation with [[ ]]. Registry: wikilink, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off auto calculator",
+     "parameter": "TurnOffAutoCalculator",
+     "type": "Dropdown",
+     "description": "Turn off auto calculator. Registry: autocalculate, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Paste Options buttons",
+     "parameter": "ShowPasteOptionsButtons",
+     "type": "Dropdown",
+     "description": "Show Paste Options buttons. Registry: pasteooui, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Numbering Recognition",
+     "parameter": "AutoNumberingRecognition",
+     "type": "Dropdown",
+     "description": "Auto Numbering Recognition. Registry: numbering auto reco, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Bullet Recognition",
+     "parameter": "AutoBulletRecognition",
+     "type": "Dropdown",
+     "description": "Auto Bullet Recognition. Registry: bullet auto reco, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Font Name",
+     "parameter": "DefaultFontName",
+     "type": "String/Text",
+     "description": "Default Font Name. Text. Registry: defaultfontface. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default Font Size",
+     "parameter": "DefaultFontSize",
+     "type": "String/Text",
+     "description": "Default Font Size. Text. Registry: defaultfontsize. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Auto Keyboard Switching",
+     "parameter": "AutoKeyboardSwitching",
+     "type": "Dropdown",
+     "description": "Auto Keyboard Switching. Registry: autokeyboard, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Include link to source when pasting from the Internet",
+     "parameter": "IncludeLinkToSourceWhenPastingFromTheInternet",
+     "type": "Dropdown",
+     "description": "Include link to source when pasting from the Internet. Registry: pasteincludeurl, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OneNote text prediction",
+     "parameter": "OneNoteTextPrediction",
+     "type": "Dropdown",
+     "description": "OneNote text prediction. Registry: textprediction, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options General 1",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options General 1.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options General 1. Settings: Page tabs appear on the left, Vertical scroll bar appears on left, Show Note Containers, Navigation bar appears on the right, Disable scratch out, Create all new pages with rule lines, Use pen pressure sensitivity, Automatically switch between Pen and Selection Tool, Show Tablet PC Input Panel on OneNote pages, Attach embedded files to the email message as separate files, Allow OneNote e-mail. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "936d5b05535fd98cfaeaccfed289b327c7a3a5c68d7d1bef8a86d959730c143e",
+   "variables": [
+    {
+     "name": "Page tabs appear on the left",
+     "parameter": "PageTabsAppearOnTheLeft",
+     "type": "Dropdown",
+     "description": "Page tabs appear on the left. Registry: pagetabsonleft.",
+     "options": [
+      "0 - Right",
+      "1 - Left",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Vertical scroll bar appears on left",
+     "parameter": "VerticalScrollBarAppearsOnLeft",
+     "type": "Dropdown",
+     "description": "Vertical scroll bar appears on left. Registry: vertscrollbaronleft, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Note Containers",
+     "parameter": "ShowNoteContainers",
+     "type": "Dropdown",
+     "description": "Show Note Containers. Registry: shownotecontainers, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigation bar appears on the right",
+     "parameter": "NavigationBarAppearsOnTheRight",
+     "type": "Dropdown",
+     "description": "Navigation bar appears on the right. Registry: navbaronleft, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable scratch out",
+     "parameter": "DisableScratchOut",
+     "type": "Dropdown",
+     "description": "Disable scratch out. Registry: disablescratchout, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create all new pages with rule lines",
+     "parameter": "CreateAllNewPagesWithRuleLines",
+     "type": "Dropdown",
+     "description": "Create all new pages with rule lines. Registry: userulelines, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use pen pressure sensitivity",
+     "parameter": "UsePenPressureSensitivity",
+     "type": "Dropdown",
+     "description": "Use pen pressure sensitivity. Registry: inkpressure, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically switch between Pen and Selection Tool",
+     "parameter": "AutomaticallySwitchBetweenPenAndSelectionTool",
+     "type": "Dropdown",
+     "description": "Automatically switch between Pen and Selection Tool. Registry: automodeswitch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Tablet PC Input Panel on OneNote pages",
+     "parameter": "ShowTabletPCInputPanelOnOneNotePages",
+     "type": "Dropdown",
+     "description": "Show Tablet PC Input Panel on OneNote pages. Registry: showtabletpcinputpanel, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Attach embedded files to the email message as separate files",
+     "parameter": "AttachEmbeddedFilesToTheEmailMessageAsSeparateFiles",
+     "type": "Dropdown",
+     "description": "Attach embedded files to the email message as separate files. Registry: email embedded files, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow OneNote e mail attachments",
+     "parameter": "AllowOneNoteEMailAttachments",
+     "type": "Dropdown",
+     "description": "Allow OneNote e-mail attachments. Registry: email attachment, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add signature to OneNote email messages",
+     "parameter": "AddSignatureToOneNoteEmailMessages",
+     "type": "Dropdown",
+     "description": "Add signature to OneNote email messages. Registry: emailsignature, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use this signature for OneNote email",
+     "parameter": "UseThisSignatureForOneNoteEmail",
+     "type": "String/Text",
+     "description": "Use this signature for OneNote email. Text. Registry: signature. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copy items when moving them",
+     "parameter": "CopyItemsWhenMovingThem",
+     "type": "Dropdown",
+     "description": "Copy items when moving them. Registry: duplicatenoteflag, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show dimmed tagged notes in the Tags Summary task pane",
+     "parameter": "ShowDimmedTaggedNotesInTheTagsSummaryTaskPane",
+     "type": "Dropdown",
+     "description": "Show dimmed tagged notes in the Tags Summary task pane. Registry: showinactivenoteflag, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options General 2",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options General 2.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options General 2. Settings: Disallows add-ons access to password protected sections, Disable password protected sections, Lock password protected sections as soon as I navigate away from them, Lock password protected sections after user hasn't worked on them for a time, Automatically back up my notebook..., Number of backup copies to keep, Disable Outlook send email to OneNote option, Disable OneNote COM API, Disable. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5488714ee555febb614677574c1eb91ceea2e8dd9acce6ecca7ce993ec7eee81",
+   "variables": [
+    {
+     "name": "Disallows add ons access to password protected sections",
+     "parameter": "DisallowsAddOnsAccessToPasswordProtectedSections",
+     "type": "Dropdown",
+     "description": "Disallows add-ons access to password protected sections. Registry: allowaddinaccesstoencryptedfiles, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable password protected sections",
+     "parameter": "DisablePasswordProtectedSections",
+     "type": "Dropdown",
+     "description": "Disable password protected sections. Registry: passwordprotectiondisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Lock password protected sections as soon as I navigate away from them",
+     "parameter": "LockPasswordProtectedSectionsAsSoonAsINavigateAwayFromThem",
+     "type": "Dropdown",
+     "description": "Lock password protected sections as soon as I navigate away from them. Registry: locksectionsimmediately, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Lock password protected sections after user hasnt worked on them for a time",
+     "parameter": "LockPasswordProtectedSectionsAfterUserHasntWorkedOnThemForATime",
+     "type": "Dropdown",
+     "description": "Lock password protected sections after user hasn't worked on them for a time - Check to lock sections. Registry: lockidlesections.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Lock password protected sections after user hasnt worked on them for a time 2",
+     "parameter": "LockPasswordProtectedSectionsAfterUserHasntWorkedOnThemForATime2",
+     "type": "Dropdown",
+     "description": "Lock password protected sections after user hasn't worked on them for a time - Time interval (minutes) to lock password protected sections. Registry: passwordtimeout.",
+     "options": [
+      "1",
+      "5",
+      "10",
+      "15",
+      "30",
+      "60",
+      "120",
+      "240",
+      "480",
+      "720",
+      "1440",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically back up my notebook Check to enable automatic backup",
+     "parameter": "AutomaticallyBackUpMyNotebookCheckToEnableAutomaticBackup",
+     "type": "Dropdown",
+     "description": "Automatically back up my notebook... - Check to enable automatic backup. Registry: backupenableautobackup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically back up my notebook Automatically back up at this interval min",
+     "parameter": "AutomaticallyBackUpMyNotebookAutomaticallyBackUpAtThisIntervalMin",
+     "type": "Dropdown",
+     "description": "Automatically back up my notebook... - Automatically back up at this interval (min). Registry: backupruneveryxminutes.",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "10",
+      "15",
+      "30",
+      "60",
+      "120",
+      "180",
+      "240",
+      "300",
+      "360",
+      "480",
+      "720",
+      "960",
+      "1440",
+      "2880",
+      "4320",
+      "5760",
+      "7200",
+      "8640",
+      "10080",
+      "20160",
+      "30240",
+      "40320",
+      "50400",
+      "60480",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of backup copies to keep",
+     "parameter": "NumberOfBackupCopiesToKeep",
+     "type": "String/Text",
+     "description": "Number of backup copies to keep. Whole number from 0 to 1000. Registry: backupnumberofbackupstokeep. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable Outlook send email to OneNote option",
+     "parameter": "DisableOutlookSendEmailToOneNoteOption",
+     "type": "Dropdown",
+     "description": "Disable Outlook send email to OneNote option. Registry: disablesendemailtoonenote, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable OneNote COM API",
+     "parameter": "DisableOneNoteCOMAPI",
+     "type": "Dropdown",
+     "description": "Disable OneNote COM API. Registry: disablecomapi, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable installed OneNote Add ins",
+     "parameter": "DisableInstalledOneNoteAddIns",
+     "type": "Dropdown",
+     "description": "Disable installed OneNote Add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "OneNote Spelling Options",
+     "parameter": "OneNoteSpellingOptions",
+     "type": "Dropdown",
+     "description": "OneNote Spelling Options. Registry: onenotespellingoptions.",
+     "options": [
+      "0 - no spell checking",
+      "1 - check spelling as you type",
+      "2 - hide spelling errors",
+      "3 - check spelling but hide errors",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Other",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Other.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Other. Settings: Set UNC interval to poll for changes on file servers, Turn off OneNote auto-linked note taking, Disable OCR, Embedded Files Blocked Extensions, Load a notebook on first boot, Disable embedded files, Disable OneNote screen clipping notifications, Disable OneNote Screen Clippings, Number of days before warning that server is inaccessible, SharePoint sync interval for notebooks stored on. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "71334d68bc6ce8761cb212399ab78cb4ac96cac795b886d78ee5745689344f4b",
+   "variables": [
+    {
+     "name": "Set UNC interval to poll for changes on file servers",
+     "parameter": "SetUNCIntervalToPollForChangesOnFileServers",
+     "type": "String/Text",
+     "description": "Set UNC interval to poll for changes on file servers. Whole number from 1 to 3600. Registry: folderpollinterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Turn off OneNote auto linked note taking",
+     "parameter": "TurnOffOneNoteAutoLinkedNoteTaking",
+     "type": "Dropdown",
+     "description": "Turn off OneNote auto-linked note taking. Registry: autolink, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable OCR",
+     "parameter": "DisableOCR",
+     "type": "Dropdown",
+     "description": "Disable OCR. Registry: disableocr, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Embedded Files Blocked Extensions",
+     "parameter": "EmbeddedFilesBlockedExtensions",
+     "type": "String/Text",
+     "description": "Embedded Files Blocked Extensions. Text. Registry: blockedextensions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Load a notebook on first boot",
+     "parameter": "LoadANotebookOnFirstBoot",
+     "type": "String/Text",
+     "description": "Load a notebook on first boot. Text. Registry: addnotebooks. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable embedded files",
+     "parameter": "DisableEmbeddedFiles",
+     "type": "Dropdown",
+     "description": "Disable embedded files. Registry: disableembeddedfiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable OneNote screen clipping notifications",
+     "parameter": "DisableOneNoteScreenClippingNotifications",
+     "type": "Dropdown",
+     "description": "Disable OneNote screen clipping notifications. Registry: disablescreenclippingballoon, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable OneNote Screen Clippings",
+     "parameter": "DisableOneNoteScreenClippings",
+     "type": "Dropdown",
+     "description": "Disable OneNote Screen Clippings. Registry: disablescreenclippings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of days before warning that server is inaccessible",
+     "parameter": "NumberOfDaysBeforeWarningThatServerIsInaccessible",
+     "type": "String/Text",
+     "description": "Number of days before warning that server is inaccessible. Whole number from 0 to 30. Registry: inaccessibleserverdaysbeforewarn. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "SharePoint sync interval for notebooks stored on SharePoint",
+     "parameter": "SharePointSyncIntervalForNotebooksStoredOnSharePoint",
+     "type": "String/Text",
+     "description": "SharePoint sync interval for notebooks stored on SharePoint. Whole number from 10 to 604800. Registry: sharepointsyncinterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Multiplier for background sync interval for notebooks stored on SharePoint",
+     "parameter": "MultiplierForBackgroundSyncIntervalForNotebooksStoredOnSharePoint",
+     "type": "String/Text",
+     "description": "Multiplier for background sync interval for notebooks stored on SharePoint. Whole number from 1 to 10. Registry: sharepointbackgroundsyncintervalmultiplier. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Multiplier for foreground sync interval for the currently viewed section",
+     "parameter": "MultiplierForForegroundSyncIntervalForTheCurrentlyViewedSection",
+     "type": "String/Text",
+     "description": "Multiplier for foreground sync interval for the currently viewed section stored on SharePoint. Whole number from 1 to 10. Registry: sharepointlivesyncintervalmultiplier. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Multiplier for Presence sync interval for notebooks stored on SharePoint",
+     "parameter": "MultiplierForPresenceSyncIntervalForNotebooksStoredOnSharePoint",
+     "type": "String/Text",
+     "description": "Multiplier for Presence sync interval for notebooks stored on SharePoint. Whole number from 1 to 10. Registry: sharepointpresenceintervalmultiplier. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default unit of measurement used in OneNote",
+     "parameter": "DefaultUnitOfMeasurementUsedInOneNote",
+     "type": "Dropdown",
+     "description": "Default unit of measurement used in OneNote. Registry: measurementunit.",
+     "options": [
+      "0 - Inch",
+      "1 - Centimeter",
+      "2 - Millimeter",
+      "3 - Point",
+      "4 - Pica",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add OneNote icon to notification area",
+     "parameter": "AddOneNoteIconToNotificationArea",
+     "type": "Dropdown",
+     "description": "Add OneNote icon to notification area. Registry: runsystemtrayapp, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Notebook Presence",
+     "parameter": "NotebookPresence",
+     "type": "Dropdown",
+     "description": "Notebook Presence. Registry: disablepresence, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Embedded File Size Limit",
+     "parameter": "EmbeddedFileSizeLimit",
+     "type": "String/Text",
+     "description": "Embedded File Size Limit. Whole number from 10485760 to 2147483648. Registry: insertedfilesdisallowembeddingsizethreshold. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Turn off support diagnostics in OneNote",
+     "parameter": "TurnOffSupportDiagnosticsInOneNote",
+     "type": "Dropdown",
+     "description": "Turn off support diagnostics in OneNote. Registry: disablesupportdiagnostics, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable the new Sticky Notes experience",
+     "parameter": "DisableTheNewStickyNotesExperience",
+     "type": "Dropdown",
+     "description": "Disable the new Sticky Notes experience. Registry: ismemorywindowdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Save",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Save.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Save. Settings: Notebook Root, Location of unfiled notes section, Location of Backup Folder, Percentage of unused disk space to allow in sections, Enable ability to optimize OneNote files. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "aba262a247b83853358c2085f08113f54a0904b97ef82850fc22df8c99eb067c",
+   "variables": [
+    {
+     "name": "Notebook Root",
+     "parameter": "NotebookRoot",
+     "type": "String/Text",
+     "description": "Notebook Root. Text. Registry: notebook root. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Location of unfiled notes section",
+     "parameter": "LocationOfUnfiledNotesSection",
+     "type": "String/Text",
+     "description": "Location of unfiled notes section. Text. Registry: unfilednotessection. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Location of Backup Folder",
+     "parameter": "LocationOfBackupFolder",
+     "type": "String/Text",
+     "description": "Location of Backup Folder. Text. Registry: backupfolderpath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Percentage of unused disk space to allow in sections",
+     "parameter": "PercentageOfUnusedDiskSpaceToAllowInSections",
+     "type": "String/Text",
+     "description": "Percentage of unused disk space to allow in sections. Whole number from 0 to 100. Registry: percentfreespacebeforeoptimize. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable ability to optimize OneNote files Check to enable ability to optimize",
+     "parameter": "EnableAbilityToOptimizeOneNoteFilesCheckToEnableAbilityToOptimize",
+     "type": "Dropdown",
+     "description": "Enable ability to optimize OneNote files... - Check to enable ability to optimize OneNote files. Registry: enableoptimizesections.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable ability to optimize OneNote files Optimize OneNote files at this",
+     "parameter": "EnableAbilityToOptimizeOneNoteFilesOptimizeOneNoteFilesAtThis",
+     "type": "String/Text",
+     "description": "Enable ability to optimize OneNote files... - Optimize OneNote files at this interval (min). Whole number from 0 to 32767. Registry: optimizesectionsintervalminutes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Security",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Security.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Security. Settings: Set CNG cipher algorithm, Configure CNG cipher chaining mode, Set CNG cipher key length, Specify encryption compatibility, Set parameters for CNG context, Specify CNG hash algorithm, Set CNG password spin count, Specify CNG random number generator algorithm, Specify CNG salt length. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cbe9f4e15ae67c780c582da256219822ce62864114f30d3152459517b2ca30e3",
+   "variables": [
+    {
+     "name": "Set CNG cipher algorithm",
+     "parameter": "SetCNGCipherAlgorithm",
+     "type": "String/Text",
+     "description": "Set CNG cipher algorithm. Text. Registry: cipheralgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure CNG cipher chaining mode",
+     "parameter": "ConfigureCNGCipherChainingMode",
+     "type": "Dropdown",
+     "description": "Configure CNG cipher chaining mode. Registry: cipherchaining.",
+     "options": [
+      "ChainingModeCBC - Cipher Block Chaining (CBC)",
+      "ChainingModeCFB - Cipher Feedback (CFB)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG cipher key length",
+     "parameter": "SetCNGCipherKeyLength",
+     "type": "String/Text",
+     "description": "Set CNG cipher key length. Whole number from 0 to 1000000. Registry: cipherkeybits. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify encryption compatibility",
+     "parameter": "SpecifyEncryptionCompatibility",
+     "type": "Dropdown",
+     "description": "Specify encryption compatibility. Registry: compatmode.",
+     "options": [
+      "0 - Use legacy format",
+      "1 - Use next generation format",
+      "2 - All files save with next generation format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set parameters for CNG context",
+     "parameter": "SetParametersForCNGContext",
+     "type": "String/Text",
+     "description": "Set parameters for CNG context. Text. Registry: context. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG hash algorithm",
+     "parameter": "SpecifyCNGHashAlgorithm",
+     "type": "Dropdown",
+     "description": "Specify CNG hash algorithm. Registry: hashalgorithm.",
+     "options": [
+      "SHA1",
+      "SHA256",
+      "SHA384",
+      "SHA512",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set CNG password spin count",
+     "parameter": "SetCNGPasswordSpinCount",
+     "type": "String/Text",
+     "description": "Set CNG password spin count. Whole number from 0 to 10000000. Registry: passwordspincount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG random number generator algorithm",
+     "parameter": "SpecifyCNGRandomNumberGeneratorAlgorithm",
+     "type": "String/Text",
+     "description": "Specify CNG random number generator algorithm. Text. Registry: rngalgorithm. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Specify CNG salt length",
+     "parameter": "SpecifyCNGSaltLength",
+     "type": "String/Text",
+     "description": "Specify CNG salt length. Whole number from 0 to 5000. Registry: saltbytes. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - OneNote - OneNote Options Versions and Recyle Bin",
+   "file": "scripts/MS OneNote/Windows - User - OneNote - OneNote Options Versions and Recyle Bin.ps1",
+   "scope": "User",
+   "app": "OneNote",
+   "description": "Sets OneNote policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: OneNote Options Versions and Recyle Bin. Settings: Turn off Versions and Notebook Recycle Bin in shared notebooks, Do not prune versions over time, Days all Version History items are \"safe\" from pruning, Days of hourly versions not to prune after Days Back, Maximum number of once-per-day version history items kept, Days back to keep in version history, Days back to keep items in recycle bin. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3c0ca6ec9469f96c985ed113be40ae71c978ee6534e3233d9e2e80d180fb4a83",
+   "variables": [
+    {
+     "name": "Turn off Versions and Notebook Recycle Bin in shared notebooks",
+     "parameter": "TurnOffVersionsAndNotebookRecycleBinInSharedNotebooks",
+     "type": "Dropdown",
+     "description": "Turn off Versions and Notebook Recycle Bin in shared notebooks. Registry: enablehistory, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not prune versions over time",
+     "parameter": "DoNotPruneVersionsOverTime",
+     "type": "Dropdown",
+     "description": "Do not prune versions over time. Registry: pruneversionsovertime, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Days all Version History items are safe from pruning",
+     "parameter": "DaysAllVersionHistoryItemsAreSafeFromPruning",
+     "type": "String/Text",
+     "description": "Days all Version History items are \"safe\" from pruning. Whole number from 0 to 365. Registry: daysofallversions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Days of hourly versions not to prune after Days Back",
+     "parameter": "DaysOfHourlyVersionsNotToPruneAfterDaysBack",
+     "type": "String/Text",
+     "description": "Days of hourly versions not to prune after Days Back. Whole number from 0 to 365. Registry: daysofhourlyversions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Maximum number of once per day version history items kept",
+     "parameter": "MaximumNumberOfOncePerDayVersionHistoryItemsKept",
+     "type": "String/Text",
+     "description": "Maximum number of once-per-day version history items kept. Whole number from 0 to 365. Registry: maxuniquedayversions. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Days back to keep in version history",
+     "parameter": "DaysBackToKeepInVersionHistory",
+     "type": "String/Text",
+     "description": "Days back to keep in version history. Whole number from 0 to 365. Registry: deleteallversionsafter. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Days back to keep items in recycle bin",
+     "parameter": "DaysBackToKeepItemsInRecycleBin",
+     "type": "String/Text",
+     "description": "Days back to keep items in recycle bin. Whole number from 0 to 365. Registry: daystokeeprecycleditems. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

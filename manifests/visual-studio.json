@@ -1,0 +1,427 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Visual Studio",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Visual Studio - Copilot Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Copilot Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Copilot Settings. Settings: Disable Copilot, Disable Copilot for Individual, Disable Agent Mode, Disable Model Context Protocol (MCP), Disable Bring Your Own Key (No Auth). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e6942820e894397e5b217a498d913ea211c348a18d554b99aebb009fa389d6cf",
+   "variables": [
+    {
+     "name": "Disable Copilot",
+     "parameter": "DisableCopilot",
+     "type": "Dropdown",
+     "description": "Disable Copilot. Registry: DisableCopilot, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Copilot for Individual",
+     "parameter": "DisableCopilotForIndividual",
+     "type": "Dropdown",
+     "description": "Disable Copilot for Individual. Registry: DisableCopilotForIndividuals, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Agent Mode",
+     "parameter": "DisableAgentMode",
+     "type": "Dropdown",
+     "description": "Disable Agent Mode. Registry: DisableAgentMode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Model Context Protocol MCP",
+     "parameter": "DisableModelContextProtocolMCP",
+     "type": "Dropdown",
+     "description": "Disable Model Context Protocol (MCP). Registry: DisableMCP, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Bring Your Own Key No Auth",
+     "parameter": "DisableBringYourOwnKeyNoAuth",
+     "type": "Dropdown",
+     "description": "Disable Bring Your Own Key (No Auth). Registry: DisableBringYourOwnKeyNoAuth, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Visual Studio - Dev Tunnel Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Dev Tunnel Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Dev Tunnel Settings. Settings: Disable dev tunnels in Visual Studio. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "28ac827ba785a8d4005b39b4bf07bff3ba39e57a4229c01976383738445fc7a2",
+   "variables": [
+    {
+     "name": "Disable dev tunnels in Visual Studio",
+     "parameter": "DisableDevTunnelsInVisualStudio",
+     "type": "Dropdown",
+     "description": "Disable dev tunnels in Visual Studio. Registry: DisableDevTunnelsInVisualStudio, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Visual Studio - Feedback Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Feedback Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Feedback Settings. Settings: Disable the send-a-smile feature, Disables send-a-smile's screenshot capability, Disables feedback mechanisms in the IDE and installer, Disables external survey links throughout the IDE and installer. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b68ce752750342940e9156639e76b695066145db914c2b3e907a4c09579efddf",
+   "variables": [
+    {
+     "name": "Disable the send a smile feature",
+     "parameter": "DisableTheSendASmileFeature",
+     "type": "Dropdown",
+     "description": "Disable the send-a-smile feature. Registry: DisableFeedbackDialog, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disables send a smiles screenshot capability",
+     "parameter": "DisablesSendASmilesScreenshotCapability",
+     "type": "Dropdown",
+     "description": "Disables send-a-smile's screenshot capability. Registry: DisableScreenshotCapture, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disables feedback mechanisms in the IDE and installer",
+     "parameter": "DisablesFeedbackMechanismsInTheIDEAndInstaller",
+     "type": "Dropdown",
+     "description": "Disables feedback mechanisms in the IDE and installer. Registry: ProductFeedbackDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disables external survey links throughout the IDE and installer",
+     "parameter": "DisablesExternalSurveyLinksThroughoutTheIDEAndInstaller",
+     "type": "Dropdown",
+     "description": "Disables external survey links throughout the IDE and installer. Registry: SurveysDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Visual Studio - Install and Update Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Install and Update Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Install and Update Settings. Settings: Remove out-of-support components during updates, Package manifest and payload cache path, Disable downloading updates automatically, Shared installation path, Keep package payloads after installation, Enable administrator updates, Opt out of administrator updates, Display administrator update notifications, Custom path to the update configuration file, Disable the ability to rollback or undo a. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "808f3dbca46014d4f61fca7b39c84f87ac0c836a4e2c3bb993e1a235347602a4",
+   "variables": [
+    {
+     "name": "Remove out of support components during updates",
+     "parameter": "RemoveOutOfSupportComponentsDuringUpdates",
+     "type": "Dropdown",
+     "description": "Remove out-of-support components during updates. Registry: RemoveOos, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Package manifest and payload cache path",
+     "parameter": "PackageManifestAndPayloadCachePath",
+     "type": "String/Text",
+     "description": "Package manifest and payload cache path. Text. Registry: CachePath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable downloading updates automatically",
+     "parameter": "DisableDownloadingUpdatesAutomatically",
+     "type": "Dropdown",
+     "description": "Disable downloading updates automatically. Registry: BackgroundDownloadDisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Shared installation path",
+     "parameter": "SharedInstallationPath",
+     "type": "String/Text",
+     "description": "Shared installation path. Text. Registry: SharedInstallationPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Keep package payloads after installation",
+     "parameter": "KeepPackagePayloadsAfterInstallation",
+     "type": "Dropdown",
+     "description": "Keep package payloads after installation. Registry: KeepDownloadedPayloads, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable administrator updates",
+     "parameter": "EnableAdministratorUpdates",
+     "type": "Dropdown",
+     "description": "Enable administrator updates. Registry: AdministratorUpdatesEnabled.",
+     "options": [
+      "1 - WSUS/SCCM",
+      "2 - WSUS/SCCM and Microsoft Updates/Intune",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Opt out of administrator updates",
+     "parameter": "OptOutOfAdministratorUpdates",
+     "type": "Dropdown",
+     "description": "Opt out of administrator updates. Registry: AdministratorUpdatesOptOut, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display administrator update notifications",
+     "parameter": "DisplayAdministratorUpdateNotifications",
+     "type": "Dropdown",
+     "description": "Display administrator update notifications. Registry: AdministratorUpdatesNotifications, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Custom path to the update configuration file",
+     "parameter": "CustomPathToTheUpdateConfigurationFile",
+     "type": "String/Text",
+     "description": "Custom path to the update configuration file. Text. Registry: UpdateConfigurationFile. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the ability to rollback or undo a Visual Studio update",
+     "parameter": "DisableTheAbilityToRollbackOrUndoAVisualStudioUpdate",
+     "type": "Dropdown",
+     "description": "Disable the ability to rollback or undo a Visual Studio update. Registry: DisableRollback, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide the Available tab shown in the Visual Studio Installer",
+     "parameter": "HideTheAvailableTabShownInTheVisualStudioInstaller",
+     "type": "Dropdown",
+     "description": "Hide the Available tab shown in the Visual Studio Installer. Registry: HideAvailableTab, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow standard users to execute installer operations",
+     "parameter": "AllowStandardUsersToExecuteInstallerOperations",
+     "type": "Dropdown",
+     "description": "Allow standard users to execute installer operations. Registry: AllowStandardUserControl.",
+     "options": [
+      "1 - Enabled for Update and Rollback",
+      "2 - Enabled for all installer operations",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable update notifications in Visual Studio",
+     "parameter": "DisableUpdateNotificationsInVisualStudio",
+     "type": "Dropdown",
+     "description": "Disable update notifications in Visual Studio. Registry: UpdateNotificationsOptOut, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Control what products are available to install on the Visual Studio Installers",
+     "parameter": "ControlWhatProductsAreAvailableToInstallOnTheVisualStudioInstallers",
+     "type": "String/Text",
+     "description": "Control what products are available to install on the Visual Studio Installer's Available tab. Text. Registry: AvailableTabProducts. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the dialog in the IDE that prompts users to stay on the latest version",
+     "parameter": "DisableTheDialogInTheIDEThatPromptsUsersToStayOnTheLatestVersion",
+     "type": "Dropdown",
+     "description": "Disable the dialog in the IDE that prompts users to stay on the latest version of Visual Studio. Registry: DisableMigrationDialog, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Visual Studio - Live Share Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Live Share Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Live Share Settings. Settings: Allow only company domain accounts, Require direct connection, Disable anonymous guests, Require guest approval, Disable shared server, Disable shared read write terminal, Disable Chat. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "fd4b505cccb82f3adce1c475f062dd8ac9676c25ff4ac63a09b87cfd2c0ef19b",
+   "variables": [
+    {
+     "name": "Allow only company domain accounts",
+     "parameter": "AllowOnlyCompanyDomainAccounts",
+     "type": "String/Text",
+     "description": "Allow only company domain accounts. Text. Registry: DomainName. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Require direct connection",
+     "parameter": "RequireDirectConnection",
+     "type": "Dropdown",
+     "description": "Require direct connection. Registry: DirectConnectionMode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable anonymous guests",
+     "parameter": "DisableAnonymousGuests",
+     "type": "Dropdown",
+     "description": "Disable anonymous guests. Registry: AnonymousGuest, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require guest approval",
+     "parameter": "RequireGuestApproval",
+     "type": "Dropdown",
+     "description": "Require guest approval. Registry: GuestApprovalRequired, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shared server",
+     "parameter": "DisableSharedServer",
+     "type": "Dropdown",
+     "description": "Disable shared server. Registry: DisableSharedServer, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable shared read write terminal",
+     "parameter": "DisableSharedReadWriteTerminal",
+     "type": "Dropdown",
+     "description": "Disable shared read write terminal. Registry: DisableReadWriteTerminal, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Chat",
+     "parameter": "DisableChat",
+     "type": "Dropdown",
+     "description": "Disable Chat. Registry: DisableChat, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Visual Studio - Privacy Settings",
+   "file": "scripts/Visual Studio/Windows - Computer - Visual Studio - Privacy Settings.ps1",
+   "scope": "Computer",
+   "app": "Visual Studio",
+   "description": "Sets Visual Studio policies for the computer. Topic: Privacy Settings. Settings: Enable the Visual Studio Customer Experience Improvement Program, Disable IntelliCode custom model training. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e836394e474a1e1fd23a4693f055105271531de2371660e2f25fe30a6c698371",
+   "variables": [
+    {
+     "name": "Enable the Visual Studio Customer Experience Improvement Program",
+     "parameter": "EnableTheVisualStudioCustomerExperienceImprovementProgram",
+     "type": "Dropdown",
+     "description": "Enable the Visual Studio Customer Experience Improvement Program. Registry: OptIn, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable IntelliCode custom model training",
+     "parameter": "DisableIntelliCodeCustomModelTraining",
+     "type": "Dropdown",
+     "description": "Disable IntelliCode custom model training. Registry: DisableRemoteAnalysis, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

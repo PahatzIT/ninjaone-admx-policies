@@ -1,0 +1,3681 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Citrix",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Citrix Workspace - App Protection",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - App Protection.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: App Protection. Settings: Anti-DLL Injection, Anti-DLL Module Allow List, USB Filter Driver Exclusion List, Block DoubleHop Launch, Screen Capture Notification. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "272e61ec08f56b48a06e36ca5eae144aa6b1336a8dfbf18c659e8d9188680ad7",
+   "variables": [
+    {
+     "name": "Anti DLL Injection Citrix Auth Manager",
+     "parameter": "AntiDLLInjectionCitrixAuthManager",
+     "type": "Dropdown",
+     "description": "Anti-DLL Injection - Citrix Auth Manager. Registry: EnableAntiDLLInjectionCitrixAuthManager.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Anti DLL Injection Citrix Workspace app UI",
+     "parameter": "AntiDLLInjectionCitrixWorkspaceAppUI",
+     "type": "Dropdown",
+     "description": "Anti-DLL Injection - Citrix Workspace app UI. Registry: EnableAntiDLLInjectionCitrixWorkspaceappUI.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Anti DLL Injection Citrix Virtual Apps and Desktops",
+     "parameter": "AntiDLLInjectionCitrixVirtualAppsAndDesktops",
+     "type": "Dropdown",
+     "description": "Anti-DLL Injection - Citrix Virtual Apps and Desktops. Registry: EnableAntiDLLInjectionCVAD.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Anti DLL Module Allow List",
+     "parameter": "AntiDLLModuleAllowList",
+     "type": "String/Text",
+     "description": "Anti-DLL Module Allow List. List, separate entries with a comma. Registry: AntiDLLInjectionModuleAllowList. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "USB Filter Driver Exclusion List",
+     "parameter": "USBFilterDriverExclusionList",
+     "type": "String/Text",
+     "description": "USB Filter Driver Exclusion List. List, separate entries with a comma. Registry: USBFilterDriverExclusionList. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Block DoubleHop Launch",
+     "parameter": "BlockDoubleHopLaunch",
+     "type": "Dropdown",
+     "description": "Block DoubleHop Launch. Registry: BlockDoubleHopLaunch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Screen Capture Notification",
+     "parameter": "ScreenCaptureNotification",
+     "type": "Dropdown",
+     "description": "Screen Capture Notification. Registry: disableScreenCaptureNotification, Enable = false, Disable = true.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Citrix Workspace Updates",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Citrix Workspace Updates.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Citrix Workspace Updates. Settings: Citrix Workspace Updates, Set the Delay in Checking for Update, Automatic update timeframe, Workspace app version. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b46c805693676b10ed152884835fc7f4fe7f0122a453a0bca763db79b65c5db6",
+   "variables": [
+    {
+     "name": "Citrix Workspace Updates",
+     "parameter": "CitrixWorkspaceUpdates",
+     "type": "Dropdown",
+     "description": "Citrix Workspace Updates. Registry: Banned, Enable = removed, Disable = True.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Citrix Workspace Updates Enable Citrix Workspace Update Policy",
+     "parameter": "CitrixWorkspaceUpdatesEnableCitrixWorkspaceUpdatePolicy",
+     "type": "Dropdown",
+     "description": "Citrix Workspace Updates - Enable Citrix Workspace Update Policy. Registry: Enable.",
+     "options": [
+      "True - Auto",
+      "False - Manual",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Citrix Workspace Updates LTSR ONLY",
+     "parameter": "CitrixWorkspaceUpdatesLTSRONLY",
+     "type": "Dropdown",
+     "description": "Citrix Workspace Updates - LTSR ONLY. Registry: LTSROnly.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Citrix Workspace Updates Migrate 32 bit application to a native 64 bit version",
+     "parameter": "CitrixWorkspaceUpdatesMigrate32BitApplicationToANative64BitVersion",
+     "type": "Dropdown",
+     "description": "Citrix Workspace Updates - Migrate 32-bit application to a native 64-bit version on 64-bit operating systems. Registry: MigrateCWAArchitecture.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set the Delay in Checking for Update",
+     "parameter": "SetTheDelayInCheckingForUpdate",
+     "type": "Dropdown",
+     "description": "Set the Delay in Checking for Update. Registry: BucketId.",
+     "options": [
+      "0 - Fast",
+      "4 - Medium",
+      "9 - Slow",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatic update timeframe Start Time",
+     "parameter": "AutomaticUpdateTimeframeStartTime",
+     "type": "String/Text",
+     "description": "Automatic update timeframe - Start Time. Text. Registry: startTime. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Automatic update timeframe End Time",
+     "parameter": "AutomaticUpdateTimeframeEndTime",
+     "type": "String/Text",
+     "description": "Automatic update timeframe - End Time. Text. Registry: endTime. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Automatic update timeframe Defer Count",
+     "parameter": "AutomaticUpdateTimeframeDeferCount",
+     "type": "String/Text",
+     "description": "Automatic update timeframe - Defer Count. Text. Registry: deferCount. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Workspace app version Workspace App Version",
+     "parameter": "WorkspaceAppVersionWorkspaceAppVersion",
+     "type": "String/Text",
+     "description": "Workspace app version - Workspace App Version. Text. Registry: versionControl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Workspace app version Upgrade To Latest Version",
+     "parameter": "WorkspaceAppVersionUpgradeToLatestVersion",
+     "type": "Dropdown",
+     "description": "Workspace app version - Upgrade To Latest Version. Registry: UpgradeToLatest.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Workspace app version Preferred Start Date",
+     "parameter": "WorkspaceAppVersionPreferredStartDate",
+     "type": "String/Text",
+     "description": "Workspace app version - Preferred Start Date. Text. Registry: startDate. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Workspace app version Preferred Delivery Period",
+     "parameter": "WorkspaceAppVersionPreferredDeliveryPeriod",
+     "type": "String/Text",
+     "description": "Workspace app version - Preferred Delivery Period. Whole number from 0 to 30. Registry: deliveryPeriod. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Client Engine",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Client Engine.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Client Engine. Settings: ICA File Settings, Desktop Viewer Toolbar Options, Enable Engine Error Messages, Do not allow desktop launch when InitialProgram setting is missing or empty in ICA file, Secure ICA file session launch, In-Session Reconnect Feature. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b3b686243ce787d4547ddf784b8174e6aad00b63aa985acb9e7c570b3b012328",
+   "variables": [
+    {
+     "name": "ICA File Settings",
+     "parameter": "ICAFileSettings",
+     "type": "Dropdown",
+     "description": "ICA File Settings. Registry: RemoveICAFile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options USB Devices",
+     "parameter": "DesktopViewerToolbarOptionsUSBDevices",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - USB Devices. Registry: Usb.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Connection Strength Indicator",
+     "parameter": "DesktopViewerToolbarOptionsConnectionStrengthIndicator",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Connection Strength Indicator. Registry: Connection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Ctrl Alt Del Lock",
+     "parameter": "DesktopViewerToolbarOptionsCtrlAltDelLock",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Ctrl+Alt+Del (Lock). Registry: Lock.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Disconnect",
+     "parameter": "DesktopViewerToolbarOptionsDisconnect",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Disconnect. Registry: Disconnect.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Fullscreen",
+     "parameter": "DesktopViewerToolbarOptionsFullscreen",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Fullscreen. Registry: Fullscreen.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Multi Monitor",
+     "parameter": "DesktopViewerToolbarOptionsMultiMonitor",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Multi-Monitor. Registry: MultiMonitor.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Desktop Viewer Toolbar Options Preferences",
+     "parameter": "DesktopViewerToolbarOptionsPreferences",
+     "type": "Dropdown",
+     "description": "Desktop Viewer Toolbar Options - Preferences. Registry: Preferences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Engine Error Messages",
+     "parameter": "EnableEngineErrorMessages",
+     "type": "Dropdown",
+     "description": "Enable Engine Error Messages. Registry: Enable_EngineErrMsg, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do not allow desktop launch when InitialProgram setting is missing or empty in",
+     "parameter": "DoNotAllowDesktopLaunchWhenInitialProgramSettingIsMissingOrEmptyIn",
+     "type": "Dropdown",
+     "description": "Do not allow desktop launch when InitialProgram setting is missing or empty in ICA file. Registry: EmptyInitialProgramLaunchRestrictionEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Secure ICA file session launch",
+     "parameter": "SecureICAFileSessionLaunch",
+     "type": "Dropdown",
+     "description": "Secure ICA file session launch. Registry: BlockDirectICAFileLaunches, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "In Session Reconnect Feature",
+     "parameter": "InSessionReconnectFeature",
+     "type": "Dropdown",
+     "description": "In-Session Reconnect Feature. Registry: InSessionReconnectEnabled, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - General 1",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - General 1.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: General 1. Settings: Persistent ICA, Allow client connections, Host to client redirection settings, Log off user on session disconnect, NetScaler Gateway URL/StoreFront Accounts List, Trusted Store Accounts List, High DPI, Multi-Stream ICA, Enable CEIP, CEIP Configuration. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8ecb5910accf05dafcd139e7e468dc20d2ef95cb9d1c1d12cffa34d3661bce24",
+   "variables": [
+    {
+     "name": "Persistent ICA",
+     "parameter": "PersistentICA",
+     "type": "Dropdown",
+     "description": "Persistent ICA. Registry: Enabled, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Persistent ICA Configured AppName",
+     "parameter": "PersistentICAConfiguredAppName",
+     "type": "String/Text",
+     "description": "Persistent ICA - Configured AppName. Text. Registry: ConfiguredApp. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Persistent ICA Max Launch Retries",
+     "parameter": "PersistentICAMaxLaunchRetries",
+     "type": "String/Text",
+     "description": "Persistent ICA - Max Launch Retries. Whole number from 1 to 10. Registry: MaxRetries. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allow client connections Enable client",
+     "parameter": "AllowClientConnectionsEnableClient",
+     "type": "Dropdown",
+     "description": "Allow client connections - Enable client. Registry: AllowConnection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow client connections Minimum client version",
+     "parameter": "AllowClientConnectionsMinimumClientVersion",
+     "type": "String/Text",
+     "description": "Allow client connections - Minimum client version. Whole number from 10000 to 100000. Registry: Version Minimum. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Host to client redirection settings",
+     "parameter": "HostToClientRedirectionSettings",
+     "type": "String/Text",
+     "description": "Host to client redirection settings. Text. Registry: ExtraURLProtocols. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log off user on session disconnect",
+     "parameter": "LogOffUserOnSessionDisconnect",
+     "type": "Dropdown",
+     "description": "Log off user on session disconnect. Registry: SignOutFromCWAOnSessionDisconnect, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "NetScaler Gateway URL StoreFront Accounts List",
+     "parameter": "NetScalerGatewayURLStoreFrontAccountsList",
+     "type": "String/Text",
+     "description": "NetScaler Gateway URL/StoreFront Accounts List. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Store Accounts List",
+     "parameter": "TrustedStoreAccountsList",
+     "type": "String/Text",
+     "description": "Trusted Store Accounts List. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "High DPI",
+     "parameter": "HighDPI",
+     "type": "Dropdown",
+     "description": "High DPI. Registry: Enable_DPI.",
+     "options": [
+      "1 - Yes",
+      "0 - No, use the native resolution",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Multi Stream ICA",
+     "parameter": "MultiStreamICA",
+     "type": "Dropdown",
+     "description": "Multi-Stream ICA. Registry: MSIEnabled, Enable = True, Disable = False.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable CEIP",
+     "parameter": "EnableCEIP",
+     "type": "Dropdown",
+     "description": "Enable CEIP. Registry: Enable_CEIP, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "CEIP Configuration CEIP Server URL",
+     "parameter": "CEIPConfigurationCEIPServerURL",
+     "type": "String/Text",
+     "description": "CEIP Configuration - CEIP Server URL. Text. Registry: CEIP_ServerURL. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "CEIP Configuration CEIP Upload class",
+     "parameter": "CEIPConfigurationCEIPUploadClass",
+     "type": "String/Text",
+     "description": "CEIP Configuration - CEIP Upload class. Text. Registry: CEIP_UploadClass. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "CEIP Configuration Initialize CEIP Upload frequency in weeks",
+     "parameter": "CEIPConfigurationInitializeCEIPUploadFrequencyInWeeks",
+     "type": "String/Text",
+     "description": "CEIP Configuration - Initialize CEIP Upload frequency in weeks. Whole number from 1 to 7. Registry: CEIP_UploadFrequencyInWeeks. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "CEIP Configuration Allow insecure URL http instead of https",
+     "parameter": "CEIPConfigurationAllowInsecureURLHttpInsteadOfHttps",
+     "type": "Dropdown",
+     "description": "CEIP Configuration - Allow insecure URL (http instead of https). Registry: AllowUnSecureURL.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - General 2",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - General 2.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: General 2. Settings: Always-On Tracing, Disable sending data to 3rd party, Manage FastConnectAPI Support, Cache, Manage Global App Config Service, GACS Discovery Region, Enable Citrix Enterprise Browser shortcut. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5ac5443c6d2ac8e80f0c745f9b0fc798ddce19ecf83a80c951a4ffe371d7503a",
+   "variables": [
+    {
+     "name": "Always On Tracing",
+     "parameter": "AlwaysOnTracing",
+     "type": "Dropdown",
+     "description": "Always-On Tracing. Registry: EnableTracing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable sending data to 3rd party",
+     "parameter": "DisableSendingDataTo3rdParty",
+     "type": "Dropdown",
+     "description": "Disable sending data to 3rd party. Registry: DisableSend, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage FastConnectAPI Support Enable FastConnect API functionality",
+     "parameter": "ManageFastConnectAPISupportEnableFastConnectAPIFunctionality",
+     "type": "Dropdown",
+     "description": "Manage FastConnectAPI Support - Enable FastConnect API functionality. Registry: FastConnectAPISupportEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage FastConnectAPI Support EnableFastConnectTransitionAPI",
+     "parameter": "ManageFastConnectAPISupportEnableFastConnectTransitionAPI",
+     "type": "Dropdown",
+     "description": "Manage FastConnectAPI Support - EnableFastConnectTransitionAPI. Registry: EnableFastConnectTransitionAPI.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage FastConnectAPI Support Leave Apps Running On Logoff",
+     "parameter": "ManageFastConnectAPISupportLeaveAppsRunningOnLogoff",
+     "type": "Dropdown",
+     "description": "Manage FastConnectAPI Support - Leave Apps Running On Logoff. Registry: LeaveAppsRuningOnLogoff.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage FastConnectAPI Support Integrate Self Service plugin with FastConnect",
+     "parameter": "ManageFastConnectAPISupportIntegrateSelfServicePluginWithFastConnect",
+     "type": "Dropdown",
+     "description": "Manage FastConnectAPI Support - Integrate Self Service plugin with FastConnect. Registry: FastConnectUsingSSP.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Cache",
+     "parameter": "Cache",
+     "type": "Dropdown",
+     "description": "Cache. Registry: Cache, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage Global App Config Service",
+     "parameter": "ManageGlobalAppConfigService",
+     "type": "Dropdown",
+     "description": "Manage Global App Config Service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "GACS Discovery Region",
+     "parameter": "GACSDiscoveryRegion",
+     "type": "Dropdown",
+     "description": "GACS Discovery Region. Registry: GACSDiscoveryRegion.",
+     "options": [
+      "Default",
+      "USGOV - US Gov",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Citrix Enterprise Browser shortcut",
+     "parameter": "EnableCitrixEnterpriseBrowserShortcut",
+     "type": "Dropdown",
+     "description": "Enable Citrix Enterprise Browser shortcut. Registry: CEBShortcutEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - General 3",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - General 3.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: General 3. Settings: Enable ICA File Signing. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "48c059838ec600b5b5b86d6cdbf7711cf9e1fad7e72b312769f277b4fc56219b",
+   "variables": [
+    {
+     "name": "Enable ICA File Signing",
+     "parameter": "EnableICAFileSigning",
+     "type": "Dropdown",
+     "description": "Enable ICA File Signing.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable ICA File Signing Trusted Certificates",
+     "parameter": "EnableICAFileSigningTrustedCertificates",
+     "type": "String/Text",
+     "description": "Enable ICA File Signing - Trusted Certificates. List, separate entries with a comma. Entries are added to existing ones. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable ICA File Signing Security policy",
+     "parameter": "EnableICAFileSigningSecurityPolicy",
+     "type": "Dropdown",
+     "description": "Enable ICA File Signing - Security policy. Registry: promptUser.",
+     "options": [
+      "0 - Only allow signed launches (more secure)",
+      "1 - Prompt user on unsigned launches (less secure)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable ICA File Signing Disable for Trusted Launchers",
+     "parameter": "EnableICAFileSigningDisableForTrustedLaunchers",
+     "type": "Dropdown",
+     "description": "Enable ICA File Signing - Disable for Trusted Launchers. Registry: disableCheckForTrustedLaunchers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Network routing General 1",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Network routing General 1.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Network routing General 1. Settings: TLS and Compliance Mode Configuration, Configure trusted server configuration for x86 machines. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0ce327c8a0e880fae8259d2b998174285039ffd419f3a15de509809044838ab9",
+   "variables": [
+    {
+     "name": "TLS and Compliance Mode Configuration Require TLS for all connections",
+     "parameter": "TLSAndComplianceModeConfigurationRequireTLSForAllConnections",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - Require TLS for all connections. Registry: SSLEnable.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Security Compliance Mode",
+     "parameter": "TLSAndComplianceModeConfigurationSecurityComplianceMode",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - Security Compliance Mode. Registry: SSLSecurityComplianceMode.",
+     "options": [
+      "NONE",
+      "SP800-52",
+      "FIPS",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Allowed TLS servers",
+     "parameter": "TLSAndComplianceModeConfigurationAllowedTLSServers",
+     "type": "String/Text",
+     "description": "TLS and Compliance Mode Configuration - Allowed TLS servers. Text. Registry: SSLProxyHost. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration TLS version",
+     "parameter": "TLSAndComplianceModeConfigurationTLSVersion",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - TLS version. Registry: SecureChannelProtocol.",
+     "options": [
+      "TLS13 - TLS1.3",
+      "TLS12_TLS13 - TLS1.2 / TLS1.3",
+      "TLS12 - TLS1.2",
+      "TLS11_TLS12 - TLS1.1 / TLS1.2",
+      "TLS10_TLS11_TLS12 - TLS1.0 / TLS1.1 / TLS1.2",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration TLS cipher set",
+     "parameter": "TLSAndComplianceModeConfigurationTLSCipherSet",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - TLS cipher set. Registry: SSLCiphers.",
+     "options": [
+      "1 - Any",
+      "2 - Government",
+      "3 - Commercial",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Certificate Revocation Check Policy",
+     "parameter": "TLSAndComplianceModeConfigurationCertificateRevocationCheckPolicy",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - Certificate Revocation Check Policy. Registry: SSLCertificateRevocationCheckPolicy.",
+     "options": [
+      "NoCheck",
+      "CheckNoNetworkAccess - Check with no network access",
+      "FullAccessCheck - Full Access Check",
+      "FullAccessCheckAndCrlRequired - Full access check and CRL required",
+      "FullAccessCheckAndCrlRequiredAll - Full access check and CRL required All",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Policy Extension OID",
+     "parameter": "TLSAndComplianceModeConfigurationPolicyExtensionOID",
+     "type": "String/Text",
+     "description": "TLS and Compliance Mode Configuration - Policy Extension OID. Text. Registry: SSLPolicyExtensionOID. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Client Authentication",
+     "parameter": "TLSAndComplianceModeConfigurationClientAuthentication",
+     "type": "Dropdown",
+     "description": "TLS and Compliance Mode Configuration - Client Authentication. Registry: SSLClientAuthentication.",
+     "options": [
+      "1 - Not Configured",
+      "2 - Display certificate selector",
+      "3 - Disabled",
+      "4 - Use specified certificate",
+      "5 - Select automatically if possible",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "TLS and Compliance Mode Configuration Client Certificate",
+     "parameter": "TLSAndComplianceModeConfigurationClientCertificate",
+     "type": "String/Text",
+     "description": "TLS and Compliance Mode Configuration - Client Certificate. Text. Registry: SSLClientCertificate. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure trusted server configuration for x86 machines Enforce trusted server",
+     "parameter": "ConfigureTrustedServerConfigurationForX86MachinesEnforceTrustedServer",
+     "type": "Dropdown",
+     "description": "Configure trusted server configuration for x86 machines - Enforce trusted server configuration. Registry: EnableClientSelectiveTrust.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure trusted server configuration for x86 machines Windows internet zone",
+     "parameter": "ConfigureTrustedServerConfigurationForX86MachinesWindowsInternetZone",
+     "type": "Dropdown",
+     "description": "Configure trusted server configuration for x86 machines - Windows internet zone. Registry: InternetExplorerZone.",
+     "options": [
+      "Intranet",
+      "Trusted",
+      "Trusted,Intranet",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure trusted server configuration for x86 machines Address",
+     "parameter": "ConfigureTrustedServerConfigurationForX86MachinesAddress",
+     "type": "String/Text",
+     "description": "Configure trusted server configuration for x86 machines - Address. Text. Registry: EffectiveAddress. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Network routing General 2",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Network routing General 2.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Network routing General 2. Settings: Configure trusted server configuration for x64 machines, Session reliability and automatic reconnection, Transport protocol for Citrix Workspace, Adaptive Gateway Selection. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "02056b71796bfb12dc3002ba57c339f683d96216191165ea487c68d924911fda",
+   "variables": [
+    {
+     "name": "Configure trusted server configuration for x64 machines Enforce trusted server",
+     "parameter": "ConfigureTrustedServerConfigurationForX64MachinesEnforceTrustedServer",
+     "type": "Dropdown",
+     "description": "Configure trusted server configuration for x64 machines - Enforce trusted server configuration. Registry: EnableClientSelectiveTrust.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure trusted server configuration for x64 machines Windows internet zone",
+     "parameter": "ConfigureTrustedServerConfigurationForX64MachinesWindowsInternetZone",
+     "type": "Dropdown",
+     "description": "Configure trusted server configuration for x64 machines - Windows internet zone. Registry: InternetExplorerZone.",
+     "options": [
+      "Intranet",
+      "Trusted",
+      "Trusted,Intranet",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure trusted server configuration for x64 machines Address",
+     "parameter": "ConfigureTrustedServerConfigurationForX64MachinesAddress",
+     "type": "String/Text",
+     "description": "Configure trusted server configuration for x64 machines - Address. Text. Registry: EffectiveAddress. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Session reliability and automatic reconnection Enable automatic reconnection",
+     "parameter": "SessionReliabilityAndAutomaticReconnectionEnableAutomaticReconnection",
+     "type": "Dropdown",
+     "description": "Session reliability and automatic reconnection - Enable automatic reconnection. Registry: TransportReconnectEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Session reliability and automatic reconnection Enable session reliability has",
+     "parameter": "SessionReliabilityAndAutomaticReconnectionEnableSessionReliabilityHas",
+     "type": "Dropdown",
+     "description": "Session reliability and automatic reconnection - Enable session reliability (has precedence if both are selected). Registry: CGPAddress.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Session reliability and automatic reconnection Transparency Level",
+     "parameter": "SessionReliabilityAndAutomaticReconnectionTransparencyLevel",
+     "type": "String/Text",
+     "description": "Session reliability and automatic reconnection - Transparency Level. Whole number from 0 to 100. Registry: NetDisruptBrightness. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Transport protocol for Citrix Workspace",
+     "parameter": "TransportProtocolForCitrixWorkspace",
+     "type": "Dropdown",
+     "description": "Transport protocol for Citrix Workspace. Registry: HDXoverUDP.",
+     "options": [
+      "Off",
+      "Preferred",
+      "On",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Adaptive Gateway Selection",
+     "parameter": "AdaptiveGatewaySelection",
+     "type": "Dropdown",
+     "description": "Adaptive Gateway Selection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Adaptive Gateway Selection Latency Threshold",
+     "parameter": "AdaptiveGatewaySelectionLatencyThreshold",
+     "type": "String/Text",
+     "description": "Adaptive Gateway Selection - Latency Threshold. Whole number from 1 to 5000. Registry: AdaptiveGatewaySelection_ThresholdHighLatency. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Adaptive Gateway Selection Latency Breach Duration",
+     "parameter": "AdaptiveGatewaySelectionLatencyBreachDuration",
+     "type": "String/Text",
+     "description": "Adaptive Gateway Selection - Latency Breach Duration. Whole number from 0 to 3600. Registry: AdaptiveGatewaySelection_ThresholdMinTime. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Adaptive Gateway Selection Wi Fi Signal Strength Threshold",
+     "parameter": "AdaptiveGatewaySelectionWiFiSignalStrengthThreshold",
+     "type": "String/Text",
+     "description": "Adaptive Gateway Selection - Wi-Fi Signal Strength Threshold. Whole number from 0 to 100. Registry: AdaptiveGatewaySelection_ThresholdWifiSignalStrength. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Network routing Proxy 1",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Network routing Proxy 1.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Network routing Proxy 1. Settings: Configure client proxy settings, Configure Client failover proxy settings, Configure SOCKS proxy settings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4f968d9c99037c35c24d4bed0b1c073463f13955e03f6c529b2a342503d8137e",
+   "variables": [
+    {
+     "name": "Configure client proxy settings Proxy types",
+     "parameter": "ConfigureClientProxySettingsProxyTypes",
+     "type": "Dropdown",
+     "description": "Configure client proxy settings - Proxy types. Registry: ProxyType.",
+     "options": [
+      "Auto",
+      "None",
+      "SOCKS",
+      "SOCKSv4",
+      "SOCKSv5",
+      "Secure",
+      "Script",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure client proxy settings Proxy host names",
+     "parameter": "ConfigureClientProxySettingsProxyHostNames",
+     "type": "String/Text",
+     "description": "Configure client proxy settings - Proxy host names. Text. Registry: ProxyHost. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure client proxy settings Proxy ports",
+     "parameter": "ConfigureClientProxySettingsProxyPorts",
+     "type": "String/Text",
+     "description": "Configure client proxy settings - Proxy ports. Text. Registry: ProxyPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure client proxy settings Proxy script URLs",
+     "parameter": "ConfigureClientProxySettingsProxyScriptURLs",
+     "type": "String/Text",
+     "description": "Configure client proxy settings - Proxy script URLs. Text. Registry: ProxyAutoConfigUrl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure client proxy settings Bypass server list",
+     "parameter": "ConfigureClientProxySettingsBypassServerList",
+     "type": "String/Text",
+     "description": "Configure client proxy settings - Bypass server list. Text. Registry: ProxyBypassList. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Client failover proxy settings Proxy types",
+     "parameter": "ConfigureClientFailoverProxySettingsProxyTypes",
+     "type": "Dropdown",
+     "description": "Configure Client failover proxy settings - Proxy types. Registry: AltProxyType.",
+     "options": [
+      "Auto",
+      "None",
+      "SOCKS",
+      "SOCKSv4",
+      "SOCKSv5",
+      "Secure",
+      "Script",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Client failover proxy settings Proxy host names",
+     "parameter": "ConfigureClientFailoverProxySettingsProxyHostNames",
+     "type": "String/Text",
+     "description": "Configure Client failover proxy settings - Proxy host names. Text. Registry: AltProxyHost. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Client failover proxy settings Proxy ports",
+     "parameter": "ConfigureClientFailoverProxySettingsProxyPorts",
+     "type": "String/Text",
+     "description": "Configure Client failover proxy settings - Proxy ports. Text. Registry: AltProxyPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Client failover proxy settings Proxy script URLs",
+     "parameter": "ConfigureClientFailoverProxySettingsProxyScriptURLs",
+     "type": "String/Text",
+     "description": "Configure Client failover proxy settings - Proxy script URLs. Text. Registry: AltProxyAutoConfigUrl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Client failover proxy settings Bypass server list",
+     "parameter": "ConfigureClientFailoverProxySettingsBypassServerList",
+     "type": "String/Text",
+     "description": "Configure Client failover proxy settings - Bypass server list. Text. Registry: AltProxyBypassList. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Client failover proxy settings Failover to direct",
+     "parameter": "ConfigureClientFailoverProxySettingsFailoverToDirect",
+     "type": "Dropdown",
+     "description": "Configure Client failover proxy settings - Failover to direct. Registry: ProxyFallback.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure SOCKS proxy settings SOCKS protocol version",
+     "parameter": "ConfigureSOCKSProxySettingsSOCKSProtocolVersion",
+     "type": "Dropdown",
+     "description": "Configure SOCKS proxy settings - SOCKS protocol version. Registry: ICASOCKSProtocolVersion.",
+     "options": [
+      "-1,default - Disabled",
+      "0,4,5 - Detect version",
+      "4 - SOCKS v4",
+      "5 - SOCKS v5",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure SOCKS proxy settings Proxy host names",
+     "parameter": "ConfigureSOCKSProxySettingsProxyHostNames",
+     "type": "String/Text",
+     "description": "Configure SOCKS proxy settings - Proxy host names. Text. Registry: ICASOCKSProxyHost. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure SOCKS proxy settings Proxy ports",
+     "parameter": "ConfigureSOCKSProxySettingsProxyPorts",
+     "type": "String/Text",
+     "description": "Configure SOCKS proxy settings - Proxy ports. Text. Registry: ICASOCKSProxyPortNumber. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Network routing Proxy 2",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Network routing Proxy 2.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Network routing Proxy 2. Settings: Configure proxy authentication, Configure NetScaler LAN proxy manually, Configure NetScaler LAN proxy using DLL. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f55d7b84ca5bd5781619e8e8fd0b7d52c91b906f41b4836b411760c3dda6b800",
+   "variables": [
+    {
+     "name": "Configure proxy authentication Prompt user for credentials",
+     "parameter": "ConfigureProxyAuthenticationPromptUserForCredentials",
+     "type": "Dropdown",
+     "description": "Configure proxy authentication - Prompt user for credentials. Registry: ProxyAuthenticationPrompt.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure proxy authentication Allow clear text authentication",
+     "parameter": "ConfigureProxyAuthenticationAllowClearTextAuthentication",
+     "type": "Dropdown",
+     "description": "Configure proxy authentication - Allow clear text authentication. Registry: ProxyAuthenticationBasic.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure proxy authentication Allow NTLM hash authentication",
+     "parameter": "ConfigureProxyAuthenticationAllowNTLMHashAuthentication",
+     "type": "Dropdown",
+     "description": "Configure proxy authentication - Allow NTLM hash authentication. Registry: ProxyAuthenticationNTLM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure proxy authentication Explicit user name",
+     "parameter": "ConfigureProxyAuthenticationExplicitUserName",
+     "type": "String/Text",
+     "description": "Configure proxy authentication - Explicit user name. Text. Registry: ProxyUsername. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure proxy authentication Explicit password",
+     "parameter": "ConfigureProxyAuthenticationExplicitPassword",
+     "type": "String/Text",
+     "description": "Configure proxy authentication - Explicit password. Text. Registry: ProxyPassword. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure NetScaler LAN proxy manually",
+     "parameter": "ConfigureNetScalerLANProxyManually",
+     "type": "Dropdown",
+     "description": "Configure NetScaler LAN proxy manually.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure NetScaler LAN proxy manually Proxy host",
+     "parameter": "ConfigureNetScalerLANProxyManuallyProxyHost",
+     "type": "String/Text",
+     "description": "Configure NetScaler LAN proxy manually - Proxy host. Text. Registry: ProxyHost. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure NetScaler LAN proxy manually Proxy port",
+     "parameter": "ConfigureNetScalerLANProxyManuallyProxyPort",
+     "type": "String/Text",
+     "description": "Configure NetScaler LAN proxy manually - Proxy port. Whole number from 0 to 65535. Registry: ProxyPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure NetScaler LAN proxy using DLL",
+     "parameter": "ConfigureNetScalerLANProxyUsingDLL",
+     "type": "String/Text",
+     "description": "Configure NetScaler LAN proxy using DLL. Text. Registry: ProxyChooserDLL. Disable or Not Configured are also possible.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Remoting client devices General",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Remoting client devices General.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Remoting client devices General. Settings: Client drive mapping, Client printers, Client hardware access, Image capture, Client microphone, Clipboard, DragDrop, USB Plug-n-Play Devices, USB Point of Sale Devices. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8daf5bb50044c4d2c9d29206e944a5dfd6053b3b4b23cc79ee48669a12fd99c4",
+   "variables": [
+    {
+     "name": "Client drive mapping Enable client drive mapping",
+     "parameter": "ClientDriveMappingEnableClientDriveMapping",
+     "type": "Dropdown",
+     "description": "Client drive mapping - Enable client drive mapping. Registry: CDMAllowed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client drive mapping Read only client drives",
+     "parameter": "ClientDriveMappingReadOnlyClientDrives",
+     "type": "Dropdown",
+     "description": "Client drive mapping - Read-only client drives. Registry: CDMReadOnly.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client drive mapping Do not map drives",
+     "parameter": "ClientDriveMappingDoNotMapDrives",
+     "type": "String/Text",
+     "description": "Client drive mapping - Do not map drives. Text. Registry: DisableDrives. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client printers",
+     "parameter": "ClientPrinters",
+     "type": "Dropdown",
+     "description": "Client printers. Registry: VSLAllowed, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client hardware access",
+     "parameter": "ClientHardwareAccess",
+     "type": "Dropdown",
+     "description": "Client hardware access.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client hardware access Maximum serial ports",
+     "parameter": "ClientHardwareAccessMaximumSerialPorts",
+     "type": "String/Text",
+     "description": "Client hardware access - Maximum serial ports. Text. Registry: MaxPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client hardware access Map serial ports",
+     "parameter": "ClientHardwareAccessMapSerialPorts",
+     "type": "Dropdown",
+     "description": "Client hardware access - Map serial ports. Registry: COMAllowed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client hardware access Allow PDA synchronization",
+     "parameter": "ClientHardwareAccessAllowPDASynchronization",
+     "type": "Dropdown",
+     "description": "Client hardware access - Allow PDA synchronization. Registry: VirtualCOMPortEmulation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client hardware access Map parallel ports",
+     "parameter": "ClientHardwareAccessMapParallelPorts",
+     "type": "Dropdown",
+     "description": "Client hardware access - Map parallel ports. Registry: CPMAllowed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Image capture",
+     "parameter": "ImageCapture",
+     "type": "Dropdown",
+     "description": "Image capture. Registry: TWAINAllowed, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client microphone",
+     "parameter": "ClientMicrophone",
+     "type": "Dropdown",
+     "description": "Client microphone. Registry: EnableAudioInput, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client microphone Enable client microphone",
+     "parameter": "ClientMicrophoneEnableClientMicrophone",
+     "type": "Dropdown",
+     "description": "Client microphone - Enable client microphone. Registry: EnableAudioInput.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Clipboard",
+     "parameter": "Clipboard",
+     "type": "Dropdown",
+     "description": "Clipboard. Registry: ClipboardAllowed, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Drag Drop",
+     "parameter": "DragDrop",
+     "type": "Dropdown",
+     "description": "DragDrop. Registry: DragDropAllowed, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "USB Plug n Play Devices",
+     "parameter": "USBPlugNPlayDevices",
+     "type": "Dropdown",
+     "description": "USB Plug-n-Play Devices. Registry: PNPDeviceAllowed, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "USB Point of Sale Devices",
+     "parameter": "USBPointOfSaleDevices",
+     "type": "Dropdown",
+     "description": "USB Point of Sale Devices. Registry: POSDeviceAllowed, Enable = true,false, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - Remoting client devices Generic USB Remoting",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - Remoting client devices Generic USB Remoting.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: Remoting client devices Generic USB Remoting. Settings: USB Device Rules, Existing USB Devices, New USB Devices, USB Devices List In Desktop Viewer, RemoveOnLock, Redirect Unknown USB Devices, EnableUSBForceRedirection, SplitDevices. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1fd72cb23d9530c874530f133629a542f6dbad724674ef325083a072b0c81205",
+   "variables": [
+    {
+     "name": "USB Device Rules",
+     "parameter": "USBDeviceRules",
+     "type": "String/Text",
+     "description": "USB Device Rules. Text. Registry: DeviceRules. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Existing USB Devices",
+     "parameter": "ExistingUSBDevices",
+     "type": "Dropdown",
+     "description": "Existing USB Devices. Registry: ExistingDevices.",
+     "options": [
+      "Always - Connect all available USB devices",
+      "Ask - Display message and let user choose",
+      "Ignore - Do nothing",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New USB Devices",
+     "parameter": "NewUSBDevices",
+     "type": "Dropdown",
+     "description": "New USB Devices. Registry: NewDevices.",
+     "options": [
+      "Always - Connect the USB device",
+      "Ask - Display message and let user choose",
+      "Ignore - Do nothing",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "USB Devices List In Desktop Viewer",
+     "parameter": "USBDevicesListInDesktopViewer",
+     "type": "Dropdown",
+     "description": "USB Devices List In Desktop Viewer. Registry: ShowAllDevices.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove On Lock",
+     "parameter": "RemoveOnLock",
+     "type": "String/Text",
+     "description": "RemoveOnLock. Text. Registry: RemoveOnLock. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Redirect Unknown USB Devices",
+     "parameter": "RedirectUnknownUSBDevices",
+     "type": "Dropdown",
+     "description": "Redirect Unknown USB Devices. Registry: RedirectUnknownDevices, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable USB Force Redirection",
+     "parameter": "EnableUSBForceRedirection",
+     "type": "Dropdown",
+     "description": "EnableUSBForceRedirection. Registry: EnableUSBForceRedirection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Split Devices",
+     "parameter": "SplitDevices",
+     "type": "Dropdown",
+     "description": "SplitDevices. Registry: SplitDevices, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - SelfService Advance Preferences Options",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - SelfService Advance Preferences Options.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: SelfService Advance Preferences Options. Settings: Hide Configuration Checker, Hide Delete Saved Passwords, Hide Data Collection, Hide Local Keyboard Layout Setting, Hide DPI Settings, Hide Connection Center, Hide Advanced Preferences, Hide Settings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "633e45af55ed80d57aefd7c6e4820d5990c4bae19c477d693a251a02bacb95bf",
+   "variables": [
+    {
+     "name": "Hide Configuration Checker",
+     "parameter": "HideConfigurationChecker",
+     "type": "Dropdown",
+     "description": "Hide Configuration Checker. Registry: DisableConfigChecker, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Delete Saved Passwords",
+     "parameter": "HideDeleteSavedPasswords",
+     "type": "Dropdown",
+     "description": "Hide Delete Saved Passwords. Registry: HideDeletePassword, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Data Collection",
+     "parameter": "HideDataCollection",
+     "type": "Dropdown",
+     "description": "Hide Data Collection. Registry: HideDataCollection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Local Keyboard Layout Setting",
+     "parameter": "HideLocalKeyboardLayoutSetting",
+     "type": "Dropdown",
+     "description": "Hide Local Keyboard Layout Setting. Registry: HideLocalKeyboardLayoutSetting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide DPI Settings",
+     "parameter": "HideDPISettings",
+     "type": "Dropdown",
+     "description": "Hide DPI Settings. Registry: HideDPIsettings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Connection Center",
+     "parameter": "HideConnectionCenter",
+     "type": "Dropdown",
+     "description": "Hide Connection Center. Registry: HideConnectionCenter, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Advanced Preferences",
+     "parameter": "HideAdvancedPreferences",
+     "type": "Dropdown",
+     "description": "Hide Advanced Preferences. Registry: HideAdvancedPreferences, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Settings",
+     "parameter": "HideSettings",
+     "type": "Dropdown",
+     "description": "Hide Settings. Registry: DisableSettings.",
+     "options": [
+      "1 - Disable Application Display Tab",
+      "2 - Disable Reconnect Options Tab",
+      "3 - Disable Entire UI",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - SelfService General 1",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - SelfService General 1.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: SelfService General 1. Settings: Disable all file type association stub creation, EnableFTU, Silent authentication for Citrix Workspace, Quick Desktop Launch Support, vPrefer, Enable FTA, Enable Default FTA, Manage SelfServiceMode, Allow/Prevent users to publish safe content, Allow/Prevent users to publish unsafe content. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a3f4df6fea38cad1980ac5488f7d6cd472eb609517188b256e666fe1d6b23cbe",
+   "variables": [
+    {
+     "name": "Disable all file type association stub creation",
+     "parameter": "DisableAllFileTypeAssociationStubCreation",
+     "type": "Dropdown",
+     "description": "Disable all file type association stub creation. Registry: DisableDefaultFTABinaryCreation, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable FTU",
+     "parameter": "EnableFTU",
+     "type": "Dropdown",
+     "description": "EnableFTU. Registry: EnableX1FTU, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Silent authentication for Citrix Workspace",
+     "parameter": "SilentAuthenticationForCitrixWorkspace",
+     "type": "Dropdown",
+     "description": "Silent authentication for Citrix Workspace. Registry: EnableSilentAuthForCloudStore, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick Desktop Launch Support",
+     "parameter": "QuickDesktopLaunchSupport",
+     "type": "Dropdown",
+     "description": "Quick Desktop Launch Support. Registry: QuickDesktopLaunchSupport, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VPrefer",
+     "parameter": "VPrefer",
+     "type": "Dropdown",
+     "description": "vPrefer. Registry: AllowApps.",
+     "options": [
+      "0 - Allow installed apps",
+      "1 - Allow all apps",
+      "2 - Allow network apps",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable FTA",
+     "parameter": "EnableFTA",
+     "type": "Dropdown",
+     "description": "Enable FTA. Registry: EnableFTA, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Default FTA",
+     "parameter": "EnableDefaultFTA",
+     "type": "Dropdown",
+     "description": "Enable Default FTA. Registry: EnabledDefaultFTAs, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage SelfServiceMode",
+     "parameter": "ManageSelfServiceMode",
+     "type": "Dropdown",
+     "description": "Manage SelfServiceMode. Registry: SelfServiceMode, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Prevent users to publish safe content",
+     "parameter": "AllowPreventUsersToPublishSafeContent",
+     "type": "Dropdown",
+     "description": "Allow/Prevent users to publish safe content. Registry: PublishSafeContent.",
+     "options": [
+      "true - Allow",
+      "false - Prevent",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Prevent users to publish unsafe content",
+     "parameter": "AllowPreventUsersToPublishUnsafeContent",
+     "type": "Dropdown",
+     "description": "Allow/Prevent users to publish unsafe content. Registry: PublishUnsafeContent.",
+     "options": [
+      "true - Allow",
+      "false - Prevent",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - SelfService General 2",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - SelfService General 2.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: SelfService General 2. Settings: Manage App shortcut, Allow users to Add/Remove Account, Enable application PreLaunch, Control when Citrix Workspace attempts to reconnect to existing sessions, Manage App Protection. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4ef4880f5f23acfc8b36566bd8902684b944aa4d53307b9d10e59b3934325f47",
+   "variables": [
+    {
+     "name": "Manage App shortcut Startmenu Directory",
+     "parameter": "ManageAppShortcutStartmenuDirectory",
+     "type": "String/Text",
+     "description": "Manage App shortcut - Startmenu Directory. Text. Registry: StartMenuDir. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Manage App shortcut Desktop Directory",
+     "parameter": "ManageAppShortcutDesktopDirectory",
+     "type": "String/Text",
+     "description": "Manage App shortcut - Desktop Directory. Text. Registry: DesktopDir. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Manage App shortcut Disable Startmenu Shortcut",
+     "parameter": "ManageAppShortcutDisableStartmenuShortcut",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Disable Startmenu Shortcut. Registry: PutShortcutsInstartmenu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Enable Desktop Shortcut",
+     "parameter": "ManageAppShortcutEnableDesktopShortcut",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Enable Desktop Shortcut. Registry: PutShortcutsOnDesktop.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Disable Categorypath for startmenu",
+     "parameter": "ManageAppShortcutDisableCategorypathForStartmenu",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Disable Categorypath for startmenu. Registry: UseCategoryAsStartMenuPath.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Enable Categorypath for desktop",
+     "parameter": "ManageAppShortcutEnableCategorypathForDesktop",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Enable Categorypath for desktop. Registry: UseCategoryAsDesktopPath.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Enable to have different category path for desktop and",
+     "parameter": "ManageAppShortcutEnableToHaveDifferentCategoryPathForDesktopAnd",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Enable to have different category path for desktop and startmenu. Disable to align the category path of desktop as that of startmenu. Registry: UseDifferentPathsforStartmenuAndDesktop.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Remove apps on Logoff",
+     "parameter": "ManageAppShortcutRemoveAppsOnLogoff",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Remove apps on Logoff. Registry: RemoveAppsOnLogoff.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Remove apps on Exit",
+     "parameter": "ManageAppShortcutRemoveAppsOnExit",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Remove apps on Exit. Registry: RemoveAppsOnExit.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Exclude Workspace resources from Windows apps list",
+     "parameter": "ManageAppShortcutExcludeWorkspaceResourcesFromWindowsAppsList",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Exclude Workspace resources from Windows apps list. Registry: DontCreateAddRemoveEntry.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Silently Uninstall Removed Resources",
+     "parameter": "ManageAppShortcutSilentlyUninstallRemovedResources",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Silently Uninstall Removed Resources. Registry: SilentlyUninstallRemovedResources.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Clear the set of applications shown in the Citrix",
+     "parameter": "ManageAppShortcutClearTheSetOfApplicationsShownInTheCitrix",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Clear the set of applications shown in the Citrix Workspace Window on logoff. Registry: ClearAppListOnLogoff.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Prevent Citrix Workspace performing a refresh of the",
+     "parameter": "ManageAppShortcutPreventCitrixWorkspacePerformingARefreshOfThe",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Prevent Citrix Workspace performing a refresh of the application list when opened. Registry: SuppressRefreshOnStartup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App shortcut Ignore self service selection of apps and make all",
+     "parameter": "ManageAppShortcutIgnoreSelfServiceSelectionOfAppsAndMakeAll",
+     "type": "Dropdown",
+     "description": "Manage App shortcut - Ignore self service selection of apps and make all mandatory. If Citrix Workspace is working with a PNAgent service this will be required to get all apps added automatically. If Citrix Workspace is working with a StoreFront... Registry: AllAppsAreMandatory.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow users to Add Remove Account",
+     "parameter": "AllowUsersToAddRemoveAccount",
+     "type": "Dropdown",
+     "description": "Allow users to Add/Remove Account. Registry: HideEditStoresDialog, Enable = false, Disable = true.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable application PreLaunch",
+     "parameter": "EnableApplicationPreLaunch",
+     "type": "Dropdown",
+     "description": "Enable application PreLaunch. Registry: EnablePreLaunch, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Control when Citrix Workspace attempts to reconnect to existing sessions",
+     "parameter": "ControlWhenCitrixWorkspaceAttemptsToReconnectToExistingSessions",
+     "type": "Dropdown",
+     "description": "Control when Citrix Workspace attempts to reconnect to existing sessions. Registry: WSCReconnectMode.",
+     "options": [
+      "0 - Disabled",
+      "1 - Launch",
+      "2 - Refresh",
+      "3 - Launch, Refresh",
+      "4 - Open",
+      "5 - Launch, Open",
+      "6 - Refresh, Open",
+      "7 - Refresh, Open, Launch",
+      "8 - WinLogon",
+      "9 - WinLogon, Launch",
+      "10 - WinLogon, Refresh",
+      "11 - WinLogon, Refresh, Launch",
+      "12 - WinLogon, Open",
+      "13 - WinLogon, Open, Launch",
+      "14 - WinLogon, Open, Refresh",
+      "15 - All Options",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App Protection Enable Anti Keylogging",
+     "parameter": "ManageAppProtectionEnableAntiKeylogging",
+     "type": "Dropdown",
+     "description": "Manage App Protection - Enable Anti-Keylogging. Registry: AntikeyloggingEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App Protection Enable Anti ScreenCapture",
+     "parameter": "ManageAppProtectionEnableAntiScreenCapture",
+     "type": "Dropdown",
+     "description": "Manage App Protection - Enable Anti-ScreenCapture. Registry: AntiScreenCaptureEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - SelfService General 3",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - SelfService General 3.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: SelfService General 3. Settings: Store authentication tokens, Show Disabled Shortcut, Local app discovery, Local Application Protection, Hide Troubleshooting, Hide Send Feedback. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2a47d3d9a8cab12fd59d12f798de05d6c1cb052fc4a1538c3edd56a59286ce9f",
+   "variables": [
+    {
+     "name": "Store authentication tokens",
+     "parameter": "StoreAuthenticationTokens",
+     "type": "Dropdown",
+     "description": "Store authentication tokens. Registry: StoreAuthenticationTokens, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Disabled Shortcut",
+     "parameter": "ShowDisabledShortcut",
+     "type": "Dropdown",
+     "description": "Show Disabled Shortcut. Registry: showDisabledShortcuts, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local app discovery Enable local app discovery",
+     "parameter": "LocalAppDiscoveryEnableLocalAppDiscovery",
+     "type": "Dropdown",
+     "description": "Local app discovery - Enable local app discovery. Registry: EnableLocalAppDiscovery.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local app discovery List of whitelisted local apps",
+     "parameter": "LocalAppDiscoveryListOfWhitelistedLocalApps",
+     "type": "String/Text",
+     "description": "Local app discovery - List of whitelisted local apps. List, separate entries with a comma. Registry: LocalAppWhitelist. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Local Application Protection",
+     "parameter": "LocalApplicationProtection",
+     "type": "String/Text",
+     "description": "Local Application Protection. List, separate entries with a comma. Registry: localAppProtection. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Hide Troubleshooting",
+     "parameter": "HideTroubleshooting",
+     "type": "Dropdown",
+     "description": "Hide Troubleshooting. Registry: HideTroubleshooting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Send Feedback",
+     "parameter": "HideSendFeedback",
+     "type": "Dropdown",
+     "description": "Hide Send Feedback. Registry: HideSendFeedback, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User authentication",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User authentication.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User authentication. Settings: Smart card authentication, Kerberos authentication, Single Sign-on for NetScaler Gateway, Enhanced Domain passthrough for single sign-on, Prevent storing persistent cookies, Local user name and password, Web Interface authentication ticket, Single sign-on to Citrix Secure Access client, Smartcard Removal Policy for x86 machine, Smartcard Removal Policy for x64 machine, Manage App Protection,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "89d63944251a54a8de3d03a9134c21f8514f7faf916bd94dd5fe5faa1e54975c",
+   "variables": [
+    {
+     "name": "Smart card authentication",
+     "parameter": "SmartCardAuthentication",
+     "type": "Dropdown",
+     "description": "Smart card authentication. Registry: SmartCardAllowed, Enable = *, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smart card authentication Allow smart card authentication",
+     "parameter": "SmartCardAuthenticationAllowSmartCardAuthentication",
+     "type": "Dropdown",
+     "description": "Smart card authentication - Allow smart card authentication. Registry: SmartCardAllowed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smart card authentication Use pass through authentication for PIN",
+     "parameter": "SmartCardAuthenticationUsePassThroughAuthenticationForPIN",
+     "type": "Dropdown",
+     "description": "Smart card authentication - Use pass-through authentication for PIN. Registry: DisableCtrlAltDel.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Kerberos authentication",
+     "parameter": "KerberosAuthentication",
+     "type": "Dropdown",
+     "description": "Kerberos authentication.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Single Sign on for NetScaler Gateway",
+     "parameter": "SingleSignOnForNetScalerGateway",
+     "type": "Dropdown",
+     "description": "Single Sign-on for NetScaler Gateway. Registry: Enabled, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enhanced Domain passthrough for single sign on",
+     "parameter": "EnhancedDomainPassthroughForSingleSignOn",
+     "type": "Dropdown",
+     "description": "Enhanced Domain passthrough for single sign-on. Registry: EnableEnhancedDomainPassthrough, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent storing persistent cookies",
+     "parameter": "PreventStoringPersistentCookies",
+     "type": "Dropdown",
+     "description": "Prevent storing persistent cookies. Registry: Disabled, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local user name and password",
+     "parameter": "LocalUserNameAndPassword",
+     "type": "Dropdown",
+     "description": "Local user name and password.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local user name and password Enable pass through authentication",
+     "parameter": "LocalUserNameAndPasswordEnablePassThroughAuthentication",
+     "type": "Dropdown",
+     "description": "Local user name and password - Enable pass-through authentication. Registry: UseLocalUserAndPassword.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local user name and password Allow pass through authentication for all ICA",
+     "parameter": "LocalUserNameAndPasswordAllowPassThroughAuthenticationForAllICA",
+     "type": "Dropdown",
+     "description": "Local user name and password - Allow pass-through authentication for all ICA connections. Registry: LegacyLocalUserNameAndPassword.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local user name and password Use Novell Directory Server credentials",
+     "parameter": "LocalUserNameAndPasswordUseNovellDirectoryServerCredentials",
+     "type": "Dropdown",
+     "description": "Local user name and password - Use Novell Directory Server credentials. Registry: SSOnCredentialType.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web Interface authentication ticket Legacy ticket handling",
+     "parameter": "WebInterfaceAuthenticationTicketLegacyTicketHandling",
+     "type": "Dropdown",
+     "description": "Web Interface authentication ticket - Legacy ticket handling. Registry: ClearPassword.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web Interface authentication ticket Web Interface 4 5 and above",
+     "parameter": "WebInterfaceAuthenticationTicketWebInterface45AndAbove",
+     "type": "Dropdown",
+     "description": "Web Interface authentication ticket - Web Interface 4.5 and above. Registry: LogonTicket.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Single sign on to Citrix Secure Access client",
+     "parameter": "SingleSignOnToCitrixSecureAccessClient",
+     "type": "Dropdown",
+     "description": "Single sign-on to Citrix Secure Access client. Registry: EnableCwaToCsaSso, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smartcard Removal Policy for x86 machine",
+     "parameter": "SmartcardRemovalPolicyForX86Machine",
+     "type": "Dropdown",
+     "description": "Smartcard Removal Policy for x86 machine. Registry: SmartCardRemovalAction, Enable = ForceLogOff, Disable = empty text.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smartcard Removal Policy for x64 machine",
+     "parameter": "SmartcardRemovalPolicyForX64Machine",
+     "type": "Dropdown",
+     "description": "Smartcard Removal Policy for x64 machine. Registry: SmartCardRemovalAction, Enable = ForceLogOff, Disable = empty text.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App Protection Enable Anti Keylogging",
+     "parameter": "ManageAppProtectionEnableAntiKeylogging",
+     "type": "Dropdown",
+     "description": "Manage App Protection - Enable Anti-Keylogging. Registry: AntikeyloggingEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Manage App Protection Enable Anti ScreenCapture",
+     "parameter": "ManageAppProtectionEnableAntiScreenCapture",
+     "type": "Dropdown",
+     "description": "Manage App Protection - Enable Anti-ScreenCapture. Registry: AntiScreenCaptureEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Edge WebView for StoreFront authentication",
+     "parameter": "MicrosoftEdgeWebViewForStoreFrontAuthentication",
+     "type": "Dropdown",
+     "description": "Microsoft Edge WebView for StoreFront authentication. Registry: EdgeChromiumEnabled, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Single Sign On for Edge WebView",
+     "parameter": "AllowSingleSignOnForEdgeWebView",
+     "type": "Dropdown",
+     "description": "Allow Single Sign-On for Edge WebView. Registry: AllowSSOForEdgeWebview, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User experience 1",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User experience 1.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User experience 1. Settings: Configure Foreground Status of the Progress Bar, Hardware Acceleration for graphics, H265 Decoding for graphics, Client audio settings, Client graphics settings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "026e34f93f8b3868ef04e3246d516464390601641554f970ad337fc6eb90cd7b",
+   "variables": [
+    {
+     "name": "Configure Foreground Status of the Progress Bar",
+     "parameter": "ConfigureForegroundStatusOfTheProgressBar",
+     "type": "Dropdown",
+     "description": "Configure Foreground Status of the Progress Bar. Registry: ForegroundProgressBar, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hardware Acceleration for graphics",
+     "parameter": "HardwareAccelerationForGraphics",
+     "type": "Dropdown",
+     "description": "Hardware Acceleration for graphics. Registry: HWacceleration, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "H265 Decoding for graphics",
+     "parameter": "H265DecodingForGraphics",
+     "type": "Dropdown",
+     "description": "H265 Decoding for graphics. Registry: EnableH265, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client audio settings Enable audio",
+     "parameter": "ClientAudioSettingsEnableAudio",
+     "type": "Dropdown",
+     "description": "Client audio settings - Enable audio. Registry: ClientAudio.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client audio settings Sound quality",
+     "parameter": "ClientAudioSettingsSoundQuality",
+     "type": "Dropdown",
+     "description": "Client audio settings - Sound quality. Registry: AudioBandwidthLimit.",
+     "options": [
+      "0- - High",
+      "1- - Medium",
+      "2- - Low",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client audio settings Enable Real Time Transport",
+     "parameter": "ClientAudioSettingsEnableRealTimeTransport",
+     "type": "Dropdown",
+     "description": "Client audio settings - Enable Real-Time Transport. Registry: EnableRtpAudio.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client audio settings Lowest Port Number",
+     "parameter": "ClientAudioSettingsLowestPortNumber",
+     "type": "String/Text",
+     "description": "Client audio settings - Lowest Port Number. Whole number from 16384 to 65535. Registry: RtpAudioLowestPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client audio settings Highest Port Number",
+     "parameter": "ClientAudioSettingsHighestPortNumber",
+     "type": "String/Text",
+     "description": "Client audio settings - Highest Port Number. Whole number from 16384 to 65535. Registry: RtpAudioHighestPort. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client audio settings Allow Real Time Transport through NetScaler Gateway",
+     "parameter": "ClientAudioSettingsAllowRealTimeTransportThroughNetScalerGateway",
+     "type": "Dropdown",
+     "description": "Client audio settings - Allow Real-Time Transport through NetScaler Gateway. Registry: EnableUDPThroughGateway.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings Color depth",
+     "parameter": "ClientGraphicsSettingsColorDepth",
+     "type": "Dropdown",
+     "description": "Client graphics settings - Color depth. Registry: DesiredColor.",
+     "options": [
+      "4 - 16-bit color",
+      "8 - 32-bit color",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings Disk based caching",
+     "parameter": "ClientGraphicsSettingsDiskBasedCaching",
+     "type": "Dropdown",
+     "description": "Client graphics settings - Disk-based caching. Registry: PersistentCacheEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings Lossy compression",
+     "parameter": "ClientGraphicsSettingsLossyCompression",
+     "type": "Dropdown",
+     "description": "Client graphics settings - Lossy compression. Registry: SpeedScreenIA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings HDX 3D Browser Acceleration",
+     "parameter": "ClientGraphicsSettingsHDX3DBrowserAcceleration",
+     "type": "Dropdown",
+     "description": "Client graphics settings - HDX 3D Browser Acceleration. Registry: SpeedScreenBA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings HDX 3D Browser Acceleration lossy compression",
+     "parameter": "ClientGraphicsSettingsHDX3DBrowserAccelerationLossyCompression",
+     "type": "Dropdown",
+     "description": "Client graphics settings - HDX 3D Browser Acceleration - lossy compression. Registry: SpeedScreenBACompressionEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings Remote video",
+     "parameter": "ClientGraphicsSettingsRemoteVideo",
+     "type": "Dropdown",
+     "description": "Client graphics settings - Remote video. Registry: SpeedScreenMMA.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings SpeedScreen Latency Reduction keyboard local echo",
+     "parameter": "ClientGraphicsSettingsSpeedScreenLatencyReductionKeyboardLocalEcho",
+     "type": "Dropdown",
+     "description": "Client graphics settings - SpeedScreen Latency Reduction - keyboard local echo. Registry: ZLKeyboardMode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client graphics settings SpeedScreen Latency Reduction mouse pointer",
+     "parameter": "ClientGraphicsSettingsSpeedScreenLatencyReductionMousePointer",
+     "type": "Dropdown",
+     "description": "Client graphics settings - SpeedScreen Latency Reduction - mouse pointer prediction. Registry: ZLMouseMode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User experience 2",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User experience 2.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User experience 2. Settings: Client display settings, Local App Access settings. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e9480ae502761c94269b2e42078b4e68b31253dc010a3458d8991012935162c7",
+   "variables": [
+    {
+     "name": "Client display settings Seamless windows",
+     "parameter": "ClientDisplaySettingsSeamlessWindows",
+     "type": "String/Text",
+     "description": "Client display settings - Seamless windows. Text. Registry: TWIMode. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client display settings Window width",
+     "parameter": "ClientDisplaySettingsWindowWidth",
+     "type": "String/Text",
+     "description": "Client display settings - Window width. Text. Registry: DesiredHRES. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client display settings Window height",
+     "parameter": "ClientDisplaySettingsWindowHeight",
+     "type": "String/Text",
+     "description": "Client display settings - Window height. Text. Registry: DesiredVRES. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client display settings Window percent",
+     "parameter": "ClientDisplaySettingsWindowPercent",
+     "type": "Dropdown",
+     "description": "Client display settings - Window percent. Registry: ScreenPercent.",
+     "options": [
+      "1 - 0",
+      "2 - 50%",
+      "3 - 75%",
+      "4 - Other",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Client display settings Shrink work area",
+     "parameter": "ClientDisplaySettingsShrinkWorkArea",
+     "type": "String/Text",
+     "description": "Client display settings - Shrink work area. Text. Registry: TWIShrinkWorkArea. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Client display settings Full screen",
+     "parameter": "ClientDisplaySettingsFullScreen",
+     "type": "Dropdown",
+     "description": "Client display settings - Full screen. Registry: TWIFullScreenMode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local App Access settings",
+     "parameter": "LocalAppAccessSettings",
+     "type": "Dropdown",
+     "description": "Local App Access settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local App Access settings Allow URL Redirection",
+     "parameter": "LocalAppAccessSettingsAllowURLRedirection",
+     "type": "Dropdown",
+     "description": "Local App Access settings - Allow URL Redirection. Registry: ClientHostedAppsURLEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User experience 3",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User experience 3.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User experience 3. Settings: Keyboard shortcuts. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a49ff993f241b9856afb080efd8a0652666b839a759cf5c4d097976a7a780cbc",
+   "variables": [
+    {
+     "name": "Keyboard shortcuts Task List",
+     "parameter": "KeyboardShortcutsTaskList",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Task List. Registry: HotKey1Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts",
+     "parameter": "KeyboardShortcuts",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey1Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Close Application",
+     "parameter": "KeyboardShortcutsCloseApplication",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Close Application. Registry: HotKey2Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 2",
+     "parameter": "KeyboardShortcuts2",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey2Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Toggle Full screen",
+     "parameter": "KeyboardShortcutsToggleFullScreen",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Toggle Full-screen. Registry: HotKey3Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 3",
+     "parameter": "KeyboardShortcuts3",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey3Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Alt Del",
+     "parameter": "KeyboardShortcutsCtrlAltDel",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Alt-Del. Registry: HotKey4Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 4",
+     "parameter": "KeyboardShortcuts4",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey4Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Task Manager",
+     "parameter": "KeyboardShortcutsTaskManager",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Task Manager. Registry: HotKey9Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 5",
+     "parameter": "KeyboardShortcuts5",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey9Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Alt Tab",
+     "parameter": "KeyboardShortcutsAltTab",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Alt-Tab. Registry: HotKey7Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 6",
+     "parameter": "KeyboardShortcuts6",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey7Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Alt Shift Tab",
+     "parameter": "KeyboardShortcutsAltShiftTab",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Alt-Shift-Tab. Registry: HotKey8Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 7",
+     "parameter": "KeyboardShortcuts7",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey8Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Esc",
+     "parameter": "KeyboardShortcutsCtrlEsc",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Esc. Registry: HotKey5Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 8",
+     "parameter": "KeyboardShortcuts8",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey5Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Alt",
+     "parameter": "KeyboardShortcutsCtrlAlt",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Alt. Registry: HotKey6Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 9",
+     "parameter": "KeyboardShortcuts9",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey6Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Latency Reduction",
+     "parameter": "KeyboardShortcutsLatencyReduction",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Latency Reduction. Registry: HotKey10Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 10",
+     "parameter": "KeyboardShortcuts10",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey10Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User experience 4",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User experience 4.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User experience 4. Settings: Keyboard shortcuts, Keyboard settings, Language bar, Remote applications, Power management, Audio through Generic USB Redirection, Enable desktop lock for all standard users, Allow desktop lock on machine, Hotkeys for Desktop viewer. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2e374c9153c08b7f61a4404f23615377f869a677dbc9d72de3e37dce7637f81f",
+   "variables": [
+    {
+     "name": "Keyboard shortcuts Relative Mouse",
+     "parameter": "KeyboardShortcutsRelativeMouse",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Relative Mouse. Registry: HotKey14Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Alt",
+      "Ctrl",
+      "Shift",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts",
+     "parameter": "KeyboardShortcuts",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey14Char.",
+     "options": [
+      "(none) - Disabled -",
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "minus",
+      "plus",
+      "star",
+      "tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Windows key",
+     "parameter": "KeyboardShortcutsWindowsKey",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Windows key. Registry: TransparentKeyPassthrough.",
+     "options": [
+      "Local - Access Local Desktop",
+      "Remote - Access Remote Session",
+      "FullScreenOnly - Access Remote Session in full-screen only",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard settings",
+     "parameter": "KeyboardSettings",
+     "type": "Dropdown",
+     "description": "Keyboard settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard settings Allow dynamic sync",
+     "parameter": "KeyboardSettingsAllowDynamicSync",
+     "type": "Dropdown",
+     "description": "Keyboard settings - Allow dynamic sync. Registry: LocalIME.",
+     "options": [
+      "0 - No",
+      "1 - Yes",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard settings Sync mode on session launch",
+     "parameter": "KeyboardSettingsSyncModeOnSessionLaunch",
+     "type": "Dropdown",
+     "description": "Keyboard settings - Sync mode on session launch. Registry: KeyboardSyncMode.",
+     "options": [
+      "(User Profile) - Sync only once - when session starts",
+      "(Server Default) - Don't sync",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Language bar",
+     "parameter": "LanguageBar",
+     "type": "Dropdown",
+     "description": "Language bar. Registry: DisableLanguageBar.",
+     "options": [
+      "0 - Yes",
+      "1 - No, hide the language bar",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remote applications Application",
+     "parameter": "RemoteApplicationsApplication",
+     "type": "String/Text",
+     "description": "Remote applications - Application. Text. Registry: InitialProgram. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Remote applications Session sharing",
+     "parameter": "RemoteApplicationsSessionSharing",
+     "type": "Dropdown",
+     "description": "Remote applications - Session sharing. Registry: EnableSessionSharing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Power management Prevent system sleep",
+     "parameter": "PowerManagementPreventSystemSleep",
+     "type": "Dropdown",
+     "description": "Power management - Prevent system sleep. Registry: AllowSystemSleep.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Power management Prevent display sleep",
+     "parameter": "PowerManagementPreventDisplaySleep",
+     "type": "Dropdown",
+     "description": "Power management - Prevent display sleep. Registry: AllowDisplaySleep.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Audio through Generic USB Redirection",
+     "parameter": "AudioThroughGenericUSBRedirection",
+     "type": "Dropdown",
+     "description": "Audio through Generic USB Redirection. Registry: HostRenderedAudio, Enable = true, Disable = false.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable desktop lock for all standard users",
+     "parameter": "EnableDesktopLockForAllStandardUsers",
+     "type": "Dropdown",
+     "description": "Enable desktop lock for all standard users. Registry: EnableDesktopLockForAllStandardUsers, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow desktop lock on machine",
+     "parameter": "AllowDesktopLockOnMachine",
+     "type": "Dropdown",
+     "description": "Allow desktop lock on machine. Registry: AllowDesktopLockOnMachine, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hotkeys for Desktop viewer",
+     "parameter": "HotkeysForDesktopViewer",
+     "type": "Dropdown",
+     "description": "Hotkeys for Desktop viewer. Registry: ToggleFullScreenEnabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hotkeys for Desktop viewer Customize fullscreen toggle",
+     "parameter": "HotkeysForDesktopViewerCustomizeFullscreenToggle",
+     "type": "Dropdown",
+     "description": "Hotkeys for Desktop viewer - Customize fullscreen toggle. Registry: FirstKey.",
+     "options": [
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hotkeys for Desktop viewer 2",
+     "parameter": "HotkeysForDesktopViewer2",
+     "type": "Dropdown",
+     "description": "Hotkeys for Desktop viewer - +. Registry: SecondKey.",
+     "options": [
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hotkeys for Desktop viewer 3",
+     "parameter": "HotkeysForDesktopViewer3",
+     "type": "Dropdown",
+     "description": "Hotkeys for Desktop viewer - +. Registry: ThirdKey.",
+     "options": [
+      "F1",
+      "F2",
+      "F3",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Citrix Workspace - User experience 5",
+   "file": "scripts/Citrix/Windows - Computer - Citrix Workspace - User experience 5.ps1",
+   "scope": "Computer",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for the computer. Topic: User experience 5. Settings: Manage Connection Strength Indicator Notifications. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f8367822bc9b5d4c31e8532375f246d434342dbcaa747112c33759694b05d4d6",
+   "variables": [
+    {
+     "name": "Manage Connection Strength Indicator Notifications",
+     "parameter": "ManageConnectionStrengthIndicatorNotifications",
+     "type": "Dropdown",
+     "description": "Manage Connection Strength Indicator Notifications. Registry: EnableCsiNotifications, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Citrix Workspace - Client Engine",
+   "file": "scripts/Citrix/Windows - User - Citrix Workspace - Client Engine.ps1",
+   "scope": "User",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Client Engine. Settings: Allow Legacy Session Sharing. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "72988f5e0dcb2ba43d6272745cd6e351c73282518e8ee47e58e46eac8a0e7e35",
+   "variables": [
+    {
+     "name": "Allow Legacy Session Sharing",
+     "parameter": "AllowLegacySessionSharing",
+     "type": "Dropdown",
+     "description": "Allow Legacy Session Sharing. Registry: AllowLegacySessionSharing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Citrix Workspace - User experience 1",
+   "file": "scripts/Citrix/Windows - User - Citrix Workspace - User experience 1.ps1",
+   "scope": "User",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: User experience 1. Settings: Bidirectional Content Redirection, Bidirectional Content Redirection Overrides, OAuth Redirection, Enable desktop lock, Enable NPS. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9491342ea30c932bbd341db2c543a826368d8cee7fedaeb74dc4d12fe029301c",
+   "variables": [
+    {
+     "name": "Bidirectional Content Redirection",
+     "parameter": "BidirectionalContentRedirection",
+     "type": "Dropdown",
+     "description": "Bidirectional Content Redirection. Registry: AllowBidirectionalContentRedirection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bidirectional Content Redirection Published Application Desktop Name",
+     "parameter": "BidirectionalContentRedirectionPublishedApplicationDesktopName",
+     "type": "String/Text",
+     "description": "Bidirectional Content Redirection - Published Application/Desktop Name. Text. Registry: PublishedAppOrDesktopName. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Bidirectional Content Redirection Above Name is for Published Type",
+     "parameter": "BidirectionalContentRedirectionAboveNameIsForPublishedType",
+     "type": "Dropdown",
+     "description": "Bidirectional Content Redirection - Above Name is for Published Type. Registry: PublishedAppOrDesktopNameType.",
+     "options": [
+      "0 - Application",
+      "1 - Desktop",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Bidirectional Content Redirection Allowed URLs to be redirected to VDA",
+     "parameter": "BidirectionalContentRedirectionAllowedURLsToBeRedirectedToVDA",
+     "type": "String/Text",
+     "description": "Bidirectional Content Redirection - Allowed URLs to be redirected to VDA. Text. Registry: VDAURLs. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Bidirectional Content Redirection Allowed URLs to be redirected to Client",
+     "parameter": "BidirectionalContentRedirectionAllowedURLsToBeRedirectedToClient",
+     "type": "String/Text",
+     "description": "Bidirectional Content Redirection - Allowed URLs to be redirected to Client. Text. Registry: ClientURLs. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Bidirectional Content Redirection Overrides",
+     "parameter": "BidirectionalContentRedirectionOverrides",
+     "type": "String/Text",
+     "description": "Bidirectional Content Redirection Overrides. List of name=value, separate entries with a comma. Disable or Not Configured are also possible.",
+     "options": []
+    },
+    {
+     "name": "OAuth Redirection",
+     "parameter": "OAuthRedirection",
+     "type": "Dropdown",
+     "description": "OAuth Redirection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "OAuth Redirection Pattern",
+     "parameter": "OAuthRedirectionPattern",
+     "type": "String/Text",
+     "description": "OAuth Redirection - Pattern. Text. Registry: Pattern. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "OAuth Redirection Scheme",
+     "parameter": "OAuthRedirectionScheme",
+     "type": "String/Text",
+     "description": "OAuth Redirection - Scheme. Text. Registry: Scheme. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enable desktop lock",
+     "parameter": "EnableDesktopLock",
+     "type": "Dropdown",
+     "description": "Enable desktop lock. Registry: EnableDesktopLockForUser, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable NPS",
+     "parameter": "EnableNPS",
+     "type": "Dropdown",
+     "description": "Enable NPS. Registry: EnableNPS, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Citrix Workspace - User experience 2",
+   "file": "scripts/Citrix/Windows - User - Citrix Workspace - User experience 2.ps1",
+   "scope": "User",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: User experience 2. Settings: Keyboard shortcuts. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "bfbf767aa0cad1705942fd8375fa90dabf942ac44d79c3618593dfd12ec1c34a",
+   "variables": [
+    {
+     "name": "Keyboard shortcuts Task List",
+     "parameter": "KeyboardShortcutsTaskList",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Task List. Registry: HotKey1Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts",
+     "parameter": "KeyboardShortcuts",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey1Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Close Application",
+     "parameter": "KeyboardShortcutsCloseApplication",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Close Application. Registry: HotKey2Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 2",
+     "parameter": "KeyboardShortcuts2",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey2Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Toggle Full screen",
+     "parameter": "KeyboardShortcutsToggleFullScreen",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Toggle Full-screen. Registry: HotKey3Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 3",
+     "parameter": "KeyboardShortcuts3",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey3Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Alt Del",
+     "parameter": "KeyboardShortcutsCtrlAltDel",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Alt-Del. Registry: HotKey4Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 4",
+     "parameter": "KeyboardShortcuts4",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey4Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Task Manager",
+     "parameter": "KeyboardShortcutsTaskManager",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Task Manager. Registry: HotKey9Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 5",
+     "parameter": "KeyboardShortcuts5",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey9Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Alt Tab",
+     "parameter": "KeyboardShortcutsAltTab",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Alt-Tab. Registry: HotKey7Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 6",
+     "parameter": "KeyboardShortcuts6",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey7Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Alt Shift Tab",
+     "parameter": "KeyboardShortcutsAltShiftTab",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Alt-Shift-Tab. Registry: HotKey8Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 7",
+     "parameter": "KeyboardShortcuts7",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey8Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Esc",
+     "parameter": "KeyboardShortcutsCtrlEsc",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Esc. Registry: HotKey5Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 8",
+     "parameter": "KeyboardShortcuts8",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey5Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Ctrl Alt",
+     "parameter": "KeyboardShortcutsCtrlAlt",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Ctrl-Alt. Registry: HotKey6Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 9",
+     "parameter": "KeyboardShortcuts9",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey6Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Latency Reduction",
+     "parameter": "KeyboardShortcutsLatencyReduction",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Latency Reduction. Registry: HotKey10Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts 10",
+     "parameter": "KeyboardShortcuts10",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey10Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Citrix Workspace - User experience 3",
+   "file": "scripts/Citrix/Windows - User - Citrix Workspace - User experience 3.ps1",
+   "scope": "User",
+   "app": "Citrix Workspace",
+   "description": "Sets Citrix Workspace policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: User experience 3. Settings: Keyboard shortcuts. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a3d7ad0f35d957e58c54c42eac4ab9841ea90e0b97f53e9fd7482553fe8ba157",
+   "variables": [
+    {
+     "name": "Keyboard shortcuts Relative Mouse",
+     "parameter": "KeyboardShortcutsRelativeMouse",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Relative Mouse. Registry: HotKey15Shift.",
+     "options": [
+      "(none) - Disabled -",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts",
+     "parameter": "KeyboardShortcuts",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - +. Registry: HotKey15Char.",
+     "options": [
+      "(none) - Disabled -",
+      "tab",
+      "star",
+      "plus",
+      "minus",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Keyboard shortcuts Windows key",
+     "parameter": "KeyboardShortcutsWindowsKey",
+     "type": "Dropdown",
+     "description": "Keyboard shortcuts - Windows key. Registry: TransparentKeyPassthrough.",
+     "options": [
+      "Local - Access Local Desktop",
+      "Remote - Access Remote Session",
+      "FullScreenOnly - Access Remote Session in full-screen only",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

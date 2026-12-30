@@ -1,0 +1,4507 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Edge",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Edge - Copilot and AI",
+   "file": "scripts/Edge/Windows - Computer - Edge - Copilot and AI.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Copilot and AI. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6aef4348c52a57fc085c32ea450bf62bf6098e4dbac8058308ca98fd98192e83",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Commercial Copilot Context Menu Enabled",
+     "parameter": "CommercialCopilotContextMenuEnabled",
+     "type": "Dropdown",
+     "description": "Allow the Copilot compose box and quick actions in the right-click context menu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Compose Inline Enabled",
+     "parameter": "ComposeInlineEnabled",
+     "type": "Dropdown",
+     "description": "Commercial Writing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Address Bar Suggestions Enabled",
+     "parameter": "CopilotAddressBarSuggestionsEnabled",
+     "type": "Dropdown",
+     "description": "Enable Copilot address bar suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Browser Use Allow List",
+     "parameter": "CopilotBrowserUseAllowList",
+     "type": "String/Text",
+     "description": "Allow Copilot browser use on specified URLs. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Browser Use Block List",
+     "parameter": "CopilotBrowserUseBlockList",
+     "type": "String/Text",
+     "description": "Block Copilot browser use on specified URLs. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Copilot Cowork Tool Actions Enabled",
+     "parameter": "CopilotCoworkToolActionsEnabled",
+     "type": "Dropdown",
+     "description": "Allow Copilot to take browser actions on your behalf.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot Page Context",
+     "parameter": "CopilotPageContext",
+     "type": "Dropdown",
+     "description": "Control Copilot access to page context for Microsoft Entra ID profiles.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Entra Copilot Page Context",
+     "parameter": "EdgeEntraCopilotPageContext",
+     "type": "Dropdown",
+     "description": "Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge History AI Search Enabled",
+     "parameter": "EdgeHistoryAISearchEnabled",
+     "type": "Dropdown",
+     "description": "Control access to AI-enhanced search in History.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Reading Mode Service Based Extraction Enabled",
+     "parameter": "EdgeReadingModeServiceBasedExtractionEnabled",
+     "type": "Dropdown",
+     "description": "Enable service-based extraction for Reading Mode in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "M365 Links Auto Open Copilot Enabled",
+     "parameter": "M365LinksAutoOpenCopilotEnabled",
+     "type": "Dropdown",
+     "description": "Automatically open Copilot side pane with contextual insights for links opened from Outlook.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft 365 Copilot Chat Icon Enabled",
+     "parameter": "Microsoft365CopilotChatIconEnabled",
+     "type": "Dropdown",
+     "description": "Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Share Browsing History With Copilot Search Allowed",
+     "parameter": "ShareBrowsingHistoryWithCopilotSearchAllowed",
+     "type": "Dropdown",
+     "description": "Allow sharing tenant-approved browsing history with Microsoft 365 Copilot Search.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Tab Services Enabled",
+     "parameter": "TabServicesEnabled",
+     "type": "Dropdown",
+     "description": "Enable tab organization suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Text Prediction Enabled",
+     "parameter": "TextPredictionEnabled",
+     "type": "Dropdown",
+     "description": "Text prediction enabled by default.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Downloads PDF and Printing",
+   "file": "scripts/Edge/Windows - Computer - Edge - Downloads PDF and Printing.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Downloads PDF and Printing. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0cb82d43c3bcf140523f59b0a1daa963c5fdcd7ecd2708f96d1242a29d80981d",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Exempt File Type Download Warnings",
+     "parameter": "ExemptFileTypeDownloadWarnings",
+     "type": "String/Text",
+     "description": "Disable download file type extension-based warnings for specified file types on domains. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "PDF Secure Mode",
+     "parameter": "PDFSecureMode",
+     "type": "Dropdown",
+     "description": "Secure mode and Certificate-based Digital Signature validation in native PDF reader.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "PDF XFA Enabled",
+     "parameter": "PDFXFAEnabled",
+     "type": "Dropdown",
+     "description": "XFA support in native PDF reader enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Pdf Viewer Out Of Process Iframe Enabled",
+     "parameter": "PdfViewerOutOfProcessIframeEnabled",
+     "type": "Dropdown",
+     "description": "Use out-of-process iframe PDF Viewer.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print Preview Sticky Settings",
+     "parameter": "PrintPreviewStickySettings",
+     "type": "String/Text",
+     "description": "Configure the sticky print preview settings. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Print Sticky Settings",
+     "parameter": "PrintStickySettings",
+     "type": "Dropdown",
+     "description": "Print preview sticky settings.",
+     "options": [
+      "0 - Enable sticky settings for PDF and Webpages",
+      "1 - Disable sticky settings for PDF and Webpages",
+      "2 - Disable sticky settings for PDF",
+      "3 - Disable sticky settings for Webpages",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Printing Webpage Layout",
+     "parameter": "PrintingWebpageLayout",
+     "type": "Dropdown",
+     "description": "Sets layout for printing.",
+     "options": [
+      "0 - Sets layout option as portrait",
+      "1 - Sets layout option as landscape",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick View Office Files Enabled",
+     "parameter": "QuickViewOfficeFilesEnabled",
+     "type": "Dropdown",
+     "description": "Manage QuickView Office files capability in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restore Pdf View",
+     "parameter": "RestorePdfView",
+     "type": "Dropdown",
+     "description": "Restore PDF view.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Downloads Insecure Warnings Enabled",
+     "parameter": "ShowDownloadsInsecureWarningsEnabled",
+     "type": "Dropdown",
+     "description": "Enable insecure download warnings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show PDF Default Recommendations Enabled",
+     "parameter": "ShowPDFDefaultRecommendationsEnabled",
+     "type": "Dropdown",
+     "description": "Allow notifications to set Microsoft Edge as default PDF reader.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use System Print Dialog",
+     "parameter": "UseSystemPrintDialog",
+     "type": "Dropdown",
+     "description": "Print using system print dialog.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "View XFA PDF In IE Mode Allowed File Hash",
+     "parameter": "ViewXFAPDFInIEModeAllowedFileHash",
+     "type": "String/Text",
+     "description": "View XFA-based PDF files using IE Mode for allowed file hash. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "View XFA PDF In IE Mode Allowed Origins",
+     "parameter": "ViewXFAPDFInIEModeAllowedOrigins",
+     "type": "String/Text",
+     "description": "View XFA-based PDF files using IE Mode for allowed file origin. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Enhanced Security and Scareware Blocker",
+   "file": "scripts/Edge/Windows - Computer - Edge - Enhanced Security and Scareware Blocker.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Enhanced Security and Scareware Blocker. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "54a7859d3fe27e978771fc0cfdd44e277b8eb914b001b0dc2666c2df34006e67",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Ads Transparency Enabled",
+     "parameter": "AdsTransparencyEnabled",
+     "type": "Dropdown",
+     "description": "Configure if the ads transparency feature is enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enhance Security Mode",
+     "parameter": "EnhanceSecurityMode",
+     "type": "Dropdown",
+     "description": "Enhance the security state in Microsoft Edge.",
+     "options": [
+      "0 - Standard mode",
+      "1 - Balanced mode",
+      "2 - Strict mode",
+      "3 - (Deprecated) Basic mode",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enhance Security Mode Allow User Bypass",
+     "parameter": "EnhanceSecurityModeAllowUserBypass",
+     "type": "Dropdown",
+     "description": "Allow users to bypass Enhanced Security Mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enhance Security Mode Bypass Intranet",
+     "parameter": "EnhanceSecurityModeBypassIntranet",
+     "type": "Dropdown",
+     "description": "Enhanced Security Mode configuration for Intranet zone sites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enhance Security Mode Bypass List Domains",
+     "parameter": "EnhanceSecurityModeBypassListDomains",
+     "type": "String/Text",
+     "description": "Configure the list of domains for which enhance security mode will not be enforced. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enhance Security Mode Enforce List Domains",
+     "parameter": "EnhanceSecurityModeEnforceListDomains",
+     "type": "String/Text",
+     "description": "Configure the list of domains for which enhance security mode will always be enforced. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Enhance Security Mode Indicator UI Enabled",
+     "parameter": "EnhanceSecurityModeIndicatorUIEnabled",
+     "type": "Dropdown",
+     "description": "Manage the indicator UI of the Enhanced Security Mode (ESM) feature in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Allow List Domains",
+     "parameter": "ScarewareBlockerAllowListDomains",
+     "type": "String/Text",
+     "description": "Configure the list of domains where Microsoft Edge Scareware blockers don't run. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Scareware Blocker Blocks Detected Sites Enabled",
+     "parameter": "ScarewareBlockerBlocksDetectedSitesEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge scareware blocker to block sites detected as potential tech scams.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Protection Enabled",
+     "parameter": "ScarewareBlockerProtectionEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge Scareware blocker protection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Send Detected Sites To SmartScreen Enabled",
+     "parameter": "ScarewareBlockerSendDetectedSitesToSmartScreenEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge Scareware blocker to share URLs of sites detected as potential tech scams with Microsoft Defender SmartScreen.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web Content Filtering Blocked Categories",
+     "parameter": "WebContentFilteringBlockedCategories",
+     "type": "String/Text",
+     "description": "Configure Web Content Filtering. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Extensions",
+   "file": "scripts/Edge/Windows - Computer - Edge - Extensions.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Extensions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ea2d69df8bef964043d6fa5a79d925571bbe4ba35dd43f8850df564c0198d25e",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Control Default State Of Allow Extension From Other Stores Setting Enabled",
+     "parameter": "ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled",
+     "type": "Dropdown",
+     "description": "Configure default state of Allow extensions from other stores setting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Management Extensions Feedback Enabled",
+     "parameter": "EdgeManagementExtensionsFeedbackEnabled",
+     "type": "Dropdown",
+     "description": "Microsoft Edge management extensions feedback enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extension Install Allowlist",
+     "parameter": "ExtensionInstallAllowlist",
+     "type": "String/Text",
+     "description": "Allow specific extensions to be installed. Comma separated extension IDs or store links. Chrome Web Store: store link or ID@chrome. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extension Install Blocklist",
+     "parameter": "ExtensionInstallBlocklist",
+     "type": "String/Text",
+     "description": "Control which extensions cannot be installed. Comma separated extension IDs or store links. Chrome Web Store: store link or ID@chrome. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extension Install Forcelist",
+     "parameter": "ExtensionInstallForcelist",
+     "type": "String/Text",
+     "description": "Control which extensions are installed silently. Comma separated extension IDs or store links. Chrome Web Store: store link or ID@chrome. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Extension Manifest V2 Availability",
+     "parameter": "ExtensionManifestV2Availability",
+     "type": "Dropdown",
+     "description": "Control Manifest v2 extension availability.",
+     "options": [
+      "0 - Default browser behavior",
+      "1 - Manifest v2 is disabled",
+      "2 - Manifest v2 is enabled",
+      "3 - Manifest v2 is enabled for forced extensions only",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extension Settings",
+     "parameter": "ExtensionSettings",
+     "type": "String/Text",
+     "description": "Configure extension management settings. JSON text. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "Mandatory Extensions For InPrivate Navigation",
+     "parameter": "MandatoryExtensionsForInPrivateNavigation",
+     "type": "String/Text",
+     "description": "Specify extensions users must allow in order to navigate using InPrivate mode. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - IE Mode Behavior",
+   "file": "scripts/Edge/Windows - Computer - Edge - IE Mode Behavior.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: IE Mode Behavior. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9089fb27a3de0ee6cde87c89f860a1ecc1e83ae1014e649b71b24015837ecb2c",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Always Use OS Capture",
+     "parameter": "InternetExplorerIntegrationAlwaysUseOSCapture",
+     "type": "Dropdown",
+     "description": "Always use the OS capture engine to avoid issues with capturing Internet Explorer mode tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Always Wait For Unload",
+     "parameter": "InternetExplorerIntegrationAlwaysWaitForUnload",
+     "type": "Dropdown",
+     "description": "Wait for Internet Explorer mode tabs to completely unload before ending the browser session.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Complex Nav Data Types",
+     "parameter": "InternetExplorerIntegrationComplexNavDataTypes",
+     "type": "Dropdown",
+     "description": "Configure whether form data and HTTP headers will be sent when entering or exiting Internet Explorer mode.",
+     "options": [
+      "0 - Do not send form data or headers",
+      "1 - Send form data only",
+      "2 - Send additional headers only",
+      "3 - Send form data and additional headers",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Enhanced Hang Detection",
+     "parameter": "InternetExplorerIntegrationEnhancedHangDetection",
+     "type": "Dropdown",
+     "description": "Configure enhanced hang detection for Internet Explorer mode.",
+     "options": [
+      "0 - Enhanced hang detection disabled",
+      "1 - Enhanced hang detection enabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Level",
+     "parameter": "InternetExplorerIntegrationLevel",
+     "type": "Dropdown",
+     "description": "Configure Internet Explorer integration.",
+     "options": [
+      "0 - None",
+      "1 - Internet Explorer mode",
+      "2 - Internet Explorer 11",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Reload In IE Mode Allowed",
+     "parameter": "InternetExplorerIntegrationReloadInIEModeAllowed",
+     "type": "Dropdown",
+     "description": "Allow unconfigured sites to be reloaded in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Window Open Height Adjustment",
+     "parameter": "InternetExplorerIntegrationWindowOpenHeightAdjustment",
+     "type": "String/Text",
+     "description": "Configure the pixel adjustment between window.open heights sourced from IE mode pages vs. Edge mode pages. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Window Open Width Adjustment",
+     "parameter": "InternetExplorerIntegrationWindowOpenWidthAdjustment",
+     "type": "String/Text",
+     "description": "Configure the pixel adjustment between window.open widths sourced from IE mode pages vs. Edge mode pages. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Mode Clear Data On Exit Enabled",
+     "parameter": "InternetExplorerModeClearDataOnExitEnabled",
+     "type": "Dropdown",
+     "description": "Clear history for IE and IE mode every time you exit.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Mode Enable Save Page As",
+     "parameter": "InternetExplorerModeEnableSavePageAs",
+     "type": "Dropdown",
+     "description": "Allow Save page as in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Mode Tab In Edge Mode Allowed",
+     "parameter": "InternetExplorerModeTabInEdgeModeAllowed",
+     "type": "Dropdown",
+     "description": "Allow sites configured for Internet Explorer mode to open in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Mode Toolbar Button Enabled",
+     "parameter": "InternetExplorerModeToolbarButtonEnabled",
+     "type": "Dropdown",
+     "description": "Show the Reload in Internet Explorer mode button in the toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Set Foreground When Active",
+     "parameter": "InternetExplorerSetForegroundWhenActive",
+     "type": "Dropdown",
+     "description": "Keep the active Microsoft Edge window with an Internet Explorer mode tab always in the foreground.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Zoom Display",
+     "parameter": "InternetExplorerZoomDisplay",
+     "type": "Dropdown",
+     "description": "Display zoom in IE Mode tabs with DPI Scale included like it is in Internet Explorer.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - IE Mode Sites and Local Files",
+   "file": "scripts/Edge/Windows - Computer - Edge - IE Mode Sites and Local Files.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: IE Mode Sites and Local Files. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0f4505a1f903fdb158fd023a98e76870bca4760a94d25d58fbb7ce1644493e6b",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Delay Navigations For Initial Site List Download",
+     "parameter": "DelayNavigationsForInitialSiteListDownload",
+     "type": "Dropdown",
+     "description": "Require that the Enterprise Mode Site List is available before tab navigation.",
+     "options": [
+      "0 - None",
+      "1 - All eligible navigations",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enterprise Mode Site List Manager Allowed",
+     "parameter": "EnterpriseModeSiteListManagerAllowed",
+     "type": "Dropdown",
+     "description": "Allow access to the Enterprise Mode Site List Manager tool.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Internet Explorer Redirect UX For Incompatible Sites Enabled",
+     "parameter": "HideInternetExplorerRedirectUXForIncompatibleSitesEnabled",
+     "type": "Dropdown",
+     "description": "Hide the one-time redirection dialog and the banner on Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Cloud Neutral Sites Reporting",
+     "parameter": "InternetExplorerIntegrationCloudNeutralSitesReporting",
+     "type": "String/Text",
+     "description": "Configure reporting of potentially misconfigured neutral site URLs to the M365 Admin Center Site Lists app. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Cloud Site List",
+     "parameter": "InternetExplorerIntegrationCloudSiteList",
+     "type": "String/Text",
+     "description": "Configure the Enterprise Mode Cloud Site List. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Cloud User Sites Reporting",
+     "parameter": "InternetExplorerIntegrationCloudUserSitesReporting",
+     "type": "String/Text",
+     "description": "Configure reporting of IE Mode user list entries to the M365 Admin Center Site Lists app. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Local File Allowed",
+     "parameter": "InternetExplorerIntegrationLocalFileAllowed",
+     "type": "Dropdown",
+     "description": "Allow launching of local files in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Local File Extension Allow List",
+     "parameter": "InternetExplorerIntegrationLocalFileExtensionAllowList",
+     "type": "String/Text",
+     "description": "Open local files in Internet Explorer mode file extension allow list. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Local File Show Context Menu",
+     "parameter": "InternetExplorerIntegrationLocalFileShowContextMenu",
+     "type": "Dropdown",
+     "description": "Show context menu to open a file:// link in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Local Mht File Allowed",
+     "parameter": "InternetExplorerIntegrationLocalMhtFileAllowed",
+     "type": "Dropdown",
+     "description": "Allow local MHTML files to open automatically in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Local Site List Expiration Days",
+     "parameter": "InternetExplorerIntegrationLocalSiteListExpirationDays",
+     "type": "String/Text",
+     "description": "Specify the number of days that a site remains on the local IE mode site list. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Site List",
+     "parameter": "InternetExplorerIntegrationSiteList",
+     "type": "String/Text",
+     "description": "Configure the Enterprise Mode Site List. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Site List Refresh Interval",
+     "parameter": "InternetExplorerIntegrationSiteListRefreshInterval",
+     "type": "String/Text",
+     "description": "Configure how frequently the Enterprise Mode Site List is refreshed. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Internet Explorer Integration Site Redirect",
+     "parameter": "InternetExplorerIntegrationSiteRedirect",
+     "type": "Dropdown",
+     "description": "Specify how \"in-page\" navigations to unconfigured sites behave when started from Internet Explorer mode pages.",
+     "options": [
+      "0 - Default",
+      "1 - Keep only automatic navigations in Internet Explorer mode",
+      "2 - Keep all in-page navigations in Internet Explorer mode",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Zone Identifier Mht File Allowed",
+     "parameter": "InternetExplorerIntegrationZoneIdentifierMhtFileAllowed",
+     "type": "Dropdown",
+     "description": "Automatically open downloaded MHT or MHTML files from the web in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Navigation Delay For Initial Site List Download Timeout",
+     "parameter": "NavigationDelayForInitialSiteListDownloadTimeout",
+     "type": "String/Text",
+     "description": "Set a timeout for delay of tab navigation for the Enterprise Mode Site List. Whole number. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Redirect Sites From Internet Explorer Prevent BHO Install",
+     "parameter": "RedirectSitesFromInternetExplorerPreventBHOInstall",
+     "type": "Dropdown",
+     "description": "Prevent install of the BHO to redirect incompatible sites from Internet Explorer to Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Redirect Sites From Internet Explorer Redirect Mode",
+     "parameter": "RedirectSitesFromInternetExplorerRedirectMode",
+     "type": "Dropdown",
+     "description": "Redirect incompatible sites from Internet Explorer to Microsoft Edge.",
+     "options": [
+      "0 - Prevent redirection",
+      "1 - Redirect sites based on the incompatible sites sitelist",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Send Intranet To Internet Explorer",
+     "parameter": "SendIntranetToInternetExplorer",
+     "type": "Dropdown",
+     "description": "Send all intranet sites to Internet Explorer.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Import",
+   "file": "scripts/Edge/Windows - Computer - Edge - Import.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Import. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "43b9d279568a362885da48f59c97425eebd538229aca8f5bc744c65328e3b9e2",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Delete Data On Migration",
+     "parameter": "DeleteDataOnMigration",
+     "type": "Dropdown",
+     "description": "Delete old browser data on migration.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Browser Settings",
+     "parameter": "ImportBrowserSettings",
+     "type": "Dropdown",
+     "description": "Allow importing of browser settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Cookies",
+     "parameter": "ImportCookies",
+     "type": "Dropdown",
+     "description": "Allow importing of Cookies.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Extensions",
+     "parameter": "ImportExtensions",
+     "type": "Dropdown",
+     "description": "Allow importing of extensions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Favorites",
+     "parameter": "ImportFavorites",
+     "type": "Dropdown",
+     "description": "Allow importing of favorites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import On Each Launch",
+     "parameter": "ImportOnEachLaunch",
+     "type": "Dropdown",
+     "description": "Allow import of data from Chrome on each Microsoft Edge launch.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Open Tabs",
+     "parameter": "ImportOpenTabs",
+     "type": "Dropdown",
+     "description": "Allow importing of open tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Payment Info",
+     "parameter": "ImportPaymentInfo",
+     "type": "Dropdown",
+     "description": "Allow importing of payment info.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Shortcuts",
+     "parameter": "ImportShortcuts",
+     "type": "Dropdown",
+     "description": "Allow importing of shortcuts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Startup Page Settings",
+     "parameter": "ImportStartupPageSettings",
+     "type": "Dropdown",
+     "description": "Allow importing of startup page settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Languages and Reading",
+   "file": "scripts/Edge/Windows - Computer - Edge - Languages and Reading.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Languages and Reading. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "dee9f644e5b3010ef072860ec44852add80b46d72f38ce4a3d7b0349c3909526",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Allow Surf Game",
+     "parameter": "AllowSurfGame",
+     "type": "Dropdown",
+     "description": "Allow surf game.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow System Notifications",
+     "parameter": "AllowSystemNotifications",
+     "type": "Dropdown",
+     "description": "Allows system notifications.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Online Text To Speech",
+     "parameter": "ConfigureOnlineTextToSpeech",
+     "type": "Dropdown",
+     "description": "Configure Online Text To Speech.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Define Preferred Languages",
+     "parameter": "DefinePreferredLanguages",
+     "type": "String/Text",
+     "description": "Define an ordered list of preferred languages that websites should display in if the site supports the language. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Microsoft Editor Proofing Enabled",
+     "parameter": "MicrosoftEditorProofingEnabled",
+     "type": "Dropdown",
+     "description": "Spell checking provided by Microsoft Editor.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Editor Synonyms Enabled",
+     "parameter": "MicrosoftEditorSynonymsEnabled",
+     "type": "Dropdown",
+     "description": "Synonyms are provided when using Microsoft Editor spell checker.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Read Aloud Enabled",
+     "parameter": "ReadAloudEnabled",
+     "type": "Dropdown",
+     "description": "Enable Read Aloud feature in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smart Actions Block List",
+     "parameter": "SmartActionsBlockList",
+     "type": "String/Text",
+     "description": "Block smart actions for a list of services. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Management and Updates",
+   "file": "scripts/Edge/Windows - Computer - Edge - Management and Updates.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Management and Updates. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "277f3367abed754c4ac24c5d15a8038ad14ec141b655ab5b90b80c249cab6476",
+   "variables": [
+    {
+     "name": "Component Updates Mode",
+     "parameter": "ComponentUpdatesMode",
+     "type": "Dropdown",
+     "description": "Configure component updates.",
+     "options": [
+      "0 - Enable updates for all components",
+      "1 - Enable updates for only critical components",
+      "2 - Disable updates for all components (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure View In File Explorer",
+     "parameter": "ConfigureViewInFileExplorer",
+     "type": "String/Text",
+     "description": "Configure the View in File Explorer feature for SharePoint pages in Microsoft Edge. JSON text. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "Custom Help Link",
+     "parameter": "CustomHelpLink",
+     "type": "String/Text",
+     "description": "Specify custom help link. Text. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "Edge Management Enabled",
+     "parameter": "EdgeManagementEnabled",
+     "type": "Dropdown",
+     "description": "Microsoft Edge management enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Management Enrollment Token",
+     "parameter": "EdgeManagementEnrollmentToken",
+     "type": "String/Text",
+     "description": "Microsoft Edge management enrollment token. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Management Policy Overrides Platform Policy",
+     "parameter": "EdgeManagementPolicyOverridesPlatformPolicy",
+     "type": "Dropdown",
+     "description": "Microsoft Edge management service policy overrides platform policy.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Management User Policy Overrides Cloud Machine Policy",
+     "parameter": "EdgeManagementUserPolicyOverridesCloudMachinePolicy",
+     "type": "Dropdown",
+     "description": "Allow cloud-based Microsoft Edge management service user policies to override local user policies.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Experimentation And Configuration Service Control",
+     "parameter": "ExperimentationAndConfigurationServiceControl",
+     "type": "Dropdown",
+     "description": "Control communication with the Experimentation and Configuration Service.",
+     "options": [
+      "2 - Retrieve configurations and experiments",
+      "1 - Retrieve configurations only",
+      "0 - Disable communication with the Experimentation and Configuration Service",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Feature Flag Overrides Control",
+     "parameter": "FeatureFlagOverridesControl",
+     "type": "Dropdown",
+     "description": "Configure users ability to override feature flags.",
+     "options": [
+      "2 - Allow users to override feature flags using command line arguments only",
+      "1 - Allow users to override feature flags",
+      "0 - Prevent users from overriding feature flags",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Relaunch Notification",
+     "parameter": "RelaunchNotification",
+     "type": "Dropdown",
+     "description": "Notify a user that a browser restart is recommended or required for pending updates.",
+     "options": [
+      "1 - Recommended - Show a recurring prompt to the user indicating that a restart...",
+      "2 - Required - Show a recurring prompt to the user indicating that a restart is...",
+      "5 - Smart - Restart when the user is idle or away, or automatically after a...",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Network Certificates and Permissions",
+   "file": "scripts/Edge/Windows - Computer - Edge - Network Certificates and Permissions.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Network Certificates and Permissions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "efdaa34db3e8759db17a14b10eb4fe23ad41223c9a0f4f1889e75bba24564ebe",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Default Automatic Downloads Setting",
+     "parameter": "DefaultAutomaticDownloadsSetting",
+     "type": "Dropdown",
+     "description": "Default automatic downloads setting.",
+     "options": [
+      "1 - Allow all websites to perform multiple downloads without requiring a user...",
+      "2 - Prevent all websites from performing multiple downloads, even after a user...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Share Additional OS Region Setting",
+     "parameter": "DefaultShareAdditionalOSRegionSetting",
+     "type": "Dropdown",
+     "description": "Set the default \"share additional operating system region\" setting.",
+     "options": [
+      "0 - Limited",
+      "1 - Always share the OS Regional format",
+      "2 - Never share the OS Regional format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Intranet File Links Enabled",
+     "parameter": "IntranetFileLinksEnabled",
+     "type": "Dropdown",
+     "description": "Allow intranet zone file URL links from Microsoft Edge to open in Windows File Explorer.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Pac My Ip Address IPv4 Probe Address",
+     "parameter": "PacMyIpAddressIPv4ProbeAddress",
+     "type": "String/Text",
+     "description": "Set the IPv4 route-probe address for PAC scripts. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Pac My Ip Address IPv6 Probe Address",
+     "parameter": "PacMyIpAddressIPv6ProbeAddress",
+     "type": "String/Text",
+     "description": "Set the IPv6 route-probe address for PAC scripts. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Proxy Override Rules",
+     "parameter": "ProxyOverrideRules",
+     "type": "String/Text",
+     "description": "Proxy override rules (JSON). JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "TLS Cipher Suite Deny List",
+     "parameter": "TLSCipherSuiteDenyList",
+     "type": "String/Text",
+     "description": "Specify the TLS cipher suites to disable. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Win Http Proxy Resolver Enabled",
+     "parameter": "WinHttpProxyResolverEnabled",
+     "type": "Dropdown",
+     "description": "Use Windows proxy resolver.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Windows Hello For HTTP Auth Enabled",
+     "parameter": "WindowsHelloForHTTPAuthEnabled",
+     "type": "Dropdown",
+     "description": "Windows Hello For HTTP Auth Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - New Tab Page",
+   "file": "scripts/Edge/Windows - Computer - Edge - New Tab Page.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: New Tab Page. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8d3ae27ba973bbb5cd3c64cecaf61dcedf47a8f73e94e8bf7b8d99630aa25aa5",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "AIGen Themes Enabled",
+     "parameter": "AIGenThemesEnabled",
+     "type": "Dropdown",
+     "description": "Enables DALL-E themes generation.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot New Tab Page Enabled",
+     "parameter": "CopilotNewTabPageEnabled",
+     "type": "Dropdown",
+     "description": "Enable the Copilot new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Allowed Background Types",
+     "parameter": "NewTabPageAllowedBackgroundTypes",
+     "type": "Dropdown",
+     "description": "Configure the background types allowed for the new tab page layout.",
+     "options": [
+      "1 - Disable daily background image type",
+      "2 - Disable custom background image type",
+      "3 - Disable all background image types",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page App Launcher Enabled",
+     "parameter": "NewTabPageAppLauncherEnabled",
+     "type": "Dropdown",
+     "description": "Hide App Launcher on Microsoft Edge new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Bing Chat Enabled",
+     "parameter": "NewTabPageBingChatEnabled",
+     "type": "Dropdown",
+     "description": "Disable Bing chat entry-points on Microsoft Edge Enterprise new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Company Logo Backplate Color",
+     "parameter": "NewTabPageCompanyLogoBackplateColor",
+     "type": "String/Text",
+     "description": "Set the company logo backplate color on the new tab page. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "New Tab Page Company Logo Enabled",
+     "parameter": "NewTabPageCompanyLogoEnabled",
+     "type": "Dropdown",
+     "description": "Hide the company logo on the Microsoft Edge new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Hide Default Top Sites",
+     "parameter": "NewTabPageHideDefaultTopSites",
+     "type": "Dropdown",
+     "description": "Hide the default top sites from the new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Managed Quick Links",
+     "parameter": "NewTabPageManagedQuickLinks",
+     "type": "String/Text",
+     "description": "Set new tab page quick links. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "New Tab Page Prerender Enabled",
+     "parameter": "NewTabPagePrerenderEnabled",
+     "type": "Dropdown",
+     "description": "Enable preload of the new tab page for faster rendering.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Quick Links Enabled",
+     "parameter": "NewTabPageQuickLinksEnabled",
+     "type": "Dropdown",
+     "description": "Allow quick links on the new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Search Box",
+     "parameter": "NewTabPageSearchBox",
+     "type": "Dropdown",
+     "description": "Configure the new tab page search box experience.",
+     "options": [
+      "bing - Search box (Recommended)",
+      "redirect - Address bar",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - News and Promotions",
+   "file": "scripts/Edge/Windows - Computer - Edge - News and Promotions.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: News and Promotions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "14cade4a1d2f621766abdb032c570080175747d243697c8b7d14f267030531c0",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Bing Ads Suppression",
+     "parameter": "BingAdsSuppression",
+     "type": "Dropdown",
+     "description": "Block all ads on Bing search results.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure NTP Feed Tab Visibility",
+     "parameter": "ConfigureNTPFeedTabVisibility",
+     "type": "Dropdown",
+     "description": "Configure whether the Discover or Work feed tabs are shown on the Copilot new tab page.",
+     "options": [
+      "0 - Enable both Work and Discover tabs",
+      "1 - Enable only Work tab",
+      "2 - Enable only Discover tab",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Browser Settings Campaign Enabled",
+     "parameter": "DefaultBrowserSettingsCampaignEnabled",
+     "type": "Dropdown",
+     "description": "Enables default browser settings campaigns.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Shopping Assistant Enabled",
+     "parameter": "EdgeShoppingAssistantEnabled",
+     "type": "Dropdown",
+     "description": "Shopping in Microsoft Edge Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft Edge Insider Promotion Enabled",
+     "parameter": "MicrosoftEdgeInsiderPromotionEnabled",
+     "type": "Dropdown",
+     "description": "Microsoft Edge Insider Promotion Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Content Enabled",
+     "parameter": "NewTabPageContentEnabled",
+     "type": "Dropdown",
+     "description": "Allow Microsoft content on the new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Pinning Wizard Allowed",
+     "parameter": "PinningWizardAllowed",
+     "type": "Dropdown",
+     "description": "Allow Pin to taskbar wizard.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set NTP Default Feed Tab",
+     "parameter": "SetNTPDefaultFeedTab",
+     "type": "Dropdown",
+     "description": "Set the default Copilot new tab page feed tab to Work or Discover.",
+     "options": [
+      "0 - Work",
+      "1 - Discover",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Microsoft Rewards",
+     "parameter": "ShowMicrosoftRewards",
+     "type": "Dropdown",
+     "description": "Show Microsoft Rewards experiences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Recommendations Enabled",
+     "parameter": "ShowRecommendationsEnabled",
+     "type": "Dropdown",
+     "description": "Allow feature recommendations and browser assistance notifications from Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Spotlight Experiences And Recommendations Enabled",
+     "parameter": "SpotlightExperiencesAndRecommendationsEnabled",
+     "type": "Dropdown",
+     "description": "Choose whether users can receive customized background images and text, suggestions, notifications, and tips for Microsoft services.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Whats New Page For Entra Profiles Enabled",
+     "parameter": "WhatsNewPageForEntraProfilesEnabled",
+     "type": "Dropdown",
+     "description": "Control whether an informational webpage for Edge for Business is shown in the new tab after major browser updates.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Passwords and Autofill",
+   "file": "scripts/Edge/Windows - Computer - Edge - Passwords and Autofill.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Passwords and Autofill. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "81d51bc3f3037c3cde3693904b86fd4fa773f2d20ae13c5be477769a9ee4d54f",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Autofill Memberships Enabled",
+     "parameter": "AutofillMembershipsEnabled",
+     "type": "Dropdown",
+     "description": "Save and fill memberships.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Autofill Ml Enabled",
+     "parameter": "EdgeAutofillMlEnabled",
+     "type": "Dropdown",
+     "description": "Machine learning powered autofill suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Delete On Browser Close Enabled",
+     "parameter": "PasswordDeleteOnBrowserCloseEnabled",
+     "type": "Dropdown",
+     "description": "Prevent passwords from being deleted if any Edge settings is enabled to delete browsing data when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Export Enabled",
+     "parameter": "PasswordExportEnabled",
+     "type": "Dropdown",
+     "description": "Enable exporting saved passwords from Password Manager.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Generator Enabled",
+     "parameter": "PasswordGeneratorEnabled",
+     "type": "Dropdown",
+     "description": "Allow users to get a strong password suggestion whenever they are creating an account online.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Manager Restrict Length Enabled",
+     "parameter": "PasswordManagerRestrictLengthEnabled",
+     "type": "Dropdown",
+     "description": "Restrict the length of passwords that can be saved in the Password Manager.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Monitor Allowed",
+     "parameter": "PasswordMonitorAllowed",
+     "type": "Dropdown",
+     "description": "Allow users to be alerted if their passwords are found to be unsafe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Protection Warning Trigger",
+     "parameter": "PasswordProtectionWarningTrigger",
+     "type": "Dropdown",
+     "description": "Configure password protection warning trigger.",
+     "options": [
+      "0 - Password protection warning is off",
+      "1 - Password protection warning is triggered by password reuse",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Reveal Enabled",
+     "parameter": "PasswordRevealEnabled",
+     "type": "Dropdown",
+     "description": "Enable Password reveal button.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Primary Password Setting",
+     "parameter": "PrimaryPasswordSetting",
+     "type": "Dropdown",
+     "description": "Configures a setting that asks users to enter their device password while using password autofill.",
+     "options": [
+      "0 - Automatically",
+      "1 - With device password",
+      "2 - With custom primary password",
+      "3 - Autofill off",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Performance and Sleeping Tabs",
+   "file": "scripts/Edge/Windows - Computer - Edge - Performance and Sleeping Tabs.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Performance and Sleeping Tabs. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a0c8f4845ec5872332ac68cfd3e05364fb35d8c2325e63fca26387863fddaf51",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Auto Discard Sleeping Tabs Enabled",
+     "parameter": "AutoDiscardSleepingTabsEnabled",
+     "type": "Dropdown",
+     "description": "Configure auto discard sleeping tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extensions Performance Detector Enabled",
+     "parameter": "ExtensionsPerformanceDetectorEnabled",
+     "type": "Dropdown",
+     "description": "Extensions Performance Detector enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Headless Mode Enabled",
+     "parameter": "HeadlessModeEnabled",
+     "type": "Dropdown",
+     "description": "Control use of the Headless Mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "RAM Resource Controls Enabled",
+     "parameter": "RAMResourceControlsEnabled",
+     "type": "Dropdown",
+     "description": "Enable RAM (memory) resource controls.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sleeping Tabs Blocked For Urls",
+     "parameter": "SleepingTabsBlockedForUrls",
+     "type": "String/Text",
+     "description": "Block sleeping tabs on specific sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Sleeping Tabs Enabled",
+     "parameter": "SleepingTabsEnabled",
+     "type": "Dropdown",
+     "description": "Configure sleeping tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sleeping Tabs Timeout",
+     "parameter": "SleepingTabsTimeout",
+     "type": "Dropdown",
+     "description": "Set the background tab inactivity timeout for sleeping tabs.",
+     "options": [
+      "30 - 30 seconds of inactivity",
+      "300 - 5 minutes of inactivity",
+      "900 - 15 minutes of inactivity",
+      "1800 - 30 minutes of inactivity",
+      "3600 - 1 hour of inactivity",
+      "7200 - 2 hours of inactivity",
+      "10800 - 3 hours of inactivity",
+      "21600 - 6 hours of inactivity",
+      "43200 - 12 hours of inactivity",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Privacy and Browsing Data",
+   "file": "scripts/Edge/Windows - Computer - Edge - Privacy and Browsing Data.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Privacy and Browsing Data. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "517ff3934ec7683a38d0e6f15cfa90674df365e07c9fe4500102bc7d909a1e48",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Allow Tracking For Urls",
+     "parameter": "AllowTrackingForUrls",
+     "type": "String/Text",
+     "description": "Configure tracking prevention exceptions for specific sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Clear Browsing Data On Exit",
+     "parameter": "ClearBrowsingDataOnExit",
+     "type": "Dropdown",
+     "description": "Clear browsing data when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Clear Cached Images And Files On Exit",
+     "parameter": "ClearCachedImagesAndFilesOnExit",
+     "type": "Dropdown",
+     "description": "Clear cached images and files when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Do Not Track",
+     "parameter": "ConfigureDoNotTrack",
+     "type": "Dropdown",
+     "description": "Configure Do Not Track.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Diagnostic Data",
+     "parameter": "DiagnosticData",
+     "type": "Dropdown",
+     "description": "Send required and optional diagnostic data about browser usage.",
+     "options": [
+      "0 - Off (Not recommended)",
+      "1 - Required data",
+      "2 - Optional data",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge 3P Serp Telemetry Enabled",
+     "parameter": "Edge3PSerpTelemetryEnabled",
+     "type": "Dropdown",
+     "description": "Edge 3P SERP Telemetry Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Asset Delivery Service Enabled",
+     "parameter": "EdgeAssetDeliveryServiceEnabled",
+     "type": "Dropdown",
+     "description": "Allow features to download assets from the Asset Delivery Service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "In App Support Enabled",
+     "parameter": "InAppSupportEnabled",
+     "type": "Dropdown",
+     "description": "In-app support Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "InPrivate Mode Availability",
+     "parameter": "InPrivateModeAvailability",
+     "type": "Dropdown",
+     "description": "Configure InPrivate mode availability.",
+     "options": [
+      "0 - InPrivate mode available",
+      "1 - InPrivate mode disabled",
+      "2 - InPrivate mode forced",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "InPrivate Mode Url Allowlist",
+     "parameter": "InPrivateModeUrlAllowlist",
+     "type": "String/Text",
+     "description": "Allow access to a list of URLs in InPrivate mode. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "InPrivate Mode Url Blocklist",
+     "parameter": "InPrivateModeUrlBlocklist",
+     "type": "String/Text",
+     "description": "Block access to a list of URLs in InPrivate mode. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Personalization Reporting Enabled",
+     "parameter": "PersonalizationReportingEnabled",
+     "type": "Dropdown",
+     "description": "Allow personalization of ads, Microsoft Edge, search, news and other Microsoft services by sending browsing history, favorites and collections, usage and other browsing data to Microsoft.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Resolve Navigation Errors Use Web Service",
+     "parameter": "ResolveNavigationErrorsUseWebService",
+     "type": "Dropdown",
+     "description": "Enable resolution of navigation errors using a web service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save Cookies On Exit",
+     "parameter": "SaveCookiesOnExit",
+     "type": "String/Text",
+     "description": "Save cookies when Microsoft Edge closes. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Tracking Prevention",
+     "parameter": "TrackingPrevention",
+     "type": "Dropdown",
+     "description": "Block tracking of users' web-browsing activity.",
+     "options": [
+      "0 - Off (no tracking prevention)",
+      "1 - Basic (blocks harmful trackers, content and ads will be personalized)",
+      "2 - Balanced (blocks harmful trackers and trackers from sites user has not...",
+      "3 - Strict (blocks harmful trackers and majority of trackers from all sites,...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Url Diagnostic Data Enabled",
+     "parameter": "UrlDiagnosticDataEnabled",
+     "type": "Dropdown",
+     "description": "URL reporting in Edge diagnostic data enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Profiles",
+   "file": "scripts/Edge/Windows - Computer - Edge - Profiles.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Profiles. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9535a5ae9a24f8f8173eb78b511f2ca6801b4d55dcc7019d731d90fba3eed700",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Automatic Profile Switching Site List",
+     "parameter": "AutomaticProfileSwitchingSiteList",
+     "type": "String/Text",
+     "description": "Configure the automatic profile switching site list. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Browser Add Profile Enabled",
+     "parameter": "BrowserAddProfileEnabled",
+     "type": "Dropdown",
+     "description": "Enable profile creation from the Identity flyout menu or the Settings page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Default Profile Enabled",
+     "parameter": "EdgeDefaultProfileEnabled",
+     "type": "String/Text",
+     "description": "Default Profile Setting Enabled. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Open External Links With App Specified Profile",
+     "parameter": "EdgeOpenExternalLinksWithAppSpecifiedProfile",
+     "type": "Dropdown",
+     "description": "Prioritize App specified profile to open external links.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Open External Links With Primary Work Profile Enabled",
+     "parameter": "EdgeOpenExternalLinksWithPrimaryWorkProfileEnabled",
+     "type": "Dropdown",
+     "description": "Use Primary Work Profile as default to open external links.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edit Profile Enabled",
+     "parameter": "EditProfileEnabled",
+     "type": "Dropdown",
+     "description": "Enable editing profile in settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Family Safety Settings Enabled",
+     "parameter": "FamilySafetySettingsEnabled",
+     "type": "Dropdown",
+     "description": "Allow users to configure Family safety and Kids Mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Guided Switch Enabled",
+     "parameter": "GuidedSwitchEnabled",
+     "type": "Dropdown",
+     "description": "Guided Switch Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Non Removable Profile Enabled",
+     "parameter": "NonRemovableProfileEnabled",
+     "type": "Dropdown",
+     "description": "Configure whether a user always has a default profile automatically signed in with their work or school account. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Organization Logo Overlay On App Icon Enabled",
+     "parameter": "OrganizationLogoOverlayOnAppIconEnabled",
+     "type": "Dropdown",
+     "description": "Allow your organization's logo from Microsoft Entra to be overlaid on the Microsoft Edge app icon of a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Organizational Branding On Work Profile UI Enabled",
+     "parameter": "OrganizationalBrandingOnWorkProfileUIEnabled",
+     "type": "Dropdown",
+     "description": "Allow the use of your organization's branding assets from Microsoft Entra on the profile-related UI of a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Profile Picker Availability",
+     "parameter": "ProfilePickerAvailability",
+     "type": "Dropdown",
+     "description": "Profile picker availability.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Profile Type In Profile Button Enabled",
+     "parameter": "ProfileTypeInProfileButtonEnabled",
+     "type": "Dropdown",
+     "description": "Controls the display of the profile button label for the work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Shared Links Enabled",
+     "parameter": "SharedLinksEnabled",
+     "type": "Dropdown",
+     "description": "Show links shared from Microsoft 365 apps in History.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Switch Intranet Sites To Work Profile",
+     "parameter": "SwitchIntranetSitesToWorkProfile",
+     "type": "Dropdown",
+     "description": "Switch intranet sites to a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Switch Sites On IE Mode Site List To Work Profile",
+     "parameter": "SwitchSitesOnIEModeSiteListToWorkProfile",
+     "type": "Dropdown",
+     "description": "Switch sites on the IE mode site list to a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Search and Address Bar",
+   "file": "scripts/Edge/Windows - Computer - Edge - Search and Address Bar.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Search and Address Bar. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e1b57b9bb8c0bd65461e6b64f423376b473e44f97f74dabecc9d81d0567b36eb",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Additional Search Box Enabled",
+     "parameter": "AdditionalSearchBoxEnabled",
+     "type": "Dropdown",
+     "description": "Enable additional search box in browser.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address Bar Clipboard Suggest Enabled",
+     "parameter": "AddressBarClipboardSuggestEnabled",
+     "type": "Dropdown",
+     "description": "Enable clipboard suggestions in the address bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address Bar Editing Enabled",
+     "parameter": "AddressBarEditingEnabled",
+     "type": "Dropdown",
+     "description": "Configure address bar editing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address Bar Trending Suggest Enabled",
+     "parameter": "AddressBarTrendingSuggestEnabled",
+     "type": "Dropdown",
+     "description": "Enable Microsoft Bing trending suggestions in the address bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address Bar Work Search Results Enabled",
+     "parameter": "AddressBarWorkSearchResultsEnabled",
+     "type": "Dropdown",
+     "description": "Enable Work Search suggestions in the address bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Friendly URL Format",
+     "parameter": "ConfigureFriendlyURLFormat",
+     "type": "Dropdown",
+     "description": "Configure the default paste format of URLs copied from Microsoft Edge, and determine if additional formats will be available to users.",
+     "options": [
+      "1 - The plain URL without any extra information, such as the page's title. This...",
+      "3 - Titled Hyperlink: A hyperlink that points to the copied URL but whose...",
+      "4 - Deprecated. If set, behaves the same as 'Plain URL'.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Bing Safe Search",
+     "parameter": "ForceBingSafeSearch",
+     "type": "Dropdown",
+     "description": "Enforce Bing SafeSearch.",
+     "options": [
+      "0 - Don't configure search restrictions in Bing",
+      "1 - Configure moderate search restrictions in Bing",
+      "2 - Configure strict search restrictions in Bing",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Go To Intranet Site For Single Word Entry In Address Bar",
+     "parameter": "GoToIntranetSiteForSingleWordEntryInAddressBar",
+     "type": "Dropdown",
+     "description": "Force direct intranet site navigation instead of searching on single word entries in the Address Bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Browser Data Share Enabled",
+     "parameter": "LocalBrowserDataShareEnabled",
+     "type": "Dropdown",
+     "description": "Enable Windows to search local Microsoft Edge browsing data.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Providers Enabled",
+     "parameter": "LocalProvidersEnabled",
+     "type": "Dropdown",
+     "description": "Allow suggestions from local providers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Managed Search Engines",
+     "parameter": "ManagedSearchEngines",
+     "type": "String/Text",
+     "description": "Manage Search Engines. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Filters Enabled",
+     "parameter": "SearchFiltersEnabled",
+     "type": "Dropdown",
+     "description": "Search Filters Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search For Image Enabled",
+     "parameter": "SearchForImageEnabled",
+     "type": "Dropdown",
+     "description": "Search for image enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visual Search Enabled",
+     "parameter": "VisualSearchEnabled",
+     "type": "Dropdown",
+     "description": "Visual search enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Security Hardening and Connectors",
+   "file": "scripts/Edge/Windows - Computer - Edge - Security Hardening and Connectors.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Security Hardening and Connectors. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e2bd307a4954419efdf47790fe7f90d1581283c5bee5a506cf419f0ef74fddd6",
+   "variables": [
+    {
+     "name": "Application Guard Container Proxy",
+     "parameter": "ApplicationGuardContainerProxy",
+     "type": "String/Text",
+     "description": "Application Guard Container Proxy. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Application Guard Favorites Sync Enabled",
+     "parameter": "ApplicationGuardFavoritesSyncEnabled",
+     "type": "Dropdown",
+     "description": "Application Guard Favorites Sync Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Application Guard Passive Mode Enabled",
+     "parameter": "ApplicationGuardPassiveModeEnabled",
+     "type": "Dropdown",
+     "description": "Ignore Application Guard site list configuration and browse Microsoft Edge normally.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Application Guard Traffic Identification Enabled",
+     "parameter": "ApplicationGuardTrafficIdentificationEnabled",
+     "type": "Dropdown",
+     "description": "Application Guard Traffic Identification.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Application Guard Upload Blocking Enabled",
+     "parameter": "ApplicationGuardUploadBlockingEnabled",
+     "type": "Dropdown",
+     "description": "Prevents files from being uploaded while in Application Guard.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Browser Code Integrity Setting",
+     "parameter": "BrowserCodeIntegritySetting",
+     "type": "Dropdown",
+     "description": "Configure browser process code integrity guard setting. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "0 - Do not enable code integrity guard in the browser process.",
+      "1 - Enable code integrity guard audit mode in the browser process.",
+      "2 - Enable code integrity guard enforcement in the browser process.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Browser Legacy Extension Points Blocking Enabled",
+     "parameter": "BrowserLegacyExtensionPointsBlockingEnabled",
+     "type": "Dropdown",
+     "description": "Enable browser legacy extension point blocking.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Built In Push Messaging Client",
+     "parameter": "ForceBuiltInPushMessagingClient",
+     "type": "Dropdown",
+     "description": "Forces Microsoft Edge to use its built-in WNS push client to connect to the Windows Push Notification Service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "On Bulk Data Entry Enterprise Connector",
+     "parameter": "OnBulkDataEntryEnterpriseConnector",
+     "type": "String/Text",
+     "description": "Configuration policy for bulk data entry for Microsoft Edge for Business Data Loss Prevention Connectors. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "On File Attached Enterprise Connector",
+     "parameter": "OnFileAttachedEnterpriseConnector",
+     "type": "String/Text",
+     "description": "Configuration policy for files attached for Microsoft Edge for Business Data Loss Prevention Connectors. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "On Print Enterprise Connector",
+     "parameter": "OnPrintEnterpriseConnector",
+     "type": "String/Text",
+     "description": "Configuration policy for print for Microsoft Edge for Business Data Loss Prevention Connectors. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "On Security Event Enterprise Connector",
+     "parameter": "OnSecurityEventEnterpriseConnector",
+     "type": "String/Text",
+     "description": "Configuration policy for Microsoft Edge for Business Reporting Connectors. JSON text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Sidebar and Workspaces",
+   "file": "scripts/Edge/Windows - Computer - Edge - Sidebar and Workspaces.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Sidebar and Workspaces. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "be287156c5404f56719e4e54f23ea76c46cb723cd028fa94c9fd06e555b24830",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Edge E Drop Enabled",
+     "parameter": "EdgeEDropEnabled",
+     "type": "Dropdown",
+     "description": "Enable Drop feature in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Open In Sidebar Enabled",
+     "parameter": "EdgeOpenInSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Enable open in sidebar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Sidebar App Url Host Allow List",
+     "parameter": "EdgeSidebarAppUrlHostAllowList",
+     "type": "String/Text",
+     "description": "Allow specific apps to be opened in Microsoft Edge sidebar. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Sidebar App Url Host Block List",
+     "parameter": "EdgeSidebarAppUrlHostBlockList",
+     "type": "String/Text",
+     "description": "Control which apps cannot be opened in Microsoft Edge sidebar. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Sidebar App Url Host Force List",
+     "parameter": "EdgeSidebarAppUrlHostForceList",
+     "type": "String/Text",
+     "description": "Control which apps are forced to be shown in Microsoft Edge sidebar. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Sidebar Customize Enabled",
+     "parameter": "EdgeSidebarCustomizeEnabled",
+     "type": "Dropdown",
+     "description": "Enable sidebar customize.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Workspaces Enabled",
+     "parameter": "EdgeWorkspacesEnabled",
+     "type": "Dropdown",
+     "description": "Enable Workspaces.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hubs Sidebar Enabled",
+     "parameter": "HubsSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Show Hubs Sidebar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personalize Top Sites In Customize Sidebar Enabled",
+     "parameter": "PersonalizeTopSitesInCustomizeSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Personalize my top sites in Customize Sidebar enabled by default.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search In Sidebar Enabled",
+     "parameter": "SearchInSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Search in Sidebar enabled.",
+     "options": [
+      "0 - Enable search in sidebar",
+      "1 - Disable search in sidebar for Kids Mode",
+      "2 - Disable search in sidebar",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Searchbar Allowed",
+     "parameter": "SearchbarAllowed",
+     "type": "Dropdown",
+     "description": "Enable the Search bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Searchbar Is Enabled On Startup",
+     "parameter": "SearchbarIsEnabledOnStartup",
+     "type": "Dropdown",
+     "description": "Allow the Search bar at Windows startup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Standalone Hubs Sidebar Enabled",
+     "parameter": "StandaloneHubsSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Standalone Sidebar Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Workspaces Navigation Settings",
+     "parameter": "WorkspacesNavigationSettings",
+     "type": "String/Text",
+     "description": "Configure navigation settings per groups of URLs in Microsoft Edge Workspaces. JSON text. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Sign-in",
+   "file": "scripts/Edge/Windows - Computer - Edge - Sign-in.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Sign-in. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "69e2b2c926fb50019c7616488c482fb97edc901ffcf9fe3d97ae23924714d84b",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "AAD Web Site SSO Using This Profile Enabled",
+     "parameter": "AADWebSiteSSOUsingThisProfileEnabled",
+     "type": "Dropdown",
+     "description": "Single sign-on for work or school sites using this profile enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Blueprint GWA Availability",
+     "parameter": "BlueprintGWAAvailability",
+     "type": "Dropdown",
+     "description": "Control Interactive Brief availability.",
+     "options": [
+      "0 - Interactive Brief is unavailable",
+      "1 - Interactive Brief is available for eligible users",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Browser Signin",
+     "parameter": "BrowserSignin",
+     "type": "Dropdown",
+     "description": "Browser sign-in settings.",
+     "options": [
+      "0 - Disable browser sign-in",
+      "1 - Enable browser sign-in",
+      "2 - Force users to sign-in to use the browser (all profiles)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure On Premises Account Auto Sign In",
+     "parameter": "ConfigureOnPremisesAccountAutoSignIn",
+     "type": "Dropdown",
+     "description": "Configure automatic sign in with an Active Directory domain account when there is no Azure AD domain account.",
+     "options": [
+      "0 - Disabled",
+      "1 - Sign in and make domain account non-removable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Implicit Sign In Enabled",
+     "parameter": "ImplicitSignInEnabled",
+     "type": "Dropdown",
+     "description": "Enable implicit sign-in.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "M365 Auth Popups In Work Enabled",
+     "parameter": "M365AuthPopupsInWorkEnabled",
+     "type": "Dropdown",
+     "description": "Allow M365 authentication popups in work profiles.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "MAM Enabled",
+     "parameter": "MAMEnabled",
+     "type": "Dropdown",
+     "description": "Mobile App Management Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "MAM With Device DLP Enabled",
+     "parameter": "MAMWithDeviceDLPEnabled",
+     "type": "Dropdown",
+     "description": "Allow MAM enrollment when managed device has Purview DLP policy configured.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "MSA Web Site SSO Using This Profile Allowed",
+     "parameter": "MSAWebSiteSSOUsingThisProfileAllowed",
+     "type": "Dropdown",
+     "description": "Allow single sign-on for Microsoft personal sites using this profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Non Microsoft Account Sign In Enabled",
+     "parameter": "NonMicrosoftAccountSignInEnabled",
+     "type": "Dropdown",
+     "description": "Enable sign-in to Microsoft Edge using non-Microsoft accounts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Only On Premises Implicit Signin Enabled",
+     "parameter": "OnlyOnPremisesImplicitSigninEnabled",
+     "type": "Dropdown",
+     "description": "Only on-premises account enabled for implicit sign-in.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Proactive Auth Workflow Enabled",
+     "parameter": "ProactiveAuthWorkflowEnabled",
+     "type": "Dropdown",
+     "description": "Enable proactive authentication.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Restrict Signin To Pattern",
+     "parameter": "RestrictSigninToPattern",
+     "type": "String/Text",
+     "description": "Restrict which accounts can be used to sign in to Microsoft Edge. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Seamless Web To Browser Sign In Enabled",
+     "parameter": "SeamlessWebToBrowserSignInEnabled",
+     "type": "Dropdown",
+     "description": "Seamless Web To Browser Sign-in Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "WAM Auth Below Win10 RS3 Enabled",
+     "parameter": "WAMAuthBelowWin10RS3Enabled",
+     "type": "Dropdown",
+     "description": "WAM for authentication below Windows 10 RS3 enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web To Browser Sign In Enabled",
+     "parameter": "WebToBrowserSignInEnabled",
+     "type": "Dropdown",
+     "description": "Web To Browser Sign-in Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - SmartScreen and Typo Protection",
+   "file": "scripts/Edge/Windows - Computer - Edge - SmartScreen and Typo Protection.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: SmartScreen and Typo Protection. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1d2eb0c96ee8b61982806a17e5aedb088c30adf4d82f67b69dbfa15c76dede37",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Exempt SmartScreen Download Warnings",
+     "parameter": "ExemptSmartScreenDownloadWarnings",
+     "type": "String/Text",
+     "description": "Disable SmartScreen AppRep based warnings for specified file types on specified domains. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prevent SmartScreen Prompt Override",
+     "parameter": "PreventSmartScreenPromptOverride",
+     "type": "Dropdown",
+     "description": "Prevent bypassing Microsoft Defender SmartScreen prompts for sites. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent SmartScreen Prompt Override For Files",
+     "parameter": "PreventSmartScreenPromptOverrideForFiles",
+     "type": "Dropdown",
+     "description": "Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prevent Typosquatting Prompt Override",
+     "parameter": "PreventTyposquattingPromptOverride",
+     "type": "Dropdown",
+     "description": "Prevent bypassing Edge Website Typo Protection prompts for sites. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Allow List Domains",
+     "parameter": "SmartScreenAllowListDomains",
+     "type": "String/Text",
+     "description": "Configure the list of domains for which Microsoft Defender SmartScreen won't trigger warnings. List, separate entries with a comma. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "SmartScreen Dns Requests Enabled",
+     "parameter": "SmartScreenDnsRequestsEnabled",
+     "type": "Dropdown",
+     "description": "Enable Microsoft Defender SmartScreen DNS requests. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Enabled",
+     "parameter": "SmartScreenEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Defender SmartScreen. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen For Trusted Downloads Enabled",
+     "parameter": "SmartScreenForTrustedDownloadsEnabled",
+     "type": "Dropdown",
+     "description": "Force Microsoft Defender SmartScreen checks on downloads from trusted sources. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Pua Enabled",
+     "parameter": "SmartScreenPuaEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Defender SmartScreen to block potentially unwanted apps. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Typosquatting Allow List Domains",
+     "parameter": "TyposquattingAllowListDomains",
+     "type": "String/Text",
+     "description": "Configure the list of domains for which Microsoft Edge Website Typo Protection won't trigger warnings. List, separate entries with a comma. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "Typosquatting Checker Enabled",
+     "parameter": "TyposquattingCheckerEnabled",
+     "type": "Dropdown",
+     "description": "Configure Edge Website Typo Protection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Startup Home Page and Favorites",
+   "file": "scripts/Edge/Windows - Computer - Edge - Startup Home Page and Favorites.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Startup Home Page and Favorites. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3ac56c533108956a1295be00c9658334a6e8884df2e5a2e7ec2cb72bc52e2164",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Ask Before Close Enabled",
+     "parameter": "AskBeforeCloseEnabled",
+     "type": "Dropdown",
+     "description": "Get user confirmation before closing a browser window with multiple tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Auto Import At First Run",
+     "parameter": "AutoImportAtFirstRun",
+     "type": "Dropdown",
+     "description": "Automatically import another browser's data and settings at first run.",
+     "options": [
+      "0 - Automatically imports all supported datatypes and settings from the default...",
+      "1 - Automatically imports all supported datatypes and settings from Internet...",
+      "2 - Automatically imports all supported datatypes and settings from Google Chrome",
+      "3 - Automatically imports all supported datatypes and settings from Safari",
+      "4 - Disables automatic import, and the import section of the first-run...",
+      "5 - Automatically imports all supported datatypes and settings from Mozilla Firefox",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edit Favorites Enabled",
+     "parameter": "EditFavoritesEnabled",
+     "type": "Dropdown",
+     "description": "Allows users to edit favorites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Favorites Bar Enabled",
+     "parameter": "FavoritesBarEnabled",
+     "type": "Dropdown",
+     "description": "Enable favorites bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide First Run Experience",
+     "parameter": "HideFirstRunExperience",
+     "type": "Dropdown",
+     "description": "Hide the First-run experience and splash screen.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hide Restore Dialog Enabled",
+     "parameter": "HideRestoreDialogEnabled",
+     "type": "Dropdown",
+     "description": "Hide restore pages dialog after browser crash.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Launch Edge On Windows Startup Enabled",
+     "parameter": "LaunchEdgeOnWindowsStartupEnabled",
+     "type": "Dropdown",
+     "description": "Launch Microsoft Edge on Windows startup.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Managed Favorites",
+     "parameter": "ManagedFavorites",
+     "type": "String/Text",
+     "description": "Configure favorites. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Restore On Startup User URLs Enabled",
+     "parameter": "RestoreOnStartupUserURLsEnabled",
+     "type": "Dropdown",
+     "description": "Allow users to add and remove their own sites during startup when the RestoreOnStartupURLs policy is configured.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Spawn Ntp On Last Tab Close Enabled",
+     "parameter": "SpawnNtpOnLastTabCloseEnabled",
+     "type": "Dropdown",
+     "description": "Keep Microsoft Edge window open when user closes their last tab.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Startup Boost Enabled",
+     "parameter": "StartupBoostEnabled",
+     "type": "Dropdown",
+     "description": "Enable startup boost.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Sync Profile Data and Kiosk",
+   "file": "scripts/Edge/Windows - Computer - Edge - Sync Profile Data and Kiosk.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Sync Profile Data and Kiosk. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "006ae098fe84341da8da198335114cd71391f7842e5d9cbbd667040f8ca97df9",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Force Sync",
+     "parameter": "ForceSync",
+     "type": "Dropdown",
+     "description": "Force synchronization of browser data and do not show the sync consent prompt.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Force Sync Types",
+     "parameter": "ForceSyncTypes",
+     "type": "String/Text",
+     "description": "Configure the list of types that are included for synchronization. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Kiosk Address Bar Editing Enabled",
+     "parameter": "KioskAddressBarEditingEnabled",
+     "type": "Dropdown",
+     "description": "Configure address bar editing for kiosk mode public browsing experience.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Kiosk Delete Downloads On Exit",
+     "parameter": "KioskDeleteDownloadsOnExit",
+     "type": "Dropdown",
+     "description": "Delete files downloaded as part of kiosk session when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Kiosk Swipe Gestures Enabled",
+     "parameter": "KioskSwipeGesturesEnabled",
+     "type": "Dropdown",
+     "description": "Swipe gestures in Microsoft Edge kiosk mode enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Roaming Profile Location",
+     "parameter": "RoamingProfileLocation",
+     "type": "String/Text",
+     "description": "Set the roaming profile directory. Text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Roaming Profile Support Enabled",
+     "parameter": "RoamingProfileSupportEnabled",
+     "type": "Dropdown",
+     "description": "Enable using roaming copies for Microsoft Edge profile data.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sync Disabled",
+     "parameter": "SyncDisabled",
+     "type": "Dropdown",
+     "description": "Disable synchronization of data using Microsoft sync services.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sync Types List Disabled",
+     "parameter": "SyncTypesListDisabled",
+     "type": "String/Text",
+     "description": "Configure the list of types that are excluded from synchronization. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Toolbar and Layout",
+   "file": "scripts/Edge/Windows - Computer - Edge - Toolbar and Layout.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Toolbar and Layout. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "07e793cf28572609640f8d4958160a01fe7d83165c67e2ed6d7032a86ffb3f3d",
+   "variables": [
+    {
+     "name": "Policy Mode",
+     "parameter": "PolicyMode",
+     "type": "Dropdown",
+     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
+     "options": [
+      "Mandatory",
+      "Recommended"
+     ]
+    },
+    {
+     "name": "Configure Keyboard Shortcuts",
+     "parameter": "ConfigureKeyboardShortcuts",
+     "type": "String/Text",
+     "description": "Configure the list of commands for which to disable keyboard shortcuts. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Configure Share",
+     "parameter": "ConfigureShare",
+     "type": "Dropdown",
+     "description": "Configure the Share experience.",
+     "options": [
+      "0 - Allow using the Share experience",
+      "1 - Don't allow using the Share experience",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Double Click Close Tab Enabled",
+     "parameter": "DoubleClickCloseTabEnabled",
+     "type": "Dropdown",
+     "description": "Double Click feature in Microsoft Edge enabled (only available in China).",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Mouse Gesture Enabled",
+     "parameter": "MouseGestureEnabled",
+     "type": "Dropdown",
+     "description": "Mouse Gesture Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Picture In Picture Overlay Enabled",
+     "parameter": "PictureInPictureOverlayEnabled",
+     "type": "Dropdown",
+     "description": "Enable Picture in Picture overlay feature on supported webpages in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Pin Browser Essentials Toolbar Button",
+     "parameter": "PinBrowserEssentialsToolbarButton",
+     "type": "Dropdown",
+     "description": "Pin browser essentials toolbar button.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick Search Show Mini Menu",
+     "parameter": "QuickSearchShowMiniMenu",
+     "type": "Dropdown",
+     "description": "Enables Microsoft Edge mini menu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remix Availability",
+     "parameter": "RemixAvailability",
+     "type": "Dropdown",
+     "description": "Control Remix availability.",
+     "options": [
+      "0 - Disable Remix",
+      "1 - Force Enable Remix",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remix Bulk Extraction Allowed",
+     "parameter": "RemixBulkExtractionAllowed",
+     "type": "Dropdown",
+     "description": "Allow bulk extraction in Custom Remixes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remix Custom Remixes Allowed",
+     "parameter": "RemixCustomRemixesAllowed",
+     "type": "Dropdown",
+     "description": "Allow Custom Remixes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remix Domain Blocklist",
+     "parameter": "RemixDomainBlocklist",
+     "type": "String/Text",
+     "description": "Block Remix on specified domains. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show Acrobat Subscription Button",
+     "parameter": "ShowAcrobatSubscriptionButton",
+     "type": "Dropdown",
+     "description": "Shows button on native PDF viewer in Microsoft Edge that allows users to sign up for Adobe Acrobat subscription.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Downloads Toolbar Button",
+     "parameter": "ShowDownloadsToolbarButton",
+     "type": "Dropdown",
+     "description": "Show Downloads button on the toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Tab Preview Enabled",
+     "parameter": "ShowTabPreviewEnabled",
+     "type": "Dropdown",
+     "description": "Enable tab preview on hover.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Split Screen Enabled",
+     "parameter": "SplitScreenEnabled",
+     "type": "Dropdown",
+     "description": "Enable split screen feature in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Super Drag Drop Enabled",
+     "parameter": "SuperDragDropEnabled",
+     "type": "Dropdown",
+     "description": "Super Drag Drop Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Vertical Tabs Allowed",
+     "parameter": "VerticalTabsAllowed",
+     "type": "Dropdown",
+     "description": "Configures availability of a vertical layout for tabs on the side of the browser.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge - Web Apps Media and Casting",
+   "file": "scripts/Edge/Windows - Computer - Edge - Web Apps Media and Casting.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets Microsoft Edge policies: Web Apps Media and Casting. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d7084a379491e2b6d8a38b52d8e89f925389de76f338fed2fabe495b6d4b5075",
+   "variables": [
+    {
+     "name": "Auto Launch Protocols Component Enabled",
+     "parameter": "AutoLaunchProtocolsComponentEnabled",
+     "type": "Dropdown",
+     "description": "AutoLaunch Protocols Component Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Click Once Enabled",
+     "parameter": "ClickOnceEnabled",
+     "type": "Dropdown",
+     "description": "Allow users to open files using the ClickOnce protocol.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Direct Invoke Enabled",
+     "parameter": "DirectInvokeEnabled",
+     "type": "Dropdown",
+     "description": "Allow users to open files using the DirectInvoke protocol.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Do Not Silently Block Protocols From Origins",
+     "parameter": "DoNotSilentlyBlockProtocolsFromOrigins",
+     "type": "String/Text",
+     "description": "Define a list of protocols that can not be silently blocked by anti-flood protection. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Disable Dial Protocol For Cast Discovery",
+     "parameter": "EdgeDisableDialProtocolForCastDiscovery",
+     "type": "Dropdown",
+     "description": "Disable DIAL protocol for cast device discovery.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Live Captions Allowed",
+     "parameter": "LiveCaptionsAllowed",
+     "type": "Dropdown",
+     "description": "Live captions allowed.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Speech Recognition Enabled",
+     "parameter": "SpeechRecognitionEnabled",
+     "type": "Dropdown",
+     "description": "Configure Speech Recognition.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Upload From Phone Enabled",
+     "parameter": "UploadFromPhoneEnabled",
+     "type": "Dropdown",
+     "description": "Enable upload files from mobile in Microsoft Edge desktop.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Web Capture Enabled",
+     "parameter": "WebCaptureEnabled",
+     "type": "Dropdown",
+     "description": "Enable the Screenshot (previously named Web Capture) feature in Microsoft Edge.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "WebRtc Localhost Ip Handling",
+     "parameter": "WebRtcLocalhostIpHandling",
+     "type": "Dropdown",
+     "description": "Restrict exposure of local IP address by WebRTC.",
+     "options": [
+      "default - Allow all interfaces. This exposes the local IP address",
+      "default_public_and_private_interfaces - Allow public and private interfaces over http default route. This exposes...",
+      "default_public_interface_only - Allow public interface over http default route. This doesn't expose the...",
+      "disable_non_proxied_udp - Use TCP unless proxy server supports UDP. This doesn't expose the local IP...",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "WebRtc Respect Os Routing Table Enabled",
+     "parameter": "WebRtcRespectOsRoutingTableEnabled",
+     "type": "Dropdown",
+     "description": "Enable support for Windows OS routing table rules when making peer to peer connections via WebRTC.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Import",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Import.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Import. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e718f408648b56c00d47c3f075a3695d4976f53c7a2c9becc1c4ede831055a5d",
+   "variables": [
+    {
+     "name": "Import Browser Settings",
+     "parameter": "ImportBrowserSettings",
+     "type": "Dropdown",
+     "description": "Allow importing of browser settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Cookies",
+     "parameter": "ImportCookies",
+     "type": "Dropdown",
+     "description": "Allow importing of Cookies.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Extensions",
+     "parameter": "ImportExtensions",
+     "type": "Dropdown",
+     "description": "Allow importing of extensions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Favorites",
+     "parameter": "ImportFavorites",
+     "type": "Dropdown",
+     "description": "Allow importing of favorites.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Open Tabs",
+     "parameter": "ImportOpenTabs",
+     "type": "Dropdown",
+     "description": "Allow importing of open tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Payment Info",
+     "parameter": "ImportPaymentInfo",
+     "type": "Dropdown",
+     "description": "Allow importing of payment info.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Shortcuts",
+     "parameter": "ImportShortcuts",
+     "type": "Dropdown",
+     "description": "Allow importing of shortcuts.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Import Startup Page Settings",
+     "parameter": "ImportStartupPageSettings",
+     "type": "Dropdown",
+     "description": "Allow importing of startup page settings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Privacy and Passwords",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Privacy and Passwords.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Privacy and Passwords. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8d0fb280f6c1e504d66526a5e8b01688b7865bb714f1502a84f2a5d69e947acb",
+   "variables": [
+    {
+     "name": "Alternate Error Pages Enabled",
+     "parameter": "AlternateErrorPagesEnabled",
+     "type": "Dropdown",
+     "description": "Suggest similar pages when a webpage can't be found.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Autofill Memberships Enabled",
+     "parameter": "AutofillMembershipsEnabled",
+     "type": "Dropdown",
+     "description": "Save and fill memberships.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Clear Browsing Data On Exit",
+     "parameter": "ClearBrowsingDataOnExit",
+     "type": "Dropdown",
+     "description": "Clear browsing data when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Clear Cached Images And Files On Exit",
+     "parameter": "ClearCachedImagesAndFilesOnExit",
+     "type": "Dropdown",
+     "description": "Clear cached images and files when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge 3P Serp Telemetry Enabled",
+     "parameter": "Edge3PSerpTelemetryEnabled",
+     "type": "Dropdown",
+     "description": "Edge 3P SERP Telemetry Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Asset Delivery Service Enabled",
+     "parameter": "EdgeAssetDeliveryServiceEnabled",
+     "type": "Dropdown",
+     "description": "Allow features to download assets from the Asset Delivery Service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Autofill Ml Enabled",
+     "parameter": "EdgeAutofillMlEnabled",
+     "type": "Dropdown",
+     "description": "Machine learning powered autofill suggestions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Delete On Browser Close Enabled",
+     "parameter": "PasswordDeleteOnBrowserCloseEnabled",
+     "type": "Dropdown",
+     "description": "Prevent passwords from being deleted if any Edge settings is enabled to delete browsing data when Microsoft Edge closes.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Monitor Allowed",
+     "parameter": "PasswordMonitorAllowed",
+     "type": "Dropdown",
+     "description": "Allow users to be alerted if their passwords are found to be unsafe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Password Reveal Enabled",
+     "parameter": "PasswordRevealEnabled",
+     "type": "Dropdown",
+     "description": "Enable Password reveal button.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Resolve Navigation Errors Use Web Service",
+     "parameter": "ResolveNavigationErrorsUseWebService",
+     "type": "Dropdown",
+     "description": "Enable resolution of navigation errors using a web service.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Profiles Sign-in and Sync",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Profiles Sign-in and Sync.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Profiles Sign-in and Sync. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9ea639b0ac918218c3a70ccec75cd1414a1da226d056f62db51073c265c2f556",
+   "variables": [
+    {
+     "name": "AAD Web Site SSO Using This Profile Enabled",
+     "parameter": "AADWebSiteSSOUsingThisProfileEnabled",
+     "type": "Dropdown",
+     "description": "Single sign-on for work or school sites using this profile enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatic Profile Switching Site List",
+     "parameter": "AutomaticProfileSwitchingSiteList",
+     "type": "String/Text",
+     "description": "Configure the automatic profile switching site list. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Edge Open External Links With Primary Work Profile Enabled",
+     "parameter": "EdgeOpenExternalLinksWithPrimaryWorkProfileEnabled",
+     "type": "Dropdown",
+     "description": "Use Primary Work Profile as default to open external links.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "MSA Web Site SSO Using This Profile Allowed",
+     "parameter": "MSAWebSiteSSOUsingThisProfileAllowed",
+     "type": "Dropdown",
+     "description": "Allow single sign-on for Microsoft personal sites using this profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Organization Logo Overlay On App Icon Enabled",
+     "parameter": "OrganizationLogoOverlayOnAppIconEnabled",
+     "type": "Dropdown",
+     "description": "Allow your organization's logo from Microsoft Entra to be overlaid on the Microsoft Edge app icon of a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Organizational Branding On Work Profile UI Enabled",
+     "parameter": "OrganizationalBrandingOnWorkProfileUIEnabled",
+     "type": "Dropdown",
+     "description": "Allow the use of your organization's branding assets from Microsoft Entra on the profile-related UI of a work or school profile.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sync Disabled",
+     "parameter": "SyncDisabled",
+     "type": "Dropdown",
+     "description": "Disable synchronization of data using Microsoft sync services.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Windows Hello For HTTP Auth Enabled",
+     "parameter": "WindowsHelloForHTTPAuthEnabled",
+     "type": "Dropdown",
+     "description": "Windows Hello For HTTP Auth Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Search and Address Bar",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Search and Address Bar.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Search and Address Bar. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "2cde478a1df5e2d9f641db138ea640524968c722e80af29709a77e84be44c0e3",
+   "variables": [
+    {
+     "name": "Address Bar Clipboard Suggest Enabled",
+     "parameter": "AddressBarClipboardSuggestEnabled",
+     "type": "Dropdown",
+     "description": "Enable clipboard suggestions in the address bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Friendly URL Format",
+     "parameter": "ConfigureFriendlyURLFormat",
+     "type": "Dropdown",
+     "description": "Configure the default paste format of URLs copied from Microsoft Edge, and determine if additional formats will be available to users.",
+     "options": [
+      "1 - The plain URL without any extra information, such as the page's title. This...",
+      "3 - Titled Hyperlink: A hyperlink that points to the copied URL but whose...",
+      "4 - Deprecated. If set, behaves the same as 'Plain URL'.",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Browser Data Share Enabled",
+     "parameter": "LocalBrowserDataShareEnabled",
+     "type": "Dropdown",
+     "description": "Enable Windows to search local Microsoft Edge browsing data.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Local Providers Enabled",
+     "parameter": "LocalProvidersEnabled",
+     "type": "Dropdown",
+     "description": "Allow suggestions from local providers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Managed Search Engines",
+     "parameter": "ManagedSearchEngines",
+     "type": "String/Text",
+     "description": "Manage Search Engines. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Search Filters Enabled",
+     "parameter": "SearchFiltersEnabled",
+     "type": "Dropdown",
+     "description": "Search Filters Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visual Search Enabled",
+     "parameter": "VisualSearchEnabled",
+     "type": "Dropdown",
+     "description": "Visual search enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Security and Downloads",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Security and Downloads.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Security and Downloads. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "749f61f4ad80b4fde166ef8f437c4610c2c48be3827de8a47d3e369bf5cec990",
+   "variables": [
+    {
+     "name": "Control Default State Of Allow Extension From Other Stores Setting Enabled",
+     "parameter": "ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled",
+     "type": "Dropdown",
+     "description": "Configure default state of Allow extensions from other stores setting.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Blocks Detected Sites Enabled",
+     "parameter": "ScarewareBlockerBlocksDetectedSitesEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge scareware blocker to block sites detected as potential tech scams.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Protection Enabled",
+     "parameter": "ScarewareBlockerProtectionEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge Scareware blocker protection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Scareware Blocker Send Detected Sites To SmartScreen Enabled",
+     "parameter": "ScarewareBlockerSendDetectedSitesToSmartScreenEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Edge Scareware blocker to share URLs of sites detected as potential tech scams with Microsoft Defender SmartScreen.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Downloads Insecure Warnings Enabled",
+     "parameter": "ShowDownloadsInsecureWarningsEnabled",
+     "type": "Dropdown",
+     "description": "Enable insecure download warnings.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Dns Requests Enabled",
+     "parameter": "SmartScreenDnsRequestsEnabled",
+     "type": "Dropdown",
+     "description": "Enable Microsoft Defender SmartScreen DNS requests. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Enabled",
+     "parameter": "SmartScreenEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Defender SmartScreen. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen For Trusted Downloads Enabled",
+     "parameter": "SmartScreenForTrustedDownloadsEnabled",
+     "type": "Dropdown",
+     "description": "Force Microsoft Defender SmartScreen checks on downloads from trusted sources. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "SmartScreen Pua Enabled",
+     "parameter": "SmartScreenPuaEnabled",
+     "type": "Dropdown",
+     "description": "Configure Microsoft Defender SmartScreen to block potentially unwanted apps. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Typosquatting Checker Enabled",
+     "parameter": "TyposquattingCheckerEnabled",
+     "type": "Dropdown",
+     "description": "Configure Edge Website Typo Protection.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Sleeping Tabs and Performance",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Sleeping Tabs and Performance.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Sleeping Tabs and Performance. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c7ca714d2452600cdb251bbcd1f5eb1ef6c7399a8d14fb4776dc1e1044b4c76c",
+   "variables": [
+    {
+     "name": "Auto Discard Sleeping Tabs Enabled",
+     "parameter": "AutoDiscardSleepingTabsEnabled",
+     "type": "Dropdown",
+     "description": "Configure auto discard sleeping tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Extensions Performance Detector Enabled",
+     "parameter": "ExtensionsPerformanceDetectorEnabled",
+     "type": "Dropdown",
+     "description": "Extensions Performance Detector enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sleeping Tabs Blocked For Urls",
+     "parameter": "SleepingTabsBlockedForUrls",
+     "type": "String/Text",
+     "description": "Block sleeping tabs on specific sites. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Sleeping Tabs Enabled",
+     "parameter": "SleepingTabsEnabled",
+     "type": "Dropdown",
+     "description": "Configure sleeping tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Sleeping Tabs Timeout",
+     "parameter": "SleepingTabsTimeout",
+     "type": "Dropdown",
+     "description": "Set the background tab inactivity timeout for sleeping tabs.",
+     "options": [
+      "30 - 30 seconds of inactivity",
+      "300 - 5 minutes of inactivity",
+      "900 - 15 minutes of inactivity",
+      "1800 - 30 minutes of inactivity",
+      "3600 - 1 hour of inactivity",
+      "7200 - 2 hours of inactivity",
+      "10800 - 3 hours of inactivity",
+      "21600 - 6 hours of inactivity",
+      "43200 - 12 hours of inactivity",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Startup Home Page and New Tab",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Startup Home Page and New Tab.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Startup Home Page and New Tab. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5d154b0961facf461b6c05837c790c474af5b8f4e210d67c9813e78f1c2b2e10",
+   "variables": [
+    {
+     "name": "Ask Before Close Enabled",
+     "parameter": "AskBeforeCloseEnabled",
+     "type": "Dropdown",
+     "description": "Get user confirmation before closing a browser window with multiple tabs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Copilot New Tab Page Enabled",
+     "parameter": "CopilotNewTabPageEnabled",
+     "type": "Dropdown",
+     "description": "Enable the Copilot new tab page.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge Shopping Assistant Enabled",
+     "parameter": "EdgeShoppingAssistantEnabled",
+     "type": "Dropdown",
+     "description": "Shopping in Microsoft Edge Enabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Favorites Bar Enabled",
+     "parameter": "FavoritesBarEnabled",
+     "type": "Dropdown",
+     "description": "Enable favorites bar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Location",
+     "parameter": "NewTabPageLocation",
+     "type": "String/Text",
+     "description": "Configure the new tab page URL. Text. Write Not Configured to remove it. Needs a device joined to AD or Entra ID, or enrolled in an MDM.",
+     "options": []
+    },
+    {
+     "name": "New Tab Page Managed Quick Links",
+     "parameter": "NewTabPageManagedQuickLinks",
+     "type": "String/Text",
+     "description": "Set new tab page quick links. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "New Tab Page Prerender Enabled",
+     "parameter": "NewTabPagePrerenderEnabled",
+     "type": "Dropdown",
+     "description": "Enable preload of the new tab page for faster rendering.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "New Tab Page Search Box",
+     "parameter": "NewTabPageSearchBox",
+     "type": "Dropdown",
+     "description": "Configure the new tab page search box experience.",
+     "options": [
+      "bing - Search box (Recommended)",
+      "redirect - Address bar",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set NTP Default Feed Tab",
+     "parameter": "SetNTPDefaultFeedTab",
+     "type": "Dropdown",
+     "description": "Set the default Copilot new tab page feed tab to Work or Discover.",
+     "options": [
+      "0 - Work",
+      "1 - Discover",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Microsoft Rewards",
+     "parameter": "ShowMicrosoftRewards",
+     "type": "Dropdown",
+     "description": "Show Microsoft Rewards experiences.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Spawn Ntp On Last Tab Close Enabled",
+     "parameter": "SpawnNtpOnLastTabCloseEnabled",
+     "type": "Dropdown",
+     "description": "Keep Microsoft Edge window open when user closes their last tab.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Startup Boost Enabled",
+     "parameter": "StartupBoostEnabled",
+     "type": "Dropdown",
+     "description": "Enable startup boost.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Recommended - Toolbar Languages Printing and IE Mode",
+   "file": "scripts/Edge/Windows - Computer - Edge Recommended - Toolbar Languages Printing and IE Mode.ps1",
+   "scope": "Computer",
+   "app": "Edge",
+   "description": "Sets recommended Microsoft Edge policies: Toolbar Languages Printing and IE Mode. Users can change these values. An existing mandatory value of the same policy is removed. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "57989ef81d9c491a8f88d29248cce9322924ab86b3e6e8dd66254ea9f94cf777",
+   "variables": [
+    {
+     "name": "Default Share Additional OS Region Setting",
+     "parameter": "DefaultShareAdditionalOSRegionSetting",
+     "type": "Dropdown",
+     "description": "Set the default \"share additional operating system region\" setting.",
+     "options": [
+      "0 - Limited",
+      "1 - Always share the OS Regional format",
+      "2 - Never share the OS Regional format",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hubs Sidebar Enabled",
+     "parameter": "HubsSidebarEnabled",
+     "type": "Dropdown",
+     "description": "Show Hubs Sidebar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Integration Reload In IE Mode Allowed",
+     "parameter": "InternetExplorerIntegrationReloadInIEModeAllowed",
+     "type": "Dropdown",
+     "description": "Allow unconfigured sites to be reloaded in Internet Explorer mode.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Internet Explorer Mode Toolbar Button Enabled",
+     "parameter": "InternetExplorerModeToolbarButtonEnabled",
+     "type": "Dropdown",
+     "description": "Show the Reload in Internet Explorer mode button in the toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Microsoft 365 Copilot Chat Icon Enabled",
+     "parameter": "Microsoft365CopilotChatIconEnabled",
+     "type": "Dropdown",
+     "description": "Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Pin Browser Essentials Toolbar Button",
+     "parameter": "PinBrowserEssentialsToolbarButton",
+     "type": "Dropdown",
+     "description": "Pin browser essentials toolbar button.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Print Preview Sticky Settings",
+     "parameter": "PrintPreviewStickySettings",
+     "type": "String/Text",
+     "description": "Configure the sticky print preview settings. JSON text. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Printing Webpage Layout",
+     "parameter": "PrintingWebpageLayout",
+     "type": "Dropdown",
+     "description": "Sets layout for printing.",
+     "options": [
+      "0 - Sets layout option as portrait",
+      "1 - Sets layout option as landscape",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Quick Search Show Mini Menu",
+     "parameter": "QuickSearchShowMiniMenu",
+     "type": "Dropdown",
+     "description": "Enables Microsoft Edge mini menu.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Redirect Sites From Internet Explorer Redirect Mode",
+     "parameter": "RedirectSitesFromInternetExplorerRedirectMode",
+     "type": "Dropdown",
+     "description": "Redirect incompatible sites from Internet Explorer to Microsoft Edge.",
+     "options": [
+      "0 - Prevent redirection",
+      "1 - Redirect sites based on the incompatible sites sitelist",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Tab Preview Enabled",
+     "parameter": "ShowTabPreviewEnabled",
+     "type": "Dropdown",
+     "description": "Enable tab preview on hover.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smart Actions Block List",
+     "parameter": "SmartActionsBlockList",
+     "type": "String/Text",
+     "description": "Block smart actions for a list of services. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,635 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Publisher",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Publisher - Publisher Advanced",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher Advanced.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher Advanced. Settings: Turn off drag preview, Number of publications in the Recent Publications list, Number of folders in the Recent Folders list, Use XPS-enhanced print path, Automatically substitute font for missing East Asian characters, Set default text flow direction, Automatically switch keyboard to match the language of surrounding text, Allow text to be dragged and dropped, When selecting, automatically. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e5957a6f634cf8be9268fb7d387e326255ad1075a15524051023594029b7bffd",
+   "variables": [
+    {
+     "name": "Turn off drag preview",
+     "parameter": "TurnOffDragPreview",
+     "type": "Dropdown",
+     "description": "Turn off drag preview. Registry: uselegacydrag, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of publications in the Recent Publications list",
+     "parameter": "NumberOfPublicationsInTheRecentPublicationsList",
+     "type": "String/Text",
+     "description": "Number of publications in the Recent Publications list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Use XPS enhanced print path",
+     "parameter": "UseXPSEnhancedPrintPath",
+     "type": "Dropdown",
+     "description": "Use XPS-enhanced print path. Registry: enablexpsprintpathprinting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically substitute font for missing East Asian characters",
+     "parameter": "AutomaticallySubstituteFontForMissingEastAsianCharacters",
+     "type": "Dropdown",
+     "description": "Automatically substitute font for missing East Asian characters. Registry: usefontlinking, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set default text flow direction",
+     "parameter": "SetDefaultTextFlowDirection",
+     "type": "Dropdown",
+     "description": "Set default text flow direction. Registry: defaulttextflow.",
+     "options": [
+      "1 - Left-to-Right",
+      "256 - Right-to-Left",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically switch keyboard to match the language of surrounding text",
+     "parameter": "AutomaticallySwitchKeyboardToMatchTheLanguageOfSurroundingText",
+     "type": "Dropdown",
+     "description": "Automatically switch keyboard to match the language of surrounding text. Registry: autokeybd, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow text to be dragged and dropped",
+     "parameter": "AllowTextToBeDraggedAndDropped",
+     "type": "Dropdown",
+     "description": "Allow text to be dragged and dropped. Registry: textdragndrop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "When selecting automatically select entire word",
+     "parameter": "WhenSelectingAutomaticallySelectEntireWord",
+     "type": "Dropdown",
+     "description": "When selecting, automatically select entire word. Registry: autowordsel, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "When formatting automatically format entire word",
+     "parameter": "WhenFormattingAutomaticallyFormatEntireWord",
+     "type": "Dropdown",
+     "description": "When formatting, automatically format entire word. Registry: autowordformat, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Chinese font sizes",
+     "parameter": "UseChineseFontSizes",
+     "type": "Dropdown",
+     "description": "Use Chinese font sizes. Registry: prcfontsizes, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Automatically hyphenate in new text boxes",
+     "parameter": "AutomaticallyHyphenateInNewTextBoxes",
+     "type": "Dropdown",
+     "description": "Automatically hyphenate in new text boxes. Registry: defautohyph, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show ScreenTips on objects",
+     "parameter": "ShowScreenTipsOnObjects",
+     "type": "Dropdown",
+     "description": "Show ScreenTips on objects. Registry: showobjecttooltips, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable incremental publish to Web",
+     "parameter": "EnableIncrementalPublishToWeb",
+     "type": "Dropdown",
+     "description": "Enable incremental publish to Web. Registry: incrementalupload, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Send entire publication as a single JPEG image",
+     "parameter": "SendEntirePublicationAsASingleJPEGImage",
+     "type": "Dropdown",
+     "description": "Send entire publication as a single JPEG image. Registry: emailasimg, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt user when reapplying a style",
+     "parameter": "PromptUserWhenReapplyingAStyle",
+     "type": "Dropdown",
+     "description": "Prompt user when reapplying a style. Registry: prompttoupdatestyle, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Default Publisher direction",
+     "parameter": "DefaultPublisherDirection",
+     "type": "Dropdown",
+     "description": "Default Publisher direction. Registry: defaultrtl.",
+     "options": [
+      "0 - Left to right",
+      "1 - Right to left",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use sequence checking",
+     "parameter": "UseSequenceChecking",
+     "type": "Dropdown",
+     "description": "Use sequence checking. Registry: seqcheck, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use type and replace",
+     "parameter": "UseTypeAndReplace",
+     "type": "Dropdown",
+     "description": "Use type and replace. Registry: typereplace, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Publisher - Publisher Disable Items in User Interface",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher Disable Items in User Interface. Settings: Disable predefined commands, Disable commands. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "a51a0103cb3e32d1389bd4281a3bf94d69a0bef8d0366cc5b52dd761cdeec075",
+   "variables": [
+    {
+     "name": "Disable predefined commands File tab Export Publish HTML",
+     "parameter": "DisablePredefinedCommandsFileTabExportPublishHTML",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Export / Publish HTML. Registry: filepublishtoweb.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Web tab View Web Page Preview",
+     "parameter": "DisablePredefinedCommandsWebTabViewWebPagePreview",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Web tab / View / Web Page Preview. Registry: filewebpagepreview.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Share Email",
+     "parameter": "DisablePredefinedCommandsFileTabShareEmail",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Share / Email. Registry: filesendemailsendthispage.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Share E mail Preview",
+     "parameter": "DisablePredefinedCommandsFileTabShareEMailPreview",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Share / E-mail Preview. Registry: filesendemailemailpreview.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab",
+     "parameter": "DisablePredefinedCommandsDeveloperTab",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab. Registry: toolsmacro.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macros",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macros. Registry: toolsmacromacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Macro Security",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeMacroSecurity",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Macro Security. Registry: toolsmacrosecurity.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Code Visual Basic",
+     "parameter": "DisablePredefinedCommandsDeveloperTabCodeVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Code / Visual Basic. Registry: toolsmacrovisualbasiceditor.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Add Ins COM Add Ins",
+     "parameter": "DisablePredefinedCommandsDeveloperTabAddInsCOMAddIns",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Add-Ins / COM Add-Ins. Registry: toolsaddins.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options",
+     "parameter": "DisablePredefinedCommandsFileTabOptions",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options. Registry: toolsoptions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Publisher - Publisher General",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher General.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher General. Settings: Disable Publisher. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "16dfcb9ebfd9aef4cbef196d983abcbbbb4e9401dbedd25eeeef1abbb1996ae5",
+   "variables": [
+    {
+     "name": "Disable Publisher",
+     "parameter": "DisablePublisher",
+     "type": "Dropdown",
+     "description": "Disable Publisher. Registry: disablelaunch, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Publisher - Publisher Miscellaneous",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher Miscellaneous. Settings: Prompt user to setup printer, Add double quotes in Hebrew alphabet numbering, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for Publisher, Personal templates path for Publisher, Default tab to show in Publisher on the Office Start screen and in File / New. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e993f7e8ea08b32a8b00bed9f7b87a6c4f1eec0de57a60e6ee9d8ad1278c47f9",
+   "variables": [
+    {
+     "name": "Prompt user to setup printer",
+     "parameter": "PromptUserToSetupPrinter",
+     "type": "Dropdown",
+     "description": "Prompt user to setup printer. Registry: showprintersetup, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Add double quotes in Hebrew alphabet numbering",
+     "parameter": "AddDoubleQuotesInHebrewAlphabetNumbering",
+     "type": "Dropdown",
+     "description": "Add double quotes in Hebrew alphabet numbering. Registry: dubquohebalpnum, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for Publisher",
+     "parameter": "DisableTheOfficeStartScreenForPublisher",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for Publisher. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for Publisher",
+     "parameter": "PersonalTemplatesPathForPublisher",
+     "type": "String/Text",
+     "description": "Personal templates path for Publisher. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default tab to show in Publisher on the Office Start screen and in File New",
+     "parameter": "DefaultTabToShowInPublisherOnTheOfficeStartScreenAndInFileNew",
+     "type": "Dropdown",
+     "description": "Default tab to show in Publisher on the Office Start screen and in File / New. Registry: officestartdefaulttab.",
+     "options": [
+      "0 - Featured",
+      "2 - Built-in",
+      "1 - Custom",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Publisher - Publisher Options General",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher Options General.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher Options General. Settings: Display Developer tab in the Ribbon, Show the New template gallery when starting Publisher, Save AutoRecover info every (minutes), Allow background saves, Check spelling as you type. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5272dd302397dbfc46e33f982824eecc7ea53d10739788bdb7f9e6cae8e72c82",
+   "variables": [
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show the New template gallery when starting Publisher",
+     "parameter": "ShowTheNewTemplateGalleryWhenStartingPublisher",
+     "type": "Dropdown",
+     "description": "Show the New template gallery when starting Publisher. Registry: usestartupdlg, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save AutoRecover info every minutes",
+     "parameter": "SaveAutoRecoverInfoEveryMinutes",
+     "type": "String/Text",
+     "description": "Save AutoRecover info every (minutes). Text. Registry: autorecoversaveinterval. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allow background saves",
+     "parameter": "AllowBackgroundSaves",
+     "type": "Dropdown",
+     "description": "Allow background saves. Registry: backgroundsave, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Check spelling as you type",
+     "parameter": "CheckSpellingAsYouType",
+     "type": "Dropdown",
+     "description": "Check spelling as you type. Registry: publisherspellingoptions.",
+     "options": [
+      "1 - Check spelling as you type",
+      "2 - Hide spelling errors",
+      "3 - Both",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Publisher - Publisher Security",
+   "file": "scripts/MS Publisher/Windows - User - Publisher - Publisher Security.ps1",
+   "scope": "User",
+   "app": "Publisher",
+   "description": "Sets Publisher policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Publisher Security. Settings: Publisher Automation Security Level, Prompt to allow fatally corrupt files to open instead of blocking them, Require that application add-ins are signed by Trusted Publisher, Disable Trust Bar Notification for unsigned application add-ins and block them, Block application add-ins loading, VBA Macro Notification Settings, Block macros from running in Office files from the internet. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cbbb4ceca5026a8e8ec87d44c7842a1e571d50d80d077473169ce2d0368c0d78",
+   "variables": [
+    {
+     "name": "Publisher Automation Security Level",
+     "parameter": "PublisherAutomationSecurityLevel",
+     "type": "Dropdown",
+     "description": "Publisher Automation Security Level. Registry: automationsecuritypublisher.",
+     "options": [
+      "1 - Low (enabled)",
+      "2 - By UI (prompted)",
+      "3 - High (disabled)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt to allow fatally corrupt files to open instead of blocking them",
+     "parameter": "PromptToAllowFatallyCorruptFilesToOpenInsteadOfBlockingThem",
+     "type": "Dropdown",
+     "description": "Prompt to allow fatally corrupt files to open instead of blocking them. Registry: promptforbadfiles, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block application add ins loading",
+     "parameter": "BlockApplicationAddInsLoading",
+     "type": "Dropdown",
+     "description": "Block application add-ins loading. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings vbawarnings",
+     "parameter": "VBAMacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require macros to be signed by a trusted",
+     "parameter": "VBAMacroNotificationSettingsRequireMacrosToBeSignedByATrusted",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Block certificates from trusted publishers",
+     "parameter": "VBAMacroNotificationSettingsBlockCertificatesFromTrustedPublishers",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require Extended Key Usage EKU for",
+     "parameter": "VBAMacroNotificationSettingsRequireExtendedKeyUsageEKUFor",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

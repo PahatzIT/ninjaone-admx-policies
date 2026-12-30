@@ -1,0 +1,233 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - Make Me Admin",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Make Me Admin - General 1",
+   "file": "scripts/Make Me Admin/Windows - Computer - Make Me Admin - General 1.ps1",
+   "scope": "Computer",
+   "app": "Make Me Admin",
+   "description": "Sets Make Me Admin policies for the computer. Topic: General 1. Settings: Allowed Entities (Local), Allowed Entities (Remote), Automatically Added Entities, Denied Entities (Local), Denied Entities (Remote), Never Automatically Added Entities, Number of Renewals Allowed, Admin Rights Timeout, Log Off After Expiration, Log Off Message, TCP Service Port, Admin Rights Timeout Overrides. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8ce515219d09791965b112c3087f8af30134e0c0d343bff405d0dbd319f0238c",
+   "variables": [
+    {
+     "name": "Allowed Entities Local",
+     "parameter": "AllowedEntitiesLocal",
+     "type": "String/Text",
+     "description": "Allowed Entities (Local). List, separate entries with a comma. Registry: Allowed Entities. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allowed Entities Remote",
+     "parameter": "AllowedEntitiesRemote",
+     "type": "String/Text",
+     "description": "Allowed Entities (Remote). List, separate entries with a comma. Registry: Remote Allowed Entities. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Automatically Added Entities",
+     "parameter": "AutomaticallyAddedEntities",
+     "type": "String/Text",
+     "description": "Automatically Added Entities. List, separate entries with a comma. Registry: Automatic Add Allowed. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Denied Entities Local",
+     "parameter": "DeniedEntitiesLocal",
+     "type": "String/Text",
+     "description": "Denied Entities (Local). List, separate entries with a comma. Registry: Denied Entities. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Denied Entities Remote",
+     "parameter": "DeniedEntitiesRemote",
+     "type": "String/Text",
+     "description": "Denied Entities (Remote). List, separate entries with a comma. Registry: Remote Denied Entities. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Never Automatically Added Entities",
+     "parameter": "NeverAutomaticallyAddedEntities",
+     "type": "String/Text",
+     "description": "Never Automatically Added Entities. List, separate entries with a comma. Registry: Automatic Add Denied. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Number of Renewals Allowed",
+     "parameter": "NumberOfRenewalsAllowed",
+     "type": "String/Text",
+     "description": "Number of Renewals Allowed. Whole number from 0 to 100. Registry: Renewals Allowed. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Admin Rights Timeout",
+     "parameter": "AdminRightsTimeout",
+     "type": "String/Text",
+     "description": "Admin Rights Timeout. Whole number from 1 to 1440. Registry: Admin Rights Timeout. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Off After Expiration",
+     "parameter": "LogOffAfterExpiration",
+     "type": "String/Text",
+     "description": "Log Off After Expiration. Whole number. Registry: Log Off After Expiration. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Off Message",
+     "parameter": "LogOffMessage",
+     "type": "String/Text",
+     "description": "Log Off Message. List, separate entries with a comma. Registry: Log Off Message. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "TCP Service Port",
+     "parameter": "TCPServicePort",
+     "type": "String/Text",
+     "description": "TCP Service Port. Whole number from 1 to 1440. Registry: TCP Service Port. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Admin Rights Timeout Overrides",
+     "parameter": "AdminRightsTimeoutOverrides",
+     "type": "String/Text",
+     "description": "Admin Rights Timeout Overrides. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Make Me Admin - General 2",
+   "file": "scripts/Make Me Admin/Windows - Computer - Make Me Admin - General 2.ps1",
+   "scope": "Computer",
+   "app": "Make Me Admin",
+   "description": "Sets Make Me Admin policies for the computer. Topic: General 2. Settings: Remove Admin Rights On Logout, Override Removal By Outside Process, Require Authentication to Obtain Privileges, Allow Remote Requests, End Remote Sessions When Rights Expire, Close Application When Rights Expire, Syslog Servers, Prompt for Reason, Allow Free Text Reason, Canned Responses for Reason Dialog, Maximum Reason Length, Log Elevated Processes. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4816f98f4b44b37c437d2b77fe78528317e575b7c8324cf8195ac7f19090a2e2",
+   "variables": [
+    {
+     "name": "Remove Admin Rights On Logout",
+     "parameter": "RemoveAdminRightsOnLogout",
+     "type": "Dropdown",
+     "description": "Remove Admin Rights On Logout. Registry: Remove Admin Rights On Logout, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Override Removal By Outside Process",
+     "parameter": "OverrideRemovalByOutsideProcess",
+     "type": "Dropdown",
+     "description": "Override Removal By Outside Process. Registry: Override Removal By Outside Process, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require Authentication to Obtain Privileges",
+     "parameter": "RequireAuthenticationToObtainPrivileges",
+     "type": "Dropdown",
+     "description": "Require Authentication to Obtain Privileges. Registry: Require Authentication For Privileges, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Remote Requests",
+     "parameter": "AllowRemoteRequests",
+     "type": "Dropdown",
+     "description": "Allow Remote Requests. Registry: Allow Remote Requests, Enable = 1.",
+     "options": [
+      "Enable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "End Remote Sessions When Rights Expire",
+     "parameter": "EndRemoteSessionsWhenRightsExpire",
+     "type": "Dropdown",
+     "description": "End Remote Sessions When Rights Expire. Registry: End Remote Sessions Upon Expiration, Enable = removed, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Close Application When Rights Expire",
+     "parameter": "CloseApplicationWhenRightsExpire",
+     "type": "Dropdown",
+     "description": "Close Application When Rights Expire. Registry: Close Application Upon Expiration, Enable = removed, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Syslog Servers",
+     "parameter": "SyslogServers",
+     "type": "String/Text",
+     "description": "Syslog Servers. List, separate entries with a comma. Registry: Syslog Servers. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Prompt for Reason",
+     "parameter": "PromptForReason",
+     "type": "Dropdown",
+     "description": "Prompt for Reason. Registry: Prompt For Reason.",
+     "options": [
+      "0 - None",
+      "1 - Optional",
+      "2 - Required",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Free Text Reason",
+     "parameter": "AllowFreeTextReason",
+     "type": "Dropdown",
+     "description": "Allow Free Text Reason. Registry: Allow Free Form Reason, Enable = removed, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Canned Responses for Reason Dialog",
+     "parameter": "CannedResponsesForReasonDialog",
+     "type": "String/Text",
+     "description": "Canned Responses for Reason Dialog. List, separate entries with a comma. Registry: Canned Reasons. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Maximum Reason Length",
+     "parameter": "MaximumReasonLength",
+     "type": "String/Text",
+     "description": "Maximum Reason Length. Whole number from 5 to 4096. Registry: Maximum Reason Length. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Elevated Processes",
+     "parameter": "LogElevatedProcesses",
+     "type": "Dropdown",
+     "description": "Log Elevated Processes. Registry: Log Elevated Processes.",
+     "options": [
+      "0 - Never",
+      "1 - Only While Administrator",
+      "2 - Always",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

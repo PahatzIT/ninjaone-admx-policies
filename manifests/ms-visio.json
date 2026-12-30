@@ -1,0 +1,1718 @@
+{
+ "schema": 1,
+ "version": "26.12.1",
+ "category": "Windows Policies - MS Visio",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - User - Visio - Customizable Error Messages",
+   "file": "scripts/MS Visio/Windows - User - Visio - Customizable Error Messages.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Customizable Error Messages. Settings: List of error messages to customize. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4d4c181d097612f86e9d61182fc36e5bd43d8ca5ae40a64593ce81f8cc554e6c",
+   "variables": [
+    {
+     "name": "List of error messages to customize",
+     "parameter": "ListOfErrorMessagesToCustomize",
+     "type": "String/Text",
+     "description": "List of error messages to customize. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Disable Items in User Interface",
+   "file": "scripts/MS Visio/Windows - User - Visio - Disable Items in User Interface.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Disable Items in User Interface. Settings: Disable predefined commands, Disable commands, Disable shortcut keys. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "65ad7b021a91bc7323f7545b3349051286b0c540ab7f09ab59c38ed4ab7689f9",
+   "variables": [
+    {
+     "name": "Disable predefined commands File Tab Share Email",
+     "parameter": "DisablePredefinedCommandsFileTabShareEmail",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File Tab / Share / Email. Registry: filesendtomailrecipient.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Insert tab Hyperlink",
+     "parameter": "DisablePredefinedCommandsInsertTabHyperlink",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Insert tab / Hyperlink. Registry: inserthyperlink.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Macros",
+     "parameter": "DisablePredefinedCommandsDeveloperTabMacros",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Macros. Registry: toolsmacrosmacros.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands Developer tab Visual Basic",
+     "parameter": "DisablePredefinedCommandsDeveloperTabVisualBasic",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - Developer tab / Visual Basic. Registry: toolsmacrosvbe.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable predefined commands File tab Options",
+     "parameter": "DisablePredefinedCommandsFileTabOptions",
+     "type": "Dropdown",
+     "description": "Disable predefined commands - File tab / Options. Registry: toolsoptions.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable commands",
+     "parameter": "DisableCommands",
+     "type": "String/Text",
+     "description": "Disable commands. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable shortcut keys",
+     "parameter": "DisableShortcutKeys",
+     "type": "String/Text",
+     "description": "Disable shortcut keys. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Miscellaneous",
+   "file": "scripts/MS Visio/Windows - User - Visio - Miscellaneous.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Miscellaneous. Settings: Email message for 'Send To' commands, Block all unmanaged add-ins, List of managed add-ins, Disable the Office Start screen for Visio, Personal templates path for Visio, Default tab to show in Visio on the Office Start screen and in File / New. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4f46e481db2adf7447f7d21713266a715bc30d473454f8dd783e53c455ce0d3e",
+   "variables": [
+    {
+     "name": "Email message for Send To commands",
+     "parameter": "EmailMessageForSendToCommands",
+     "type": "String/Text",
+     "description": "Email message for 'Send To' commands. Text. Registry: sendtoemailmsgstring. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Block all unmanaged add ins",
+     "parameter": "BlockAllUnmanagedAddIns",
+     "type": "Dropdown",
+     "description": "Block all unmanaged add-ins. Registry: restricttolist, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "List of managed add ins",
+     "parameter": "ListOfManagedAddIns",
+     "type": "String/Text",
+     "description": "List of managed add-ins. List of name=value, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Disable the Office Start screen for Visio",
+     "parameter": "DisableTheOfficeStartScreenForVisio",
+     "type": "Dropdown",
+     "description": "Disable the Office Start screen for Visio. Registry: disableboottoofficestart, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Personal templates path for Visio",
+     "parameter": "PersonalTemplatesPathForVisio",
+     "type": "String/Text",
+     "description": "Personal templates path for Visio. Text. Registry: personaltemplates. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Default tab to show in Visio on the Office Start screen and in File New",
+     "parameter": "DefaultTabToShowInVisioOnTheOfficeStartScreenAndInFileNew",
+     "type": "Dropdown",
+     "description": "Default tab to show in Visio on the Office Start screen and in File / New. Registry: officestartdefaulttab.",
+     "options": [
+      "0 - Featured",
+      "2 - Built-in",
+      "1 - Custom",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Advanced General",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Advanced General.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Advanced General. Settings: Language for file conversion, Show file save warnings, Show file open warnings, Show Shape Search pane, Search for:, Search results, Open results new window, Open each ShapeSheet in the same window, Put all settings in Windows registry, Enable Automation events. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "540e95d4a984a152e222c7a3726de9b4725232ca483640b9cea16b640fe41a97",
+   "variables": [
+    {
+     "name": "Language for file conversion Language for file conversion",
+     "parameter": "LanguageForFileConversionLanguageForFileConversion",
+     "type": "Dropdown",
+     "description": "Language for file conversion - Language for file conversion. Registry: fileconversionmode.",
+     "options": [
+      "0 - Let Visio decide language",
+      "1 - Prompt for language",
+      "2 - Use the following language",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Language for file conversion Use language",
+     "parameter": "LanguageForFileConversionUseLanguage",
+     "type": "String/Text",
+     "description": "Language for file conversion - Use language. Text. Registry: fileconversionlanguage. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Show file save warnings",
+     "parameter": "ShowFileSaveWarnings",
+     "type": "Dropdown",
+     "description": "Show file save warnings. Registry: showxmlsavewarnings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show file open warnings",
+     "parameter": "ShowFileOpenWarnings",
+     "type": "Dropdown",
+     "description": "Show file open warnings. Registry: showxmlopenwarnings, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show Shape Search pane",
+     "parameter": "ShowShapeSearchPane",
+     "type": "Dropdown",
+     "description": "Show Shape Search pane. Registry: showshapesearchpane, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search for",
+     "parameter": "SearchFor",
+     "type": "Dropdown",
+     "description": "Search for:. Registry: findshapesallwords.",
+     "options": [
+      "1 - All of the words (AND)",
+      "0 - Any of the words (OR)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Search results",
+     "parameter": "SearchResults",
+     "type": "Dropdown",
+     "description": "Search results. Registry: msoridcuvisiobfsgroup.",
+     "options": [
+      "0 - Alphabetically",
+      "1 - By Group",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Open results new window",
+     "parameter": "OpenResultsNewWindow",
+     "type": "Dropdown",
+     "description": "Open results new window. Registry: msoridcuvisiobfsrecycle, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Open each ShapeSheet in the same window",
+     "parameter": "OpenEachShapeSheetInTheSameWindow",
+     "type": "Dropdown",
+     "description": "Open each ShapeSheet in the same window. Registry: recycleshapesheetwindow, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Put all settings in Windows registry",
+     "parameter": "PutAllSettingsInWindowsRegistry",
+     "type": "Dropdown",
+     "description": "Put all settings in Windows registry. Registry: putallinregistry, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Automation events",
+     "parameter": "EnableAutomationEvents",
+     "type": "Dropdown",
+     "description": "Enable Automation events. Registry: eventsenabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Display",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Display.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Display. Settings: Prevent showing New screen on launch, Actions, Stencil window ScreenTips, Specify ScreenTips to appear, Text, Angle, Duration, Always offer 'Metric' and 'US units' for new blank drawings and stencils, Number of entries in the Recent Drawings list, Number of folders in the Recent Folders list. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e6f00c57b74ef714aac9ecc166e1941ae71e74fef0d23e7eb2ba6d21ff32c199",
+   "variables": [
+    {
+     "name": "Prevent showing New screen on launch",
+     "parameter": "PreventShowingNewScreenOnLaunch",
+     "type": "Dropdown",
+     "description": "Prevent showing New screen on launch. Registry: showtemplatepanebydefault, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Actions",
+     "parameter": "Actions",
+     "type": "Dropdown",
+     "description": "Actions. Registry: showsmarttags, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Stencil window ScreenTips",
+     "parameter": "StencilWindowScreenTips",
+     "type": "Dropdown",
+     "description": "Stencil window ScreenTips. Registry: tipsstencil, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify ScreenTips to appear Drawing",
+     "parameter": "SpecifyScreenTipsToAppearDrawing",
+     "type": "Dropdown",
+     "description": "Specify ScreenTips to appear - Drawing. Registry: tipsdrawing.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify ScreenTips to appear Dialogs",
+     "parameter": "SpecifyScreenTipsToAppearDialogs",
+     "type": "Dropdown",
+     "description": "Specify ScreenTips to appear - Dialogs. Registry: tipsdialogs.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify ScreenTips to appear Rulers",
+     "parameter": "SpecifyScreenTipsToAppearRulers",
+     "type": "Dropdown",
+     "description": "Specify ScreenTips to appear - Rulers. Registry: tipsrulers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify ScreenTips to appear Shapesheet",
+     "parameter": "SpecifyScreenTipsToAppearShapesheet",
+     "type": "Dropdown",
+     "description": "Specify ScreenTips to appear - Shapesheet. Registry: tipsshapesheet.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Text",
+     "parameter": "Text",
+     "type": "Dropdown",
+     "description": "Text. Registry: measurementsystem_text.",
+     "options": [
+      "51 - Picas",
+      "50 - Points",
+      "54 - Ciceros",
+      "53 - Didots",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Angle",
+     "parameter": "Angle",
+     "type": "Dropdown",
+     "description": "Angle. Registry: measurementsystem_angle.",
+     "options": [
+      "81 - Degrees",
+      "82 - Deg-Min-Sec",
+      "84 - Min-Sec",
+      "85 - Seconds",
+      "83 - Radians",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Duration",
+     "parameter": "Duration",
+     "type": "Dropdown",
+     "description": "Duration. Registry: measurementsystem_duration.",
+     "options": [
+      "43 - Weeks",
+      "44 - Days",
+      "45 - Hours",
+      "46 - Minutes",
+      "47 - Seconds",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Always offer Metric and US units for new blank drawings and stencils",
+     "parameter": "AlwaysOfferMetricAndUSUnitsForNewBlankDrawingsAndStencils",
+     "type": "Dropdown",
+     "description": "Always offer 'Metric' and 'US units' for new blank drawings and stencils. Registry: offermetricandus, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Number of entries in the Recent Drawings list",
+     "parameter": "NumberOfEntriesInTheRecentDrawingsList",
+     "type": "String/Text",
+     "description": "Number of entries in the Recent Drawings list. Whole number from 0 to 50. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Number of folders in the Recent Folders list",
+     "parameter": "NumberOfFoldersInTheRecentFoldersList",
+     "type": "String/Text",
+     "description": "Number of folders in the Recent Folders list. Whole number from 0 to 20. Registry: max display. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Editing Options",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Editing Options.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Editing Options. Settings: Zoom on roll with IntelliMouse, Center selection on zoom, Select shapes partially within area, Enable live dynamics, Enable connector splitting, Enable AutoConnect, Show more handles on hover, Turn off transitions, Turn off smart delete behavior of connectors when deleting shapes, Turn off ShapeSheet Formula AutoComplete. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "06f92e1a728b768f017f10f9264d7990a8004ce1f1b30a0d5e677c2b0a26cded",
+   "variables": [
+    {
+     "name": "Zoom on roll with IntelliMouse",
+     "parameter": "ZoomOnRollWithIntelliMouse",
+     "type": "Dropdown",
+     "description": "Zoom on roll with IntelliMouse. Registry: zoomonroll, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Center selection on zoom",
+     "parameter": "CenterSelectionOnZoom",
+     "type": "Dropdown",
+     "description": "Center selection on zoom. Registry: zoommode, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Select shapes partially within area",
+     "parameter": "SelectShapesPartiallyWithinArea",
+     "type": "Dropdown",
+     "description": "Select shapes partially within area. Registry: areaselection, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable live dynamics",
+     "parameter": "EnableLiveDynamics",
+     "type": "Dropdown",
+     "description": "Enable live dynamics. Registry: livemousedynamics, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable connector splitting",
+     "parameter": "EnableConnectorSplitting",
+     "type": "Dropdown",
+     "description": "Enable connector splitting. Registry: allowshapesplitting, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable AutoConnect",
+     "parameter": "EnableAutoConnect",
+     "type": "Dropdown",
+     "description": "Enable AutoConnect. Registry: enableautoconnect, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Show more handles on hover",
+     "parameter": "ShowMoreHandlesOnHover",
+     "type": "Dropdown",
+     "description": "Show more handles on hover. Registry: handlebehavior, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off transitions",
+     "parameter": "TurnOffTransitions",
+     "type": "Dropdown",
+     "description": "Turn off transitions. Registry: transitionsenabled, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off smart delete behavior of connectors when deleting shapes",
+     "parameter": "TurnOffSmartDeleteBehaviorOfConnectorsWhenDeletingShapes",
+     "type": "Dropdown",
+     "description": "Turn off smart delete behavior of connectors when deleting shapes. Registry: deleteconnectorsenabled, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off ShapeSheet Formula AutoComplete",
+     "parameter": "TurnOffShapeSheetFormulaAutoComplete",
+     "type": "Dropdown",
+     "description": "Turn off ShapeSheet Formula AutoComplete. Registry: formulaautocomplete, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options File Locations",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options File Locations.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options File Locations. Settings: Drawings, Templates, Stencils, Help, Add-ons, Start-up, My Shapes, Favorites Stencil Name. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7eb3f5351c92df72ff0e6294627a7894e2681af46be6f7231c4549d27071774d",
+   "variables": [
+    {
+     "name": "Drawings",
+     "parameter": "Drawings",
+     "type": "String/Text",
+     "description": "Drawings. Text. Registry: drawingspath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Templates",
+     "parameter": "Templates",
+     "type": "String/Text",
+     "description": "Templates. Text. Registry: templatepath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Stencils",
+     "parameter": "Stencils",
+     "type": "String/Text",
+     "description": "Stencils. Text. Registry: stencilpath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Help",
+     "parameter": "Help",
+     "type": "String/Text",
+     "description": "Help. Text. Registry: helppath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Add ons",
+     "parameter": "AddOns",
+     "type": "String/Text",
+     "description": "Add-ons. Text. Registry: addonspath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Start up",
+     "parameter": "StartUp",
+     "type": "String/Text",
+     "description": "Start-up. Text. Registry: startuppath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "My Shapes",
+     "parameter": "MyShapes",
+     "type": "String/Text",
+     "description": "My Shapes. Text. Registry: myshapespath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Favorites Stencil Name",
+     "parameter": "FavoritesStencilName",
+     "type": "String/Text",
+     "description": "Favorites Stencil Name. Text. Registry: favoritesstencilname. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options General",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options General.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options General. Settings: Do not show Mini Toolbar on selection of text, Turn off Live Preview, Turn off Live Preview in the Shapes window, Prompt for document properties on first save, Turn off CAD/DWG functionality, Save checked-out files to, Save Visio files as, Display Developer tab in the Ribbon. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "54593e7b1101f0aaffdc55590fc4704838867d493e58ee3c090109799d778374",
+   "variables": [
+    {
+     "name": "Do not show Mini Toolbar on selection of text",
+     "parameter": "DoNotShowMiniToolbarOnSelectionOfText",
+     "type": "Dropdown",
+     "description": "Do not show Mini Toolbar on selection of text. Registry: showminitoolbar, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Live Preview",
+     "parameter": "TurnOffLivePreview",
+     "type": "Dropdown",
+     "description": "Turn off Live Preview. Registry: livepreview, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Live Preview in the Shapes window",
+     "parameter": "TurnOffLivePreviewInTheShapesWindow",
+     "type": "Dropdown",
+     "description": "Turn off Live Preview in the Shapes window. Registry: livepreviewmasters, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Prompt for document properties on first save",
+     "parameter": "PromptForDocumentPropertiesOnFirstSave",
+     "type": "Dropdown",
+     "description": "Prompt for document properties on first save. Registry: promptforsummaryinfo, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off CAD DWG functionality",
+     "parameter": "TurnOffCADDWGFunctionality",
+     "type": "Dropdown",
+     "description": "Turn off CAD/DWG functionality. Registry: disabledwg, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save checked out files to",
+     "parameter": "SaveCheckedOutFilesTo",
+     "type": "Dropdown",
+     "description": "Save checked-out files to. Registry: uselocaldrafts.",
+     "options": [
+      "1 - Server drafts location",
+      "0 - Web server",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Save Visio files as",
+     "parameter": "SaveVisioFilesAs",
+     "type": "Dropdown",
+     "description": "Save Visio files as. Registry: savefileformat.",
+     "options": [
+      "0 - Visio Document",
+      "3 - Visio Macro-Enabled Document",
+      "1 - Visio 2003-2016 Document",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Display Developer tab in the Ribbon",
+     "parameter": "DisplayDeveloperTabInTheRibbon",
+     "type": "Dropdown",
+     "description": "Display Developer tab in the Ribbon. Registry: developertools, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Proofing",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Proofing.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Proofing. Settings: Straight quotes with smart quotes, Fractions with fraction character, Ordinals with superscript, Hyphens with dash, Smiley faces and arrows with special symbols, Turn off Research and Translation features in Visio. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5138e967dcb29800fdcd8f68ff3d829d43c4194f9ccceeea592f22a389689f04",
+   "variables": [
+    {
+     "name": "Straight quotes with smart quotes",
+     "parameter": "StraightQuotesWithSmartQuotes",
+     "type": "Dropdown",
+     "description": "Straight quotes with smart quotes. Registry: smartquotes, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Fractions with fraction character",
+     "parameter": "FractionsWithFractionCharacter",
+     "type": "Dropdown",
+     "description": "Fractions with fraction character. Registry: fractions, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Ordinals with superscript",
+     "parameter": "OrdinalsWithSuperscript",
+     "type": "Dropdown",
+     "description": "Ordinals with superscript. Registry: ordinals, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Hyphens with dash",
+     "parameter": "HyphensWithDash",
+     "type": "Dropdown",
+     "description": "Hyphens with dash. Registry: dashes, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Smiley faces and arrows with special symbols",
+     "parameter": "SmileyFacesAndArrowsWithSpecialSymbols",
+     "type": "Dropdown",
+     "description": "Smiley faces and arrows with special symbols. Registry: smileys, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Research and Translation features in Visio",
+     "parameter": "TurnOffResearchAndTranslationFeaturesInVisio",
+     "type": "Dropdown",
+     "description": "Turn off Research and Translation features in Visio. Registry: disablevisiornrpane, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Security General",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Security General.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Security General. Settings: Load Microsoft Visual Basic for Applications projects from text, Enable Microsoft Visual Basic for Applications project creation. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "3a3f583c17c1c29e1ffdc982c9bbde0bc4ebcb8f75cf550a4d0b85d6d8966df4",
+   "variables": [
+    {
+     "name": "Load Microsoft Visual Basic for Applications projects from text",
+     "parameter": "LoadMicrosoftVisualBasicForApplicationsProjectsFromText",
+     "type": "Dropdown",
+     "description": "Load Microsoft Visual Basic for Applications projects from text. Registry: loadvbaprojectsfromtext, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Enable Microsoft Visual Basic for Applications project creation",
+     "parameter": "EnableMicrosoftVisualBasicForApplicationsProjectCreation",
+     "type": "Dropdown",
+     "description": "Enable Microsoft Visual Basic for Applications project creation. Registry: createvbaprojects, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Trust Center General 1",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Trust Center General 1.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Trust Center General 1. Settings: Disable all application add-ins, Block macros from running in Office files from the internet, Turn off Trusted Documents on the network, Turn off trusted documents, Set maximum number of trusted documents, Set maximum number of trust records to preserve, VBA Macro Notification Settings, Require that application add-ins are signed by Trusted Publisher, Disable Trust Bar Notification for. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "34636017eb2e41cce8c091ecd67013903bf4db7b34198d93b9dd95987c71f2fd",
+   "variables": [
+    {
+     "name": "Disable all application add ins",
+     "parameter": "DisableAllApplicationAddIns",
+     "type": "Dropdown",
+     "description": "Disable all application add-ins. Registry: disablealladdins, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block macros from running in Office files from the internet",
+     "parameter": "BlockMacrosFromRunningInOfficeFilesFromTheInternet",
+     "type": "Dropdown",
+     "description": "Block macros from running in Office files from the internet. Registry: blockcontentexecutionfrominternet, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off Trusted Documents on the network",
+     "parameter": "TurnOffTrustedDocumentsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Turn off Trusted Documents on the network. Registry: disablenetworktrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Turn off trusted documents",
+     "parameter": "TurnOffTrustedDocuments",
+     "type": "Dropdown",
+     "description": "Turn off trusted documents. Registry: disabletrusteddocuments, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Set maximum number of trusted documents",
+     "parameter": "SetMaximumNumberOfTrustedDocuments",
+     "type": "String/Text",
+     "description": "Set maximum number of trusted documents. Whole number from 0 to 20000. Registry: maxtrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set maximum number of trust records to preserve",
+     "parameter": "SetMaximumNumberOfTrustRecordsToPreserve",
+     "type": "String/Text",
+     "description": "Set maximum number of trust records to preserve. Whole number from 0 to 20000. Registry: maxpreservetrusteddocuments. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "VBA Macro Notification Settings vbawarnings",
+     "parameter": "VBAMacroNotificationSettingsVbawarnings",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - vbawarnings. Registry: vbawarnings.",
+     "options": [
+      "2 - Disable all with notification",
+      "3 - Disable all except digitally signed macros",
+      "4 - Disable all without notification",
+      "1 - Enable all macros (not recommended)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require macros to be signed by a trusted",
+     "parameter": "VBAMacroNotificationSettingsRequireMacrosToBeSignedByATrusted",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require macros to be signed by a trusted publisher. Registry: vbadigsigtrustedpublishers.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Block certificates from trusted publishers",
+     "parameter": "VBAMacroNotificationSettingsBlockCertificatesFromTrustedPublishers",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Block certificates from trusted publishers that are only installed in the current user certificate store. Registry: vbarequirelmtrustedpublisher.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "VBA Macro Notification Settings Require Extended Key Usage EKU for",
+     "parameter": "VBAMacroNotificationSettingsRequireExtendedKeyUsageEKUFor",
+     "type": "Dropdown",
+     "description": "VBA Macro Notification Settings - Require Extended Key Usage (EKU) for certificates from trusted publishers. Registry: vbarequiredigsigwithcodesigningeku.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Require that application add ins are signed by Trusted Publisher",
+     "parameter": "RequireThatApplicationAddInsAreSignedByTrustedPublisher",
+     "type": "Dropdown",
+     "description": "Require that application add-ins are signed by Trusted Publisher. Registry: requireaddinsig, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable Trust Bar Notification for unsigned application add ins and block them",
+     "parameter": "DisableTrustBarNotificationForUnsignedApplicationAddInsAndBlockThem",
+     "type": "Dropdown",
+     "description": "Disable Trust Bar Notification for unsigned application add-ins and block them. Registry: notbpromptunsignedaddin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Trusted Locations on the network",
+     "parameter": "AllowTrustedLocationsOnTheNetwork",
+     "type": "Dropdown",
+     "description": "Allow Trusted Locations on the network. Registry: allownetworklocations, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disable all trusted locations",
+     "parameter": "DisableAllTrustedLocations",
+     "type": "Dropdown",
+     "description": "Disable all trusted locations. Registry: alllocationsdisabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 1 Path",
+     "parameter": "TrustedLocation1Path",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Date",
+     "parameter": "TrustedLocation1Date",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Description",
+     "parameter": "TrustedLocation1Description",
+     "type": "String/Text",
+     "description": "Trusted Location #1 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 1 Allow sub folders",
+     "parameter": "TrustedLocation1AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #1 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Trust Center General 2",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Trust Center General 2.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Trust Center General 2. Settings: Trusted Location #2, Trusted Location #3, Trusted Location #4, Trusted Location #5, Trusted Location #6. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "04cd42ee82224303c2a8a490a938456a9c8dd9afe258d2bf30d6749da8e3a067",
+   "variables": [
+    {
+     "name": "Trusted Location 2 Path",
+     "parameter": "TrustedLocation2Path",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Date",
+     "parameter": "TrustedLocation2Date",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Description",
+     "parameter": "TrustedLocation2Description",
+     "type": "String/Text",
+     "description": "Trusted Location #2 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 2 Allow sub folders",
+     "parameter": "TrustedLocation2AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #2 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 3 Path",
+     "parameter": "TrustedLocation3Path",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Date",
+     "parameter": "TrustedLocation3Date",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Description",
+     "parameter": "TrustedLocation3Description",
+     "type": "String/Text",
+     "description": "Trusted Location #3 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 3 Allow sub folders",
+     "parameter": "TrustedLocation3AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #3 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 4 Path",
+     "parameter": "TrustedLocation4Path",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Date",
+     "parameter": "TrustedLocation4Date",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Description",
+     "parameter": "TrustedLocation4Description",
+     "type": "String/Text",
+     "description": "Trusted Location #4 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 4 Allow sub folders",
+     "parameter": "TrustedLocation4AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #4 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 5 Path",
+     "parameter": "TrustedLocation5Path",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Date",
+     "parameter": "TrustedLocation5Date",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Description",
+     "parameter": "TrustedLocation5Description",
+     "type": "String/Text",
+     "description": "Trusted Location #5 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 5 Allow sub folders",
+     "parameter": "TrustedLocation5AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #5 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 6 Path",
+     "parameter": "TrustedLocation6Path",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Date",
+     "parameter": "TrustedLocation6Date",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Description",
+     "parameter": "TrustedLocation6Description",
+     "type": "String/Text",
+     "description": "Trusted Location #6 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 6 Allow sub folders",
+     "parameter": "TrustedLocation6AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #6 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Trust Center General 3",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Trust Center General 3.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Trust Center General 3. Settings: Trusted Location #7, Trusted Location #8, Trusted Location #9, Trusted Location #10, Trusted Location #11. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "be48b773ea962a25cd3b878b5441cb30f32aec90e06399f845c251b0333f0f0a",
+   "variables": [
+    {
+     "name": "Trusted Location 7 Path",
+     "parameter": "TrustedLocation7Path",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Date",
+     "parameter": "TrustedLocation7Date",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Description",
+     "parameter": "TrustedLocation7Description",
+     "type": "String/Text",
+     "description": "Trusted Location #7 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 7 Allow sub folders",
+     "parameter": "TrustedLocation7AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #7 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 8 Path",
+     "parameter": "TrustedLocation8Path",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Date",
+     "parameter": "TrustedLocation8Date",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Description",
+     "parameter": "TrustedLocation8Description",
+     "type": "String/Text",
+     "description": "Trusted Location #8 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 8 Allow sub folders",
+     "parameter": "TrustedLocation8AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #8 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 9 Path",
+     "parameter": "TrustedLocation9Path",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Date",
+     "parameter": "TrustedLocation9Date",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Description",
+     "parameter": "TrustedLocation9Description",
+     "type": "String/Text",
+     "description": "Trusted Location #9 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 9 Allow sub folders",
+     "parameter": "TrustedLocation9AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #9 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 10 Path",
+     "parameter": "TrustedLocation10Path",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Date",
+     "parameter": "TrustedLocation10Date",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Description",
+     "parameter": "TrustedLocation10Description",
+     "type": "String/Text",
+     "description": "Trusted Location #10 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 10 Allow sub folders",
+     "parameter": "TrustedLocation10AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #10 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 11 Path",
+     "parameter": "TrustedLocation11Path",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Date",
+     "parameter": "TrustedLocation11Date",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Description",
+     "parameter": "TrustedLocation11Description",
+     "type": "String/Text",
+     "description": "Trusted Location #11 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 11 Allow sub folders",
+     "parameter": "TrustedLocation11AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #11 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Trust Center General 4",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Trust Center General 4.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Trust Center General 4. Settings: Trusted Location #12, Trusted Location #13, Trusted Location #14, Trusted Location #15, Trusted Location #16. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "88d9dd204d6478032ab789f213a8493ffd964dd8c206dde2736d67ddaef83526",
+   "variables": [
+    {
+     "name": "Trusted Location 12 Path",
+     "parameter": "TrustedLocation12Path",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Date",
+     "parameter": "TrustedLocation12Date",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Description",
+     "parameter": "TrustedLocation12Description",
+     "type": "String/Text",
+     "description": "Trusted Location #12 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 12 Allow sub folders",
+     "parameter": "TrustedLocation12AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #12 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 13 Path",
+     "parameter": "TrustedLocation13Path",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Date",
+     "parameter": "TrustedLocation13Date",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Description",
+     "parameter": "TrustedLocation13Description",
+     "type": "String/Text",
+     "description": "Trusted Location #13 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 13 Allow sub folders",
+     "parameter": "TrustedLocation13AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #13 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 14 Path",
+     "parameter": "TrustedLocation14Path",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Date",
+     "parameter": "TrustedLocation14Date",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Description",
+     "parameter": "TrustedLocation14Description",
+     "type": "String/Text",
+     "description": "Trusted Location #14 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 14 Allow sub folders",
+     "parameter": "TrustedLocation14AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #14 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 15 Path",
+     "parameter": "TrustedLocation15Path",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Date",
+     "parameter": "TrustedLocation15Date",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Description",
+     "parameter": "TrustedLocation15Description",
+     "type": "String/Text",
+     "description": "Trusted Location #15 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 15 Allow sub folders",
+     "parameter": "TrustedLocation15AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #15 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 16 Path",
+     "parameter": "TrustedLocation16Path",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Date",
+     "parameter": "TrustedLocation16Date",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Description",
+     "parameter": "TrustedLocation16Description",
+     "type": "String/Text",
+     "description": "Trusted Location #16 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 16 Allow sub folders",
+     "parameter": "TrustedLocation16AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #16 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - User - Visio - Visio Options Trust Center General 5",
+   "file": "scripts/MS Visio/Windows - User - Visio - Visio Options Trust Center General 5.ps1",
+   "scope": "User",
+   "app": "Visio",
+   "description": "Sets Visio policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Visio Options Trust Center General 5. Settings: Trusted Location #17, Trusted Location #18, Trusted Location #19, Trusted Location #20, Visio 2003-2010 Binary Drawings, Templates and Stencils, Visio 2000-2002 Binary Drawings, Templates and Stencils, Visio 5.0 or earlier Binary Drawings, Templates and Stencils. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "ad1025c7a92a9e9ea4bf1110c8139abb4c268501f11a35103e3a8455d343623d",
+   "variables": [
+    {
+     "name": "Trusted Location 17 Path",
+     "parameter": "TrustedLocation17Path",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Date",
+     "parameter": "TrustedLocation17Date",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Description",
+     "parameter": "TrustedLocation17Description",
+     "type": "String/Text",
+     "description": "Trusted Location #17 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 17 Allow sub folders",
+     "parameter": "TrustedLocation17AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #17 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 18 Path",
+     "parameter": "TrustedLocation18Path",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Date",
+     "parameter": "TrustedLocation18Date",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Description",
+     "parameter": "TrustedLocation18Description",
+     "type": "String/Text",
+     "description": "Trusted Location #18 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 18 Allow sub folders",
+     "parameter": "TrustedLocation18AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #18 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 19 Path",
+     "parameter": "TrustedLocation19Path",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Date",
+     "parameter": "TrustedLocation19Date",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Description",
+     "parameter": "TrustedLocation19Description",
+     "type": "String/Text",
+     "description": "Trusted Location #19 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 19 Allow sub folders",
+     "parameter": "TrustedLocation19AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #19 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Trusted Location 20 Path",
+     "parameter": "TrustedLocation20Path",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Path. Text. Registry: path. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Date",
+     "parameter": "TrustedLocation20Date",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Date. Text. Registry: date. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Description",
+     "parameter": "TrustedLocation20Description",
+     "type": "String/Text",
+     "description": "Trusted Location #20 - Description. Text. Registry: description. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Trusted Location 20 Allow sub folders",
+     "parameter": "TrustedLocation20AllowSubFolders",
+     "type": "Dropdown",
+     "description": "Trusted Location #20 - Allow sub folders. Registry: allowsubfolders.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visio 2003 2010 Binary Drawings Templates and Stencils",
+     "parameter": "Visio20032010BinaryDrawingsTemplatesAndStencils",
+     "type": "Dropdown",
+     "description": "Visio 2003-2010 Binary Drawings, Templates and Stencils. Registry: visio2003files.",
+     "options": [
+      "0 - Do not block",
+      "1 - Save blocked",
+      "2 - Open/Save blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visio 2000 2002 Binary Drawings Templates and Stencils",
+     "parameter": "Visio20002002BinaryDrawingsTemplatesAndStencils",
+     "type": "Dropdown",
+     "description": "Visio 2000-2002 Binary Drawings, Templates and Stencils. Registry: visio2000files.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Visio 5 0 or earlier Binary Drawings Templates and Stencils",
+     "parameter": "Visio50OrEarlierBinaryDrawingsTemplatesAndStencils",
+     "type": "Dropdown",
+     "description": "Visio 5.0 or earlier Binary Drawings, Templates and Stencils. Registry: visio50andearlierfiles.",
+     "options": [
+      "0 - Do not block",
+      "2 - Open/Save blocked",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}
