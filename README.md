@@ -83,6 +83,8 @@ Check the repository after changes with `.\tools\Test-Repository.ps1`.
 
 Licensed under the [GNU General Public License v2.0](LICENSE). There is no warranty.
 
+The licence covers the code and documentation written for this project. Policy names, option texts and registry data come from the vendors and remain their property. If you are a rights holder and want something removed, please open an issue.
+
 The scripts were generated from the administrative templates (ADMX) of the vendors. The ADMX files themselves are not part of this repository. Most of them were read from the collection [pl4nty/web-admx-tool](https://github.com/pl4nty/web-admx-tool) (GPL-2.0), thank you.
 
 This is not an official NinjaOne product and is not connected to NinjaOne, Microsoft or the other vendors. All names are trademarks of their owners.
