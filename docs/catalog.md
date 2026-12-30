@@ -168,7 +168,7 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - User - Citrix Workspace - User experience 2](../scripts/Citrix/Windows%20-%20User%20-%20Citrix%20Workspace%20-%20User%20experience%202.ps1) (20 fields)
 - [Windows - User - Citrix Workspace - User experience 3](../scripts/Citrix/Windows%20-%20User%20-%20Citrix%20Workspace%20-%20User%20experience%203.ps1) (3 fields)
 
-## Computer (284)
+## Computer (282)
 
 - [Windows - Computer - Access-Denied Assistance](../scripts/Computer/Windows%20-%20Computer%20-%20Access-Denied%20Assistance.ps1) (11 fields)
 - [Windows - Computer - ActiveX Installer Service](../scripts/Computer/Windows%20-%20Computer%20-%20ActiveX%20Installer%20Service.ps1) (8 fields)
@@ -287,7 +287,6 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - Computer - Group Policy Logging and tracing 6](../scripts/Computer/Windows%20-%20Computer%20-%20Group%20Policy%20Logging%20and%20tracing%206.ps1) (18 fields)
 - [Windows - Computer - Group Policy Logging and tracing 7](../scripts/Computer/Windows%20-%20Computer%20-%20Group%20Policy%20Logging%20and%20tracing%207.ps1) (17 fields)
 - [Windows - Computer - Handwriting](../scripts/Computer/Windows%20-%20Computer%20-%20Handwriting.ps1) (1 field)
-- [Windows - Computer - HomeGroup](../scripts/Computer/Windows%20-%20Computer%20-%20HomeGroup.ps1) (1 field)
 - [Windows - Computer - Hotspot Authentication](../scripts/Computer/Windows%20-%20Computer%20-%20Hotspot%20Authentication.ps1) (1 field)
 - [Windows - Computer - Human Presence](../scripts/Computer/Windows%20-%20Computer%20-%20Human%20Presence.ps1) (10 fields)
 - [Windows - Computer - Internet Communication Management](../scripts/Computer/Windows%20-%20Computer%20-%20Internet%20Communication%20Management.ps1) (19 fields)
@@ -431,7 +430,6 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - Computer - Windows LAPS](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20LAPS.ps1) (18 fields)
 - [Windows - Computer - Windows Logon Options](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20Logon%20Options.ps1) (6 fields)
 - [Windows - Computer - Windows Media Digital Rights Management](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20Media%20Digital%20Rights%20Management.ps1) (1 field)
-- [Windows - Computer - Windows Media Player](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20Media%20Player.ps1) (6 fields)
 - [Windows - Computer - Windows Mobility Center](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20Mobility%20Center.ps1) (1 field)
 - [Windows - Computer - Windows PowerShell](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20PowerShell.ps1) (8 fields)
 - [Windows - Computer - Windows Reliability Analysis](../scripts/Computer/Windows%20-%20Computer%20-%20Windows%20Reliability%20Analysis.ps1) (1 field)
@@ -969,7 +967,7 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 
 - [Windows - Computer - Slack - General](../scripts/Slack/Windows%20-%20Computer%20-%20Slack%20-%20General.ps1) (13 fields)
 
-## User (55)
+## User (52)
 
 - [Windows - User - Account Notifications](../scripts/User/Windows%20-%20User%20-%20Account%20Notifications.ps1) (1 field)
 - [Windows - User - Additional hardening settings](../scripts/User/Windows%20-%20User%20-%20Additional%20hardening%20settings.ps1) (2 fields)
@@ -1022,9 +1020,6 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - User - Windows Copilot](../scripts/User/Windows%20-%20User%20-%20Windows%20Copilot.ps1) (2 fields)
 - [Windows - User - Windows Installer](../scripts/User/Windows%20-%20User%20-%20Windows%20Installer.ps1) (2 fields)
 - [Windows - User - Windows Logon Options](../scripts/User/Windows%20-%20User%20-%20Windows%20Logon%20Options.ps1) (2 fields)
-- [Windows - User - Windows Media Player General](../scripts/User/Windows%20-%20User%20-%20Windows%20Media%20Player%20General.ps1) (7 fields)
-- [Windows - User - Windows Media Player Networking 1](../scripts/User/Windows%20-%20User%20-%20Windows%20Media%20Player%20Networking%201.ps1) (12 fields)
-- [Windows - User - Windows Media Player Networking 2](../scripts/User/Windows%20-%20User%20-%20Windows%20Media%20Player%20Networking%202.ps1) (10 fields)
 - [Windows - User - Work Folders](../scripts/User/Windows%20-%20User%20-%20Work%20Folders.ps1) (5 fields)
 
 ## Viscosity (2)

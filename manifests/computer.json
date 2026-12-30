@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.3",
+ "version": "26.12.4",
  "category": "Windows Policies - Computer",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -13285,27 +13285,6 @@
      "parameter": "HandwritingPanelDefaultModeDocked",
      "type": "Dropdown",
      "description": "Handwriting Panel Default Mode Docked. Registry: PanelDefaultModeDocked, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Windows - Computer - HomeGroup",
-   "file": "scripts/Computer/Windows - Computer - HomeGroup.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: HomeGroup. Settings: Prevent the computer from joining a homegroup. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "e9308dd461aed275f5092ec671831e2c4b41f64b9e680ea67cebab389ba0c9b9",
-   "variables": [
-    {
-     "name": "Prevent the computer from joining a homegroup",
-     "parameter": "PreventTheComputerFromJoiningAHomegroup",
-     "type": "Dropdown",
-     "description": "Prevent the computer from joining a homegroup. Registry: DisableHomeGroup, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -27286,82 +27265,6 @@
      "parameter": "PreventWindowsMediaDRMInternetAccess",
      "type": "Dropdown",
      "description": "Prevent Windows Media DRM Internet Access. Registry: DisableOnline, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Windows - Computer - Windows Media Player",
-   "file": "scripts/Computer/Windows - Computer - Windows Media Player.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Windows Media Player. Settings: Prevent Automatic Updates, Do Not Show First Use Dialog Boxes, Prevent Video Smoothing, Prevent Media Sharing, Prevent Quick Launch Toolbar Shortcut Creation, Prevent Desktop Shortcut Creation. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "3c3333d153182ac75dbd966ff0f3e5eeda2d82ee15da40cf1cd67d0dcead8059",
-   "variables": [
-    {
-     "name": "Prevent Automatic Updates",
-     "parameter": "PreventAutomaticUpdates",
-     "type": "Dropdown",
-     "description": "Prevent Automatic Updates. Registry: DisableAutoUpdate, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Do Not Show First Use Dialog Boxes",
-     "parameter": "DoNotShowFirstUseDialogBoxes",
-     "type": "Dropdown",
-     "description": "Do Not Show First Use Dialog Boxes. Registry: GroupPrivacyAcceptance, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Prevent Video Smoothing",
-     "parameter": "PreventVideoSmoothing",
-     "type": "Dropdown",
-     "description": "Prevent Video Smoothing. Registry: DontUseFrameInterpolation, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Prevent Media Sharing",
-     "parameter": "PreventMediaSharing",
-     "type": "Dropdown",
-     "description": "Prevent Media Sharing. Registry: PreventLibrarySharing, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Prevent Quick Launch Toolbar Shortcut Creation",
-     "parameter": "PreventQuickLaunchToolbarShortcutCreation",
-     "type": "Dropdown",
-     "description": "Prevent Quick Launch Toolbar Shortcut Creation. Registry: QuickLaunchShortcut, Enable = no, Disable = yes.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Prevent Desktop Shortcut Creation",
-     "parameter": "PreventDesktopShortcutCreation",
-     "type": "Dropdown",
-     "description": "Prevent Desktop Shortcut Creation. Registry: DesktopShortcut, Enable = no, Disable = yes.",
      "options": [
       "Enable",
       "Disable",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26.12.3",
+  "version": "26.12.4",
   "categoryPrefix": "Windows Policies - ",
   "language": "PowerShell",
   "operatingSystem": "Windows",
@@ -46,8 +46,8 @@
     {
       "category": "Windows Policies - Computer",
       "manifest": "manifests/computer.json",
-      "scripts": 284,
-      "fields": 2647
+      "scripts": 282,
+      "fields": 2640
     },
     {
       "category": "Windows Policies - Devolutions",
@@ -184,8 +184,8 @@
     {
       "category": "Windows Policies - User",
       "manifest": "manifests/user.json",
-      "scripts": 55,
-      "fields": 451
+      "scripts": 52,
+      "fields": 422
     },
     {
       "category": "Windows Policies - Viscosity",
@@ -230,6 +230,6 @@
       "fields": 645
     }
   ],
-  "scripts": 991,
-  "fields": 11056
+  "scripts": 986,
+  "fields": 11020
 }

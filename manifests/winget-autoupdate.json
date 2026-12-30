@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.3",
+ "version": "26.12.4",
  "category": "Windows Policies - Winget-AutoUpdate",
  "language": "PowerShell",
  "operatingSystem": "Windows",

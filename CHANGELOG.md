@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.4 - 2026-12-30
+
+- Removed: HomeGroup (feature no longer exists) and Windows Media Player Legacy (4 scripts)
+- Now 986 scripts with 11,020 fields in 37 categories
+
 ## 26.12.3 - 2026-12-30
 
 - New: Configure Automatic Updates (category Computer), Winget-AutoUpdate (2 scripts), Viscosity (2 scripts)
