@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26.12.1",
+  "version": "26.12.2",
   "categoryPrefix": "Windows Policies - ",
   "language": "PowerShell",
   "operatingSystem": "Windows",
@@ -28,8 +28,8 @@
     {
       "category": "Windows Policies - Chrome",
       "manifest": "manifests/chrome.json",
-      "scripts": 1,
-      "fields": 15
+      "scripts": 6,
+      "fields": 54
     },
     {
       "category": "Windows Policies - Chromium Browsers",
@@ -58,8 +58,8 @@
     {
       "category": "Windows Policies - Edge",
       "manifest": "manifests/edge.json",
-      "scripts": 33,
-      "fields": 402
+      "scripts": 39,
+      "fields": 450
     },
     {
       "category": "Windows Policies - Firefox",
@@ -218,6 +218,6 @@
       "fields": 645
     }
   ],
-  "scripts": 975,
-  "fields": 10956
+  "scripts": 986,
+  "fields": 11043
 }

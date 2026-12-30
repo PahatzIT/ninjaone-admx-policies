@@ -1,6 +1,6 @@
 # ADMX Policies for NinjaOne
 
-975 PowerShell scripts for the NinjaOne automation library. They set the policies of Windows, Microsoft Office, browsers and other apps through form fields, without a domain, Intune or LGPO.exe.
+986 PowerShell scripts for the NinjaOne automation library. They set the policies of Windows, Microsoft Office, browsers and other apps through form fields, without a domain, Intune or LGPO.exe.
 
 > [!NOTE]
 > The scripts run as System and change policy settings. Try each script on a test device before you roll it out.
@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| Scripts | 975 in 35 categories, 10,956 fields |
+| Scripts | 986 in 35 categories, 11,043 fields |
 | Windows | 283 scripts for the computer, 55 for users |
 | Microsoft Office | Access, Excel, OneNote, Outlook, PowerPoint, Project, Publisher, Skype for Business, Teams, Visio, Word and the shared Office settings |
 | Browsers | Common scripts for all Chromium browsers, extra scripts for Edge, Chrome and Brave, own scripts for Firefox |
@@ -53,7 +53,7 @@ Works with Claude, Codex and other assistants that can read this repository and 
 6. Press **Test first script**. It fills the editor but saves nothing. Then press **Start**.
 7. Confirm MFA in NinjaOne when it asks. The importer waits up to two hours.
 
-One script takes about 15 to 25 seconds, all 975 take several hours. Start with the categories you need. Keep the tab in the foreground, because browsers slow down background tabs a lot. If a run stops, start it again: names that already exist are skipped.
+One script takes about 15 to 25 seconds, all 986 take several hours. Start with the categories you need. Keep the tab in the foreground, because browsers slow down background tabs a lot. If a run stops, start it again: names that already exist are skipped.
 
 **Test status of the importer (2026-12-30):** filling the editor and comparing a saved script were tested in a real NinjaOne console. Creating categories, saving and the file window have not been tested with this version yet, so start with one small category.
 

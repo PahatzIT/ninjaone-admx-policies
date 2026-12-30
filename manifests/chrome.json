@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.1",
+ "version": "26.12.2",
  "category": "Windows Policies - Chrome",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -159,6 +159,462 @@
      "type": "String/Text",
      "description": "Restrict the UDP port range used by the remote access host. Text. Write Not Configured to remove it.",
      "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Google Update - Beta Channel",
+   "file": "scripts/Chrome/Windows - Computer - Google Update - Beta Channel.ps1",
+   "scope": "Computer",
+   "app": "Google Update",
+   "description": "Sets Google Update policies for the computer. Topic: Beta Channel. Settings: Allow installation, Update policy override, Target Channel override, Target version prefix override, Rollback to Target version, Major version rollout, Minor version rollout. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f4578f4c43b9be16a49decdf746a6ffdb77717e8fc18b7829916b42b278ba845",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{8237E44A-0054-442C-B6B6-EA0509993955}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs.",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{8237E44A-0054-442C-B6B6-EA0509993955}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target Channel override",
+     "parameter": "TargetChannelOverride",
+     "type": "String/Text",
+     "description": "Target Channel override. Text. Registry: TargetChannel{8237E44A-0054-442C-B6B6-EA0509993955}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Target version prefix override",
+     "parameter": "TargetVersionPrefixOverride",
+     "type": "String/Text",
+     "description": "Target version prefix override. Text. Registry: TargetVersionPrefix{8237E44A-0054-442C-B6B6-EA0509993955}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{8237E44A-0054-442C-B6B6-EA0509993955}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Major version rollout",
+     "parameter": "MajorVersionRollout",
+     "type": "Dropdown",
+     "description": "Major version rollout. Registry: MajorVersionRollout{8237E44A-0054-442C-B6B6-EA0509993955}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Minor version rollout",
+     "parameter": "MinorVersionRollout",
+     "type": "Dropdown",
+     "description": "Minor version rollout. Registry: MinorVersionRollout{8237E44A-0054-442C-B6B6-EA0509993955}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Google Update - Canary Channel",
+   "file": "scripts/Chrome/Windows - Computer - Google Update - Canary Channel.ps1",
+   "scope": "Computer",
+   "app": "Google Update",
+   "description": "Sets Google Update policies for the computer. Topic: Canary Channel. Settings: Allow installation, Update policy override, Target Channel override, Target version prefix override, Rollback to Target version, Major version rollout, Minor version rollout. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "721072445f1b99fae3b94543ece349089a3e96b7a0fcaf2c7885b5300d6d3403",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs.",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target Channel override",
+     "parameter": "TargetChannelOverride",
+     "type": "String/Text",
+     "description": "Target Channel override. Text. Registry: TargetChannel{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Target version prefix override",
+     "parameter": "TargetVersionPrefixOverride",
+     "type": "String/Text",
+     "description": "Target version prefix override. Text. Registry: TargetVersionPrefix{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Major version rollout",
+     "parameter": "MajorVersionRollout",
+     "type": "Dropdown",
+     "description": "Major version rollout. Registry: MajorVersionRollout{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Minor version rollout",
+     "parameter": "MinorVersionRollout",
+     "type": "Dropdown",
+     "description": "Minor version rollout. Registry: MinorVersionRollout{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Google Update - Dev Channel",
+   "file": "scripts/Chrome/Windows - Computer - Google Update - Dev Channel.ps1",
+   "scope": "Computer",
+   "app": "Google Update",
+   "description": "Sets Google Update policies for the computer. Topic: Dev Channel. Settings: Allow installation, Update policy override, Target Channel override, Target version prefix override, Rollback to Target version, Major version rollout, Minor version rollout. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "45bbd9d4cffc0128a907b3aa5604428f50e15f81ba04b9f5ee950690fb4b91c3",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs.",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target Channel override",
+     "parameter": "TargetChannelOverride",
+     "type": "String/Text",
+     "description": "Target Channel override. Text. Registry: TargetChannel{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Target version prefix override",
+     "parameter": "TargetVersionPrefixOverride",
+     "type": "String/Text",
+     "description": "Target version prefix override. Text. Registry: TargetVersionPrefix{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Major version rollout",
+     "parameter": "MajorVersionRollout",
+     "type": "Dropdown",
+     "description": "Major version rollout. Registry: MajorVersionRollout{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Minor version rollout",
+     "parameter": "MinorVersionRollout",
+     "type": "Dropdown",
+     "description": "Minor version rollout. Registry: MinorVersionRollout{401C381F-E0DE-4B85-8BD8-3F3F14FBDA57}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Google Update - General",
+   "file": "scripts/Chrome/Windows - Computer - Google Update - General.ps1",
+   "scope": "Computer",
+   "app": "Google Update",
+   "description": "Sets Google Update policies for the computer. Topic: General. Settings: Auto-update check period override, Download URL class override, Time period in each day to suppress auto-update check, Cloud Policy takes precedence over Group Policy, Choose how to specify proxy server settings, Address or URL of proxy server, URL to a proxy .pac file, Allow installation default, Update policy override default. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "b084dede734c279e0a1f7a6fb0758595bd8b2f3776958e5b24092789e286e58a",
+   "variables": [
+    {
+     "name": "Auto update check period override",
+     "parameter": "AutoUpdateCheckPeriodOverride",
+     "type": "String/Text",
+     "description": "Auto-update check period override. Whole number from 0 to 43200. Registry: AutoUpdateCheckPeriodMinutes. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Download URL class override",
+     "parameter": "DownloadURLClassOverride",
+     "type": "Dropdown",
+     "description": "Download URL class override. Registry: DownloadPreference. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "cacheable - Cacheable download URLs",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Hour",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckHour",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Hour. Whole number from 0 to 23. Registry: UpdatesSuppressedStartHour. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Minute",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckMinute",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Minute. Whole number from 0 to 59. Registry: UpdatesSuppressedStartMin. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Duration",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckDuration",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Duration. Whole number from 1 to 960. Registry: UpdatesSuppressedDurationMin. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Cloud Policy takes precedence over Group Policy",
+     "parameter": "CloudPolicyTakesPrecedenceOverGroupPolicy",
+     "type": "Dropdown",
+     "description": "Cloud Policy takes precedence over Group Policy. Registry: CloudPolicyOverridesPlatformPolicy, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Choose how to specify proxy server settings",
+     "parameter": "ChooseHowToSpecifyProxyServerSettings",
+     "type": "Dropdown",
+     "description": "Choose how to specify proxy server settings. Registry: ProxyMode. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "direct - Never use a proxy",
+      "auto_detect - Auto detect proxy settings",
+      "pac_script - Use a .pac proxy script",
+      "fixed_servers - Use fixed proxy servers",
+      "system - Use system proxy settings",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address or URL of proxy server",
+     "parameter": "AddressOrURLOfProxyServer",
+     "type": "String/Text",
+     "description": "Address or URL of proxy server. Text. Registry: ProxyServer. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "URL to a proxy pac file",
+     "parameter": "URLToAProxyPacFile",
+     "type": "String/Text",
+     "description": "URL to a proxy .pac file. Text. Registry: ProxyPacUrl. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Allow installation default",
+     "parameter": "AllowInstallationDefault",
+     "type": "Dropdown",
+     "description": "Allow installation default. Registry: InstallDefault. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs.",
+      "0 - Installs disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override default",
+     "parameter": "UpdatePolicyOverrideDefault",
+     "type": "Dropdown",
+     "description": "Update policy override default. Registry: UpdateDefault. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Google Update - Stable Channel",
+   "file": "scripts/Chrome/Windows - Computer - Google Update - Stable Channel.ps1",
+   "scope": "Computer",
+   "app": "Google Update",
+   "description": "Sets Google Update policies for the computer. Topic: Stable Channel. Settings: Allow installation, Update policy override, Target Channel override, Target version prefix override, Rollback to Target version, Major version rollout, Minor version rollout. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0a4d0b922286ee2d3456da54495bcec5d26f66bc6c70fa262ff2a16860c1b6b5",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{8A69D345-D564-463C-AFF1-A69D9E530F96}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs.",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{8A69D345-D564-463C-AFF1-A69D9E530F96}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target Channel override",
+     "parameter": "TargetChannelOverride",
+     "type": "String/Text",
+     "description": "Target Channel override. Text. Registry: TargetChannel{8A69D345-D564-463C-AFF1-A69D9E530F96}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Target version prefix override",
+     "parameter": "TargetVersionPrefixOverride",
+     "type": "String/Text",
+     "description": "Target version prefix override. Text. Registry: TargetVersionPrefix{8A69D345-D564-463C-AFF1-A69D9E530F96}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{8A69D345-D564-463C-AFF1-A69D9E530F96}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Major version rollout",
+     "parameter": "MajorVersionRollout",
+     "type": "Dropdown",
+     "description": "Major version rollout. Registry: MajorVersionRollout{8A69D345-D564-463C-AFF1-A69D9E530F96}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Minor version rollout",
+     "parameter": "MinorVersionRollout",
+     "type": "Dropdown",
+     "description": "Minor version rollout. Registry: MinorVersionRollout{8A69D345-D564-463C-AFF1-A69D9E530F96}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "0 - Participate in gradual rollout (recommended)",
+      "1 - Update only after gradual rollout completes",
+      "2 - Update immediately when gradual rollout starts",
+      "Not Configured"
+     ]
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.1",
+ "version": "26.12.2",
  "category": "Windows Policies - Skype for Business",
  "language": "PowerShell",
  "operatingSystem": "Windows",

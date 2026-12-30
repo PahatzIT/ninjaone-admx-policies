@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.1",
+ "version": "26.12.2",
  "category": "Windows Policies - MS Word",
  "language": "PowerShell",
  "operatingSystem": "Windows",

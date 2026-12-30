@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.1",
+ "version": "26.12.2",
  "category": "Windows Policies - Edge",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -4500,6 +4500,588 @@
      "type": "String/Text",
      "description": "Block smart actions for a list of services. List, separate entries with a comma. Write Not Configured to remove it.",
      "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - Beta Channel",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - Beta Channel.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: Beta Channel. Settings: Allow installation, Update policy override, Create Desktop Shortcut upon install, Remove Desktop Shortcuts upon update, Target version override, Rollback to Target version, Let users update on metered connections. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "918128bb6cf0c7c4d0e69ccb0508b0c8b11bea66f64b9f2fc2dee804c1b5b959",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create Desktop Shortcut upon install",
+     "parameter": "CreateDesktopShortcutUponInstall",
+     "type": "Dropdown",
+     "description": "Create Desktop Shortcut upon install. Registry: CreateDesktopShortcut{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove Desktop Shortcuts upon update",
+     "parameter": "RemoveDesktopShortcutsUponUpdate",
+     "type": "Dropdown",
+     "description": "Remove Desktop Shortcuts upon update. Registry: RemoveDesktopShortcut{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}.",
+     "options": [
+      "1 - Force delete system-level Desktop Shortcuts",
+      "2 - Force delete system-level and user-level Desktop Shortcuts",
+      "0 - Prevent Desktop Shortcut creation on install",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target version override",
+     "parameter": "TargetVersionOverride",
+     "type": "String/Text",
+     "description": "Target version override. Text. Registry: TargetVersionPrefix{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Let users update on metered connections",
+     "parameter": "LetUsersUpdateOnMeteredConnections",
+     "type": "Dropdown",
+     "description": "Let users update on metered connections. Registry: MeteredUpdates{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}.",
+     "options": [
+      "1 - Metered Disable updates",
+      "2 - Metered Updates Allowed",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - Canary Channel",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - Canary Channel.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: Canary Channel. Settings: Allow installation, Update policy override, Create Desktop Shortcut upon install, Remove Desktop Shortcuts upon update, Target version override, Rollback to Target version, Let users update on metered connections. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7d7361ee4f95bcd5125ff2690cb2efc9a97806ee55892d6c48c76eef5b8b6b11",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{65C35B14-6C1D-4122-AC46-7148CC9D6497}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{65C35B14-6C1D-4122-AC46-7148CC9D6497}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create Desktop Shortcut upon install",
+     "parameter": "CreateDesktopShortcutUponInstall",
+     "type": "Dropdown",
+     "description": "Create Desktop Shortcut upon install. Registry: CreateDesktopShortcut{65C35B14-6C1D-4122-AC46-7148CC9D6497}, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove Desktop Shortcuts upon update",
+     "parameter": "RemoveDesktopShortcutsUponUpdate",
+     "type": "Dropdown",
+     "description": "Remove Desktop Shortcuts upon update. Registry: RemoveDesktopShortcut{65C35B14-6C1D-4122-AC46-7148CC9D6497}.",
+     "options": [
+      "1 - Force delete system-level Desktop Shortcuts",
+      "2 - Force delete system-level and user-level Desktop Shortcuts",
+      "0 - Prevent Desktop Shortcut creation on install",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target version override",
+     "parameter": "TargetVersionOverride",
+     "type": "String/Text",
+     "description": "Target version override. Text. Registry: TargetVersionPrefix{65C35B14-6C1D-4122-AC46-7148CC9D6497}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{65C35B14-6C1D-4122-AC46-7148CC9D6497}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Let users update on metered connections",
+     "parameter": "LetUsersUpdateOnMeteredConnections",
+     "type": "Dropdown",
+     "description": "Let users update on metered connections. Registry: MeteredUpdates{65C35B14-6C1D-4122-AC46-7148CC9D6497}.",
+     "options": [
+      "1 - Metered Disable updates",
+      "2 - Metered Updates Allowed",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - Dev Channel",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - Dev Channel.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: Dev Channel. Settings: Allow installation, Update policy override, Create Desktop Shortcut upon install, Remove Desktop Shortcuts upon update, Target version override, Rollback to Target version, Let users update on metered connections. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9fc1bd9662c3b4273ce98f65a1fae6cd429be7e01777c6dfbe7e4941ccef1de9",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create Desktop Shortcut upon install",
+     "parameter": "CreateDesktopShortcutUponInstall",
+     "type": "Dropdown",
+     "description": "Create Desktop Shortcut upon install. Registry: CreateDesktopShortcut{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove Desktop Shortcuts upon update",
+     "parameter": "RemoveDesktopShortcutsUponUpdate",
+     "type": "Dropdown",
+     "description": "Remove Desktop Shortcuts upon update. Registry: RemoveDesktopShortcut{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}.",
+     "options": [
+      "1 - Force delete system-level Desktop Shortcuts",
+      "2 - Force delete system-level and user-level Desktop Shortcuts",
+      "0 - Prevent Desktop Shortcut creation on install",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target version override",
+     "parameter": "TargetVersionOverride",
+     "type": "String/Text",
+     "description": "Target version override. Text. Registry: TargetVersionPrefix{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Let users update on metered connections",
+     "parameter": "LetUsersUpdateOnMeteredConnections",
+     "type": "Dropdown",
+     "description": "Let users update on metered connections. Registry: MeteredUpdates{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}.",
+     "options": [
+      "1 - Metered Disable updates",
+      "2 - Metered Updates Allowed",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - General",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - General.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: General. Settings: Auto-update check period override, Time period in each day to suppress auto-update check, Choose how to specify proxy server settings, Address or URL of proxy server, URL to a proxy .pac file, Allow installation default, Update policy override default, Allow Microsoft Edge Side by Side browser experience, Create Desktop Shortcut upon install default, Let users update all apps on metered. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "74439ec25e600e6d26ad71752f4ba8ebdbba6332789a4c6393d6c0e68443a1e6",
+   "variables": [
+    {
+     "name": "Auto update check period override",
+     "parameter": "AutoUpdateCheckPeriodOverride",
+     "type": "String/Text",
+     "description": "Auto-update check period override. Whole number from 0 to 43200. Registry: AutoUpdateCheckPeriodMinutes. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Hour",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckHour",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Hour. Whole number from 0 to 23. Registry: UpdatesSuppressedStartHour. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Minute",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckMinute",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Minute. Whole number from 0 to 59. Registry: UpdatesSuppressedStartMin. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Time period in each day to suppress auto update check Duration",
+     "parameter": "TimePeriodInEachDayToSuppressAutoUpdateCheckDuration",
+     "type": "String/Text",
+     "description": "Time period in each day to suppress auto-update check - Duration. Whole number from 1 to 960. Registry: UpdatesSuppressedDurationMin. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Choose how to specify proxy server settings",
+     "parameter": "ChooseHowToSpecifyProxyServerSettings",
+     "type": "Dropdown",
+     "description": "Choose how to specify proxy server settings. Registry: ProxyMode.",
+     "options": [
+      "direct - Never use a proxy",
+      "auto_detect - Auto detect proxy settings",
+      "pac_script - Use a .pac proxy script",
+      "fixed_servers - Use fixed proxy servers",
+      "system - Use system proxy settings",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Address or URL of proxy server",
+     "parameter": "AddressOrURLOfProxyServer",
+     "type": "String/Text",
+     "description": "Address or URL of proxy server. Text. Registry: ProxyServer. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "URL to a proxy pac file",
+     "parameter": "URLToAProxyPacFile",
+     "type": "String/Text",
+     "description": "URL to a proxy .pac file. Text. Registry: ProxyPacUrl. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Allow installation default",
+     "parameter": "AllowInstallationDefault",
+     "type": "Dropdown",
+     "description": "Allow installation default. Registry: InstallDefault. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override default",
+     "parameter": "UpdatePolicyOverrideDefault",
+     "type": "Dropdown",
+     "description": "Update policy override default. Registry: UpdateDefault. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow Microsoft Edge Side by Side browser experience",
+     "parameter": "AllowMicrosoftEdgeSideBySideBrowserExperience",
+     "type": "Dropdown",
+     "description": "Allow Microsoft Edge Side by Side browser experience. Registry: Allowsxs, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create Desktop Shortcut upon install default",
+     "parameter": "CreateDesktopShortcutUponInstallDefault",
+     "type": "Dropdown",
+     "description": "Create Desktop Shortcut upon install default. Registry: CreateDesktopShortcutDefault, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Let users update all apps on metered connections",
+     "parameter": "LetUsersUpdateAllAppsOnMeteredConnections",
+     "type": "Dropdown",
+     "description": "Let users update all apps on metered connections. Registry: MeteredUpdatesDefault.",
+     "options": [
+      "1 - Default Metered Updates Disabled",
+      "2 - Default Metered Updates Allowed",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove Desktop Shortcuts upon update default",
+     "parameter": "RemoveDesktopShortcutsUponUpdateDefault",
+     "type": "Dropdown",
+     "description": "Remove Desktop Shortcuts upon update default. Registry: RemoveDesktopShortcutDefault.",
+     "options": [
+      "1 - Force delete system-level Desktop Shortcuts",
+      "2 - Force delete system-level and user-level Desktop Shortcuts",
+      "0 - Prevent Desktop Shortcut creation on install",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Control updaters communication with the Experimentation and Configuration",
+     "parameter": "ControlUpdatersCommunicationWithTheExperimentationAndConfiguration",
+     "type": "Dropdown",
+     "description": "Control updater's communication with the Experimentation and Configuration Service. Registry: UpdaterExperimentationAndConfigurationServiceControl.",
+     "options": [
+      "0 - Disable communication with the Experimentation and Configuration Service",
+      "1 - Retrieve configurations and experiments",
+      "2 - Retrieve configurations only",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - Stable Channel",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - Stable Channel.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: Stable Channel. Settings: Allow installation, Update policy override, Create Desktop Shortcut upon install, Remove Desktop Shortcuts upon update, Target version override, Rollback to Target version, Let users update on metered connections, Target Channel override, Allow users in the Windows Insider Program to be enrolled in Edge Preview, Edge preview enrollment type, Specify uninstall behavior for Microsoft Edge. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "0a8779c8451f1b2610422cc4953cbd9dbb05a1b14d426dc111f9eb3584ce41d7",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs",
+      "6 - Force Installs (Per-User)",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "2 - Manual updates only",
+      "3 - Automatic silent updates only",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create Desktop Shortcut upon install",
+     "parameter": "CreateDesktopShortcutUponInstall",
+     "type": "Dropdown",
+     "description": "Create Desktop Shortcut upon install. Registry: CreateDesktopShortcut{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Remove Desktop Shortcuts upon update",
+     "parameter": "RemoveDesktopShortcutsUponUpdate",
+     "type": "Dropdown",
+     "description": "Remove Desktop Shortcuts upon update. Registry: RemoveDesktopShortcut{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}.",
+     "options": [
+      "1 - Force delete system-level Desktop Shortcuts",
+      "2 - Force delete system-level and user-level Desktop Shortcuts",
+      "0 - Prevent Desktop Shortcut creation on install",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target version override",
+     "parameter": "TargetVersionOverride",
+     "type": "String/Text",
+     "description": "Target version override. Text. Registry: TargetVersionPrefix{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Write Not Configured to remove it. Documented for devices joined to an Active Directory domain only.",
+     "options": []
+    },
+    {
+     "name": "Rollback to Target version",
+     "parameter": "RollbackToTargetVersion",
+     "type": "Dropdown",
+     "description": "Rollback to Target version. Registry: RollbackToTargetVersion{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}, Enable = 1, Disable = 0. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Let users update on metered connections",
+     "parameter": "LetUsersUpdateOnMeteredConnections",
+     "type": "Dropdown",
+     "description": "Let users update on metered connections. Registry: MeteredUpdates{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}.",
+     "options": [
+      "1 - Metered Disable updates",
+      "2 - Metered Updates Allowed",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Target Channel override",
+     "parameter": "TargetChannelOverride",
+     "type": "Dropdown",
+     "description": "Target Channel override. Registry: TargetChannel{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "stable",
+      "beta",
+      "dev",
+      "extended - Extended Stable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Allow users in the Windows Insider Program to be enrolled in Edge Preview",
+     "parameter": "AllowUsersInTheWindowsInsiderProgramToBeEnrolledInEdgePreview",
+     "type": "Dropdown",
+     "description": "Allow users in the Windows Insider Program to be enrolled in Edge Preview. Registry: EdgePreview{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Edge preview enrollment type",
+     "parameter": "EdgePreviewEnrollmentType",
+     "type": "Dropdown",
+     "description": "Edge preview enrollment type. Registry: EdgePreviewEnrollmentType{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Allow Opt-out",
+      "3 - Required",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Specify uninstall behavior for Microsoft Edge",
+     "parameter": "SpecifyUninstallBehaviorForMicrosoftEdge",
+     "type": "Dropdown",
+     "description": "Specify uninstall behavior for Microsoft Edge. Registry: Uninstall{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}. Documented for devices joined to an Active Directory domain only.",
+     "options": [
+      "1 - Enabled",
+      "2 - Enabled and delete user data",
+      "3 - Disabled",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Edge Update - WebView2 Runtime",
+   "file": "scripts/Edge/Windows - Computer - Edge Update - WebView2 Runtime.ps1",
+   "scope": "Computer",
+   "app": "Edge Update",
+   "description": "Sets Edge Update policies for the computer. Topic: WebView2 Runtime. Settings: Allow installation, Update policy override. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6b455ae52d09dc96f202d7dcf255c7854425211b854bc9db85681e6b08b6baca",
+   "variables": [
+    {
+     "name": "Allow installation",
+     "parameter": "AllowInstallation",
+     "type": "Dropdown",
+     "description": "Allow installation. Registry: Install{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}.",
+     "options": [
+      "1 - Always allow Installs (recommended)",
+      "0 - Installs disabled",
+      "5 - Force Installs (Machine-Wide)",
+      "4 - Always allow Machine-Wide Installs, but not Per-User Installs",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update policy override",
+     "parameter": "UpdatePolicyOverride",
+     "type": "Dropdown",
+     "description": "Update policy override. Registry: Update{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}.",
+     "options": [
+      "1 - Always allow updates (recommended)",
+      "0 - Updates disabled",
+      "Not Configured"
+     ]
     }
    ]
   }

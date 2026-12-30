@@ -87,9 +87,14 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - Computer - Brave - Features and Telemetry](../scripts/Brave/Windows%20-%20Computer%20-%20Brave%20-%20Features%20and%20Telemetry.ps1) (15 fields)
 - [Windows - Computer - Brave - Shields and Privacy](../scripts/Brave/Windows%20-%20Computer%20-%20Brave%20-%20Shields%20and%20Privacy.ps1) (14 fields)
 
-## Chrome (1)
+## Chrome (6)
 
 - [Windows - Computer - Chrome - Remote Access Host](../scripts/Chrome/Windows%20-%20Computer%20-%20Chrome%20-%20Remote%20Access%20Host.ps1) (15 fields)
+- [Windows - Computer - Google Update - Beta Channel](../scripts/Chrome/Windows%20-%20Computer%20-%20Google%20Update%20-%20Beta%20Channel.ps1) (7 fields)
+- [Windows - Computer - Google Update - Canary Channel](../scripts/Chrome/Windows%20-%20Computer%20-%20Google%20Update%20-%20Canary%20Channel.ps1) (7 fields)
+- [Windows - Computer - Google Update - Dev Channel](../scripts/Chrome/Windows%20-%20Computer%20-%20Google%20Update%20-%20Dev%20Channel.ps1) (7 fields)
+- [Windows - Computer - Google Update - General](../scripts/Chrome/Windows%20-%20Computer%20-%20Google%20Update%20-%20General.ps1) (11 fields)
+- [Windows - Computer - Google Update - Stable Channel](../scripts/Chrome/Windows%20-%20Computer%20-%20Google%20Update%20-%20Stable%20Channel.ps1) (7 fields)
 
 ## Chromium Browsers (40)
 
@@ -462,7 +467,7 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - Computer - Devolutions - User Interface 2](../scripts/Devolutions/Windows%20-%20Computer%20-%20Devolutions%20-%20User%20Interface%202.ps1) (18 fields)
 - [Windows - Computer - Devolutions - User Interface 3](../scripts/Devolutions/Windows%20-%20Computer%20-%20Devolutions%20-%20User%20Interface%203.ps1) (16 fields)
 
-## Edge (33)
+## Edge (39)
 
 - [Windows - Computer - Edge - Copilot and AI](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20-%20Copilot%20and%20AI.ps1) (16 fields)
 - [Windows - Computer - Edge - Downloads PDF and Printing](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20-%20Downloads%20PDF%20and%20Printing.ps1) (15 fields)
@@ -497,6 +502,12 @@ Generated from `index.json`. Open a file in `manifests/` to see every field of a
 - [Windows - Computer - Edge Recommended - Sleeping Tabs and Performance](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Recommended%20-%20Sleeping%20Tabs%20and%20Performance.ps1) (5 fields)
 - [Windows - Computer - Edge Recommended - Startup Home Page and New Tab](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Recommended%20-%20Startup%20Home%20Page%20and%20New%20Tab.ps1) (12 fields)
 - [Windows - Computer - Edge Recommended - Toolbar Languages Printing and IE Mode](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Recommended%20-%20Toolbar%20Languages%20Printing%20and%20IE%20Mode.ps1) (12 fields)
+- [Windows - Computer - Edge Update - Beta Channel](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20Beta%20Channel.ps1) (7 fields)
+- [Windows - Computer - Edge Update - Canary Channel](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20Canary%20Channel.ps1) (7 fields)
+- [Windows - Computer - Edge Update - Dev Channel](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20Dev%20Channel.ps1) (7 fields)
+- [Windows - Computer - Edge Update - General](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20General.ps1) (14 fields)
+- [Windows - Computer - Edge Update - Stable Channel](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20Stable%20Channel.ps1) (11 fields)
+- [Windows - Computer - Edge Update - WebView2 Runtime](../scripts/Edge/Windows%20-%20Computer%20-%20Edge%20Update%20-%20WebView2%20Runtime.ps1) (2 fields)
 
 ## Firefox (22)
 
