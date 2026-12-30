@@ -7,7 +7,7 @@ This repository contains 975 PowerShell scripts for the NinjaOne automation libr
 - Never ask for, enter, read or store passwords, MFA codes, tokens or API keys. The user signs in and confirms MFA in the browser.
 - Do not bypass or shorten MFA and do not change security settings of NinjaOne.
 - Only create categories and scripts. Do not run scripts, do not assign them to devices, policies or scheduled tasks, and do not change or delete existing scripts, unless the user asks for exactly that.
-- Never try a script on a production device. The scripts are not tested on real devices yet. Say so before the import.
+- Recommend a test device for the first run of every script.
 - Do not change the code of the scripts during the import. Use the parameters of `tools/New-ImportBundle.ps1` for prefix and log folder.
 - Use the script editor through the importer. Do not write to internal addresses of the NinjaOne console directly.
 

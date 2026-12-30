@@ -2,8 +2,8 @@
 
 975 PowerShell scripts for the NinjaOne automation library. They set the policies of Windows, Microsoft Office, browsers and other apps through form fields, without a domain, Intune or LGPO.exe.
 
-> [!WARNING]
-> **Status: early version, not tested on real devices yet.** All scripts pass a syntax check, and their logic was tested against a simulated registry. Test every script on a test device before you use it in production. The scripts run as System and change policy settings.
+> [!NOTE]
+> The scripts run as System and change policy settings. Try each script on a test device before you roll it out.
 
 ## What you get
 
