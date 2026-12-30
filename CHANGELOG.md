@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.3 - 2026-12-30
+
+- New: Configure Automatic Updates (category Computer), Winget-AutoUpdate (2 scripts), Viscosity (2 scripts)
+- Browser scripts: field "Policy Mode" removed from 38 scripts, the Recommended scripts cover all of these settings
+- Now 991 scripts with 11,056 fields in 37 categories
+
 ## 26.12.2 - 2026-12-30
 
 - Edge Update: 6 scripts for the updater of Microsoft Edge and WebView2 (category Edge)

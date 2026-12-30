@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.2",
+ "version": "26.12.3",
  "category": "Windows Policies - Computer",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -28375,6 +28375,169 @@
      "parameter": "EnableWindowsNTPServer",
      "type": "Dropdown",
      "description": "Enable Windows NTP Server. Registry: Enabled, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Windows Update Configure Automatic Updates",
+   "file": "scripts/Computer/Windows - Computer - Windows Update Configure Automatic Updates.ps1",
+   "scope": "Computer",
+   "app": "Windows",
+   "description": "Sets Windows policies for the computer. Topic: Windows Update Configure Automatic Updates. Settings: Configure Automatic Updates. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "755f1c5150ce452f6c32b4c2cef336c5184a547f1efc71547876101754cbe332",
+   "variables": [
+    {
+     "name": "Configure Automatic Updates",
+     "parameter": "ConfigureAutomaticUpdates",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates. Registry: NoAutoUpdate, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Configure automatic updating",
+     "parameter": "ConfigureAutomaticUpdatesConfigureAutomaticUpdating",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Configure automatic updating. Registry: AUOptions.",
+     "options": [
+      "2 - 2 - Notify for download and auto install",
+      "3 - 3 - Auto download and notify for install",
+      "4 - 4 - Auto download and schedule the install",
+      "5 - 5 - Allow local admin to choose setting",
+      "7 - 7 - Auto Download, Notify to install, Notify to Restart",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Install during automatic maintenance",
+     "parameter": "ConfigureAutomaticUpdatesInstallDuringAutomaticMaintenance",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Install during automatic maintenance. Registry: AutomaticMaintenanceEnabled.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Scheduled install day",
+     "parameter": "ConfigureAutomaticUpdatesScheduledInstallDay",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Scheduled install day. Registry: ScheduledInstallDay.",
+     "options": [
+      "0 - 0 - Every day",
+      "1 - 1 - Every Sunday",
+      "2 - 2 - Every Monday",
+      "3 - 3 - Every Tuesday",
+      "4 - 4 - Every Wednesday",
+      "5 - 5 - Every Thursday",
+      "6 - 6 - Every Friday",
+      "7 - 7 - Every Saturday",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Scheduled install time",
+     "parameter": "ConfigureAutomaticUpdatesScheduledInstallTime",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Scheduled install time. Registry: ScheduledInstallTime.",
+     "options": [
+      "24 - Automatic",
+      "0 - 00:00",
+      "1 - 01:00",
+      "2 - 02:00",
+      "3 - 03:00",
+      "4 - 04:00",
+      "5 - 05:00",
+      "6 - 06:00",
+      "7 - 07:00",
+      "8 - 08:00",
+      "9 - 09:00",
+      "10 - 10:00",
+      "11 - 11:00",
+      "12 - 12:00",
+      "13 - 13:00",
+      "14 - 14:00",
+      "15 - 15:00",
+      "16 - 16:00",
+      "17 - 17:00",
+      "18 - 18:00",
+      "19 - 19:00",
+      "20 - 20:00",
+      "21 - 21:00",
+      "22 - 22:00",
+      "23 - 23:00",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Install updates for other Microsoft products",
+     "parameter": "ConfigureAutomaticUpdatesInstallUpdatesForOtherMicrosoftProducts",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Install updates for other Microsoft products. Registry: AllowMUUpdateService.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Every week",
+     "parameter": "ConfigureAutomaticUpdatesEveryWeek",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Every week. Registry: ScheduledInstallEveryWeek.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates First week of the month",
+     "parameter": "ConfigureAutomaticUpdatesFirstWeekOfTheMonth",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - First week of the month. Registry: ScheduledInstallFirstWeek.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Second week of the month",
+     "parameter": "ConfigureAutomaticUpdatesSecondWeekOfTheMonth",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Second week of the month. Registry: ScheduledInstallSecondWeek.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Third week of the month",
+     "parameter": "ConfigureAutomaticUpdatesThirdWeekOfTheMonth",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Third week of the month. Registry: ScheduledInstallThirdWeek.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Configure Automatic Updates Fourth week of the month",
+     "parameter": "ConfigureAutomaticUpdatesFourthWeekOfTheMonth",
+     "type": "Dropdown",
+     "description": "Configure Automatic Updates - Fourth week of the month. Registry: ScheduledInstallFourthWeek.",
      "options": [
       "Enable",
       "Disable",

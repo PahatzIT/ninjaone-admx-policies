@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "version": "26.12.3",
+ "category": "Windows Policies - Viscosity",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Viscosity - General 1",
+   "file": "scripts/Viscosity/Windows - Computer - Viscosity - General 1.ps1",
+   "scope": "Computer",
+   "app": "Viscosity",
+   "description": "Sets Viscosity policies for the computer. Topic: General 1. Settings: Automatic Updating, Block IPv6 traffic while connected to IPv4-only VPN connections, Create VPN Network Adapter on Import, Custom Profile Location, Details Window On Top, Disconnect If Idle, Global Connected Script, Global Disconnected Script, License, Menu Icons. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "c2a785412e69f44328022068be208021e52aaf9feee31a32360a78bba93b087b",
+   "variables": [
+    {
+     "name": "Automatic Updating",
+     "parameter": "AutomaticUpdating",
+     "type": "Dropdown",
+     "description": "Automatic Updating. Registry: AutoUpdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Block IPv6 traffic while connected to IPv4 only VPN connections",
+     "parameter": "BlockIPv6TrafficWhileConnectedToIPv4OnlyVPNConnections",
+     "type": "Dropdown",
+     "description": "Block IPv6 traffic while connected to IPv4-only VPN connections. Registry: BlockIPv6, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Create VPN Network Adapter on Import",
+     "parameter": "CreateVPNNetworkAdapterOnImport",
+     "type": "Dropdown",
+     "description": "Create VPN Network Adapter on Import. Registry: CreateAdapterOnImport, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Custom Profile Location",
+     "parameter": "CustomProfileLocation",
+     "type": "String/Text",
+     "description": "Custom Profile Location. Text. Registry: CustomProfileLocation. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Details Window On Top",
+     "parameter": "DetailsWindowOnTop",
+     "type": "Dropdown",
+     "description": "Details Window On Top. Registry: DetailsOnTop, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disconnect If Idle Disconnect If Idle",
+     "parameter": "DisconnectIfIdleDisconnectIfIdle",
+     "type": "Dropdown",
+     "description": "Disconnect If Idle - Disconnect If Idle. Registry: DisconnectIfIdle.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Disconnect If Idle Minutes",
+     "parameter": "DisconnectIfIdleMinutes",
+     "type": "String/Text",
+     "description": "Disconnect If Idle - Minutes. Whole number. Registry: DisconnectIfIdleTimeout. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Global Connected Script",
+     "parameter": "GlobalConnectedScript",
+     "type": "String/Text",
+     "description": "Global Connected Script. Text. Registry: globalConnectedScript. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Global Disconnected Script",
+     "parameter": "GlobalDisconnectedScript",
+     "type": "String/Text",
+     "description": "Global Disconnected Script. Text. Registry: globalDisconnectedScript. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "License",
+     "parameter": "License",
+     "type": "String/Text",
+     "description": "License. Text. Registry: License. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Menu Icons",
+     "parameter": "MenuIcons",
+     "type": "String/Text",
+     "description": "Menu Icons. Text. Registry: MenuBarIcons. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Viscosity - General 2",
+   "file": "scripts/Viscosity/Windows - Computer - Viscosity - General 2.ps1",
+   "scope": "Computer",
+   "app": "Viscosity",
+   "description": "Sets Viscosity policies for the computer. Topic: General 2. Settings: Menu Item Information Display, Reconnect active connections on wake, Reconnect on wake delay, Restrict Editing, Start Viscosity At Login, Use Single Adapter Mode, Use Windows DNS System for Full DNS, Username/Password Storage. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9003710b30d46208de6628c9bc4b972c2a8a35ebc12e6561d30cf9afeafe1f32",
+   "variables": [
+    {
+     "name": "Menu Item Information Display Address Display",
+     "parameter": "MenuItemInformationDisplayAddressDisplay",
+     "type": "Dropdown",
+     "description": "Menu Item Information Display - Address Display. Registry: MenuDisplayIPAddress.",
+     "options": [
+      "ipv4 - Prefer IPv4",
+      "ipv6 - Prefer IPv6",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Menu Item Information Display Traffic Display",
+     "parameter": "MenuItemInformationDisplayTrafficDisplay",
+     "type": "Dropdown",
+     "description": "Menu Item Information Display - Traffic Display. Registry: MenuDisplayTraffic.",
+     "options": [
+      "rates - Traffic Rates",
+      "totals - Traffic Totals",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Reconnect active connections on wake",
+     "parameter": "ReconnectActiveConnectionsOnWake",
+     "type": "Dropdown",
+     "description": "Reconnect active connections on wake. Registry: ReconnectOnWake, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Reconnect on wake delay",
+     "parameter": "ReconnectOnWakeDelay",
+     "type": "String/Text",
+     "description": "Reconnect on wake delay. Whole number. Registry: ConnectOnWakeDelay. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Restrict Editing",
+     "parameter": "RestrictEditing",
+     "type": "Dropdown",
+     "description": "Restrict Editing. Registry: RestrictEditing, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Start Viscosity At Login",
+     "parameter": "StartViscosityAtLogin",
+     "type": "Dropdown",
+     "description": "Start Viscosity At Login. Registry: StartAtLogin, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Single Adapter Mode",
+     "parameter": "UseSingleAdapterMode",
+     "type": "Dropdown",
+     "description": "Use Single Adapter Mode. Registry: SingleAdapter, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Use Windows DNS System for Full DNS",
+     "parameter": "UseWindowsDNSSystemForFullDNS",
+     "type": "Dropdown",
+     "description": "Use Windows DNS System for Full DNS. Registry: UseWindowsDNS, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Username Password Storage Remember Username",
+     "parameter": "UsernamePasswordStorageRememberUsername",
+     "type": "Dropdown",
+     "description": "Username/Password Storage - Remember Username. Registry: RememberUsername.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Username Password Storage Enable Password Storage Support",
+     "parameter": "UsernamePasswordStorageEnablePasswordStorageSupport",
+     "type": "Dropdown",
+     "description": "Username/Password Storage - Enable Password Storage Support. Registry: PasswordSupport.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    }
+   ]
+  }
+ ]
+}

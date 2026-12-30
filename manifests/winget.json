@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.2",
+ "version": "26.12.3",
  "category": "Windows Policies - WinGet",
  "language": "PowerShell",
  "operatingSystem": "Windows",

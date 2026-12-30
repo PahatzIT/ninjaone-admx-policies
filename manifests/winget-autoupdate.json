@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "version": "26.12.3",
+ "category": "Windows Policies - Winget-AutoUpdate",
+ "language": "PowerShell",
+ "operatingSystem": "Windows",
+ "architecture": "All",
+ "runAs": "System",
+ "scripts": [
+  {
+   "name": "Windows - Computer - Winget-AutoUpdate - General",
+   "file": "scripts/Winget-AutoUpdate/Windows - Computer - Winget-AutoUpdate - General.ps1",
+   "scope": "Computer",
+   "app": "Winget-AutoUpdate",
+   "description": "Sets Winget-AutoUpdate policies for the computer. Topic: General. Settings: Disable WAU AutoUpdate, Run WAU on metered connection, Update WAU to PreRelease versions, Notification Level, Updates Interval, Updates at Logon, Updates at Time, User context execution, Random delay for scheduled task triggers. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "294c046f909f48378800b9030f17fe6df27247eeab18f933b4d3f8d78ef4e52a",
+   "variables": [
+    {
+     "name": "Disable WAU AutoUpdate",
+     "parameter": "DisableWAUAutoUpdate",
+     "type": "Dropdown",
+     "description": "Disable WAU AutoUpdate. Registry: WAU_DisableAutoUpdate, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Run WAU on metered connection",
+     "parameter": "RunWAUOnMeteredConnection",
+     "type": "Dropdown",
+     "description": "Run WAU on metered connection. Registry: WAU_DoNotRunOnMetered, Enable = 0, Disable = 1.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Update WAU to PreRelease versions",
+     "parameter": "UpdateWAUToPreReleaseVersions",
+     "type": "Dropdown",
+     "description": "Update WAU to PreRelease versions. Registry: WAU_UpdatePrerelease, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Notification Level",
+     "parameter": "NotificationLevel",
+     "type": "Dropdown",
+     "description": "Notification Level. Registry: WAU_NotificationLevel.",
+     "options": [
+      "Full - 1. Full (Default)",
+      "SuccessOnly - 2. SuccessOnly",
+      "ErrorsOnly - 3. ErrorsOnly",
+      "None - 4. None",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Updates Interval",
+     "parameter": "UpdatesInterval",
+     "type": "Dropdown",
+     "description": "Updates Interval. Registry: WAU_UpdatesInterval.",
+     "options": [
+      "Daily - 1. Daily (Default)",
+      "BiDaily - 2. BiDaily",
+      "Weekly - 3. Weekly",
+      "BiWeekly - 4. BiWeekly",
+      "Monthly - 5. Monthly",
+      "Never - 6. Never (e.g. in combination with 'Updates Interval')",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Updates at Logon",
+     "parameter": "UpdatesAtLogon",
+     "type": "Dropdown",
+     "description": "Updates at Logon. Registry: WAU_UpdatesAtLogon, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Updates at Time",
+     "parameter": "UpdatesAtTime",
+     "type": "Dropdown",
+     "description": "Updates at Time. Registry: WAU_UpdatesAtTime.",
+     "options": [
+      "01:00:00 - 01:00 AM",
+      "02:00:00 - 02:00",
+      "03:00:00 - 03:00",
+      "04:00:00 - 04:00",
+      "05:00:00 - 05:00",
+      "06:00:00 - 06:00 (Default)",
+      "07:00:00 - 07:00",
+      "08:00:00 - 08:00",
+      "09:00:00 - 09:00",
+      "10:00:00 - 10:00",
+      "11:00:00 - 11:00",
+      "12:00:00 - 12:00",
+      "13:00:00 - 13:00 PM",
+      "14:00:00 - 14:00",
+      "15:00:00 - 15:00",
+      "16:00:00 - 16:00",
+      "17:00:00 - 17:00",
+      "18:00:00 - 18:00",
+      "19:00:00 - 19:00",
+      "20:00:00 - 20:00",
+      "21:00:00 - 21:00",
+      "22:00:00 - 22:00",
+      "23:00:00 - 23:00",
+      "24:00:00 - 24:00",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "User context execution",
+     "parameter": "UserContextExecution",
+     "type": "Dropdown",
+     "description": "User context execution. Registry: WAU_UserContext, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Random delay for scheduled task triggers",
+     "parameter": "RandomDelayForScheduledTaskTriggers",
+     "type": "String/Text",
+     "description": "Random delay for scheduled task triggers. Text. Registry: WAU_UpdatesTimeDelay. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  },
+  {
+   "name": "Windows - Computer - Winget-AutoUpdate - Lists Sources and Logs",
+   "file": "scripts/Winget-AutoUpdate/Windows - Computer - Winget-AutoUpdate - Lists Sources and Logs.ps1",
+   "scope": "Computer",
+   "app": "Winget-AutoUpdate",
+   "description": "Sets Winget-AutoUpdate policies for the computer. Topic: Lists Sources and Logs. Settings: Bypass Black/White list for User, Application GPO Blacklist, Application GPO Whitelist, Use WhiteList instead of BlackList, Get Black/White List from external Path (URL/UNC/Local), Get Mods from external Path (URL/UNC/Local/AzureBlob), Set Azure Blob URL with SAS Token, Log: Number of allowed log files, Log: Size of the log file in bytes before rotating, Use custom Winget Source repository. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "f96d5b647097d4ab06f45e2c0de90f3ee0100442d671e9eba332ac45d7a651fd",
+   "variables": [
+    {
+     "name": "Bypass Black White list for User",
+     "parameter": "BypassBlackWhiteListForUser",
+     "type": "Dropdown",
+     "description": "Bypass Black/White list for User. Registry: WAU_BypassListForUsers, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Application GPO Blacklist",
+     "parameter": "ApplicationGPOBlacklist",
+     "type": "String/Text",
+     "description": "Application GPO Blacklist. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Application GPO Whitelist",
+     "parameter": "ApplicationGPOWhitelist",
+     "type": "String/Text",
+     "description": "Application GPO Whitelist. List, separate entries with a comma. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Use WhiteList instead of BlackList",
+     "parameter": "UseWhiteListInsteadOfBlackList",
+     "type": "Dropdown",
+     "description": "Use WhiteList instead of BlackList. Registry: WAU_UseWhiteList, Enable = 1, Disable = 0.",
+     "options": [
+      "Enable",
+      "Disable",
+      "Not Configured"
+     ]
+    },
+    {
+     "name": "Get Black White List from external Path URL UNC Local",
+     "parameter": "GetBlackWhiteListFromExternalPathURLUNCLocal",
+     "type": "String/Text",
+     "description": "Get Black/White List from external Path (URL/UNC/Local). Text. Registry: WAU_ListPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Get Mods from external Path URL UNC Local AzureBlob",
+     "parameter": "GetModsFromExternalPathURLUNCLocalAzureBlob",
+     "type": "String/Text",
+     "description": "Get Mods from external Path (URL/UNC/Local/AzureBlob). Text. Registry: WAU_ModsPath. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Set Azure Blob URL with SAS Token",
+     "parameter": "SetAzureBlobURLWithSASToken",
+     "type": "String/Text",
+     "description": "Set Azure Blob URL with SAS Token. Text. Registry: WAU_AzureBlobSASURL. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Number of allowed log files",
+     "parameter": "LogNumberOfAllowedLogFiles",
+     "type": "String/Text",
+     "description": "Log: Number of allowed log files. Text. Registry: WAU_MaxLogFiles. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Log Size of the log file in bytes before rotating",
+     "parameter": "LogSizeOfTheLogFileInBytesBeforeRotating",
+     "type": "String/Text",
+     "description": "Log: Size of the log file in bytes before rotating. Text. Registry: WAU_MaxLogSize. Write Not Configured to remove it.",
+     "options": []
+    },
+    {
+     "name": "Use custom Winget Source repository",
+     "parameter": "UseCustomWingetSourceRepository",
+     "type": "String/Text",
+     "description": "Use custom Winget Source repository. Text. Registry: WAU_WingetSourceCustom. Write Not Configured to remove it.",
+     "options": []
+    }
+   ]
+  }
+ ]
+}

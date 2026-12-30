@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26.12.2",
+  "version": "26.12.3",
   "categoryPrefix": "Windows Policies - ",
   "language": "PowerShell",
   "operatingSystem": "Windows",
@@ -35,7 +35,7 @@
       "category": "Windows Policies - Chromium Browsers",
       "manifest": "manifests/chromium-browsers.json",
       "scripts": 40,
-      "fields": 537
+      "fields": 521
     },
     {
       "category": "Windows Policies - Citrix",
@@ -46,8 +46,8 @@
     {
       "category": "Windows Policies - Computer",
       "manifest": "manifests/computer.json",
-      "scripts": 283,
-      "fields": 2636
+      "scripts": 284,
+      "fields": 2647
     },
     {
       "category": "Windows Policies - Devolutions",
@@ -59,7 +59,7 @@
       "category": "Windows Policies - Edge",
       "manifest": "manifests/edge.json",
       "scripts": 39,
-      "fields": 450
+      "fields": 428
     },
     {
       "category": "Windows Policies - Firefox",
@@ -188,6 +188,12 @@
       "fields": 451
     },
     {
+      "category": "Windows Policies - Viscosity",
+      "manifest": "manifests/viscosity.json",
+      "scripts": 2,
+      "fields": 21
+    },
+    {
       "category": "Windows Policies - Visual Studio",
       "manifest": "manifests/visual-studio.json",
       "scripts": 6,
@@ -206,6 +212,12 @@
       "fields": 27
     },
     {
+      "category": "Windows Policies - Winget-AutoUpdate",
+      "manifest": "manifests/winget-autoupdate.json",
+      "scripts": 2,
+      "fields": 19
+    },
+    {
       "category": "Windows Policies - WSL",
       "manifest": "manifests/wsl.json",
       "scripts": 1,
@@ -218,6 +230,6 @@
       "fields": 645
     }
   ],
-  "scripts": 986,
-  "fields": 11043
+  "scripts": 991,
+  "fields": 11056
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.2",
+ "version": "26.12.3",
  "category": "Windows Policies - Edge",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -13,18 +13,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Copilot and AI. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "6aef4348c52a57fc085c32ea450bf62bf6098e4dbac8058308ca98fd98192e83",
+   "sha256": "097457bd5a1091cc6919ccc619e8321e50ba7a07394a7a8af029d9d5fdf4d971",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Commercial Copilot Context Menu Enabled",
      "parameter": "CommercialCopilotContextMenuEnabled",
@@ -190,18 +180,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Downloads PDF and Printing. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "0cb82d43c3bcf140523f59b0a1daa963c5fdcd7ecd2708f96d1242a29d80981d",
+   "sha256": "2872676248a89a716c6896a4e46fce7a604f6a87b8f2fae92c2a751507318da5",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Exempt File Type Download Warnings",
      "parameter": "ExemptFileTypeDownloadWarnings",
@@ -350,18 +330,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Enhanced Security and Scareware Blocker. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "54a7859d3fe27e978771fc0cfdd44e277b8eb914b001b0dc2666c2df34006e67",
+   "sha256": "927f851dcfe7b8463e212354d46ecb10ee8cca79bbe6643392e92a715cb87a60",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Ads Transparency Enabled",
      "parameter": "AdsTransparencyEnabled",
@@ -488,18 +458,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Extensions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "ea2d69df8bef964043d6fa5a79d925571bbe4ba35dd43f8850df564c0198d25e",
+   "sha256": "d200c492427a37ab74349944200ee4f2dc6fce4f05c7525878c6ceefcb06b153",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Control Default State Of Allow Extension From Other Stores Setting Enabled",
      "parameter": "ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled",
@@ -578,18 +538,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: IE Mode Behavior. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "9089fb27a3de0ee6cde87c89f860a1ecc1e83ae1014e649b71b24015837ecb2c",
+   "sha256": "9602c5e8e996b80da1d4869c5be385ec47ec15ebd5d6b4bd4e3d1c20f4811ab0",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Internet Explorer Integration Always Use OS Capture",
      "parameter": "InternetExplorerIntegrationAlwaysUseOSCapture",
@@ -747,18 +697,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: IE Mode Sites and Local Files. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "0f4505a1f903fdb158fd023a98e76870bca4760a94d25d58fbb7ce1644493e6b",
+   "sha256": "2775b301b72385da9024bc56eb26aaed31012806d784b56de155d2c51705bd91",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Delay Navigations For Initial Site List Download",
      "parameter": "DelayNavigationsForInitialSiteListDownload",
@@ -945,18 +885,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Import. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "43b9d279568a362885da48f59c97425eebd538229aca8f5bc744c65328e3b9e2",
+   "sha256": "3bb79c9232e1397a29076a489246704cbdcb6de9f375c7fecf8eef8bf7a15532",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Delete Data On Migration",
      "parameter": "DeleteDataOnMigration",
@@ -1075,18 +1005,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Languages and Reading. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "dee9f644e5b3010ef072860ec44852add80b46d72f38ce4a3d7b0349c3909526",
+   "sha256": "4284dba5f57f8024b5362fcd6613f6c019f25cbb8570747fd695cd40f4f27986",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Allow Surf Game",
      "parameter": "AllowSurfGame",
@@ -1287,18 +1207,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Network Certificates and Permissions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "efdaa34db3e8759db17a14b10eb4fe23ad41223c9a0f4f1889e75bba24564ebe",
+   "sha256": "9de58b77610b126e8592c6f32d92d0f118a0c379384d90fc8dca212164e15039",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Default Automatic Downloads Setting",
      "parameter": "DefaultAutomaticDownloadsSetting",
@@ -1391,18 +1301,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: New Tab Page. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "8d3ae27ba973bbb5cd3c64cecaf61dcedf47a8f73e94e8bf7b8d99630aa25aa5",
+   "sha256": "16a48dab3921b9af66c1bd7ca25ebf580bf735a7261ed40451bf3eb93d8f9c0f",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "AIGen Themes Enabled",
      "parameter": "AIGenThemesEnabled",
@@ -1536,18 +1436,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: News and Promotions. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "14cade4a1d2f621766abdb032c570080175747d243697c8b7d14f267030531c0",
+   "sha256": "af7eeed81eb55ed93c7daeaf24b3bf30900d7fcf4f2c5414b485f1be8bf17bfa",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Bing Ads Suppression",
      "parameter": "BingAdsSuppression",
@@ -1689,18 +1579,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Passwords and Autofill. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "81d51bc3f3037c3cde3693904b86fd4fa773f2d20ae13c5be477769a9ee4d54f",
+   "sha256": "190a631dbd38f6794acab4b76f6b9c652461445aff58d99f449efe0f143f63a6",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Autofill Memberships Enabled",
      "parameter": "AutofillMembershipsEnabled",
@@ -1821,18 +1701,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Performance and Sleeping Tabs. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "a0c8f4845ec5872332ac68cfd3e05364fb35d8c2325e63fca26387863fddaf51",
+   "sha256": "a1ebaaa3072b9b2a063a0b9e69fb0a2c42f96623d71db5483d8b3251bbeea583",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Auto Discard Sleeping Tabs Enabled",
      "parameter": "AutoDiscardSleepingTabsEnabled",
@@ -1921,18 +1791,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Privacy and Browsing Data. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "517ff3934ec7683a38d0e6f15cfa90674df365e07c9fe4500102bc7d909a1e48",
+   "sha256": "b52118134780bb6789adda002451794d9e393b6ccb626d74064d304e7e7587c3",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Allow Tracking For Urls",
      "parameter": "AllowTrackingForUrls",
@@ -2105,18 +1965,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Profiles. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "9535a5ae9a24f8f8173eb78b511f2ca6801b4d55dcc7019d731d90fba3eed700",
+   "sha256": "6340836f3d38e85879d03e36cf7953cd27ba524d98547e1ad6837016845df74f",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Automatic Profile Switching Site List",
      "parameter": "AutomaticProfileSwitchingSiteList",
@@ -2293,18 +2143,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Search and Address Bar. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "e1b57b9bb8c0bd65461e6b64f423376b473e44f97f74dabecc9d81d0567b36eb",
+   "sha256": "ee7b4679a69168c0d9edd911c00ea11a153d84e0966493ced332ddd17f0958ec",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Additional Search Box Enabled",
      "parameter": "AdditionalSearchBoxEnabled",
@@ -2588,18 +2428,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Sidebar and Workspaces. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "be287156c5404f56719e4e54f23ea76c46cb723cd028fa94c9fd06e555b24830",
+   "sha256": "b5bb540329378d939da5b0fec1f85d12bb713c96d27fa72120e0a06794b501d3",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Edge E Drop Enabled",
      "parameter": "EdgeEDropEnabled",
@@ -2747,18 +2577,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Sign-in. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "69e2b2c926fb50019c7616488c482fb97edc901ffcf9fe3d97ae23924714d84b",
+   "sha256": "98db45f7f88e79bd16b3189faef4c841acdb032eb23e3aa9795cc722dac02793",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "AAD Web Site SSO Using This Profile Enabled",
      "parameter": "AADWebSiteSSOUsingThisProfileEnabled",
@@ -2940,18 +2760,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: SmartScreen and Typo Protection. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "1d2eb0c96ee8b61982806a17e5aedb088c30adf4d82f67b69dbfa15c76dede37",
+   "sha256": "12fd902ee9d1c0f5923f1912787b04974f75b0a45e71abecc145cd7876dc2373",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Exempt SmartScreen Download Warnings",
      "parameter": "ExemptSmartScreenDownloadWarnings",
@@ -3069,18 +2879,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Startup Home Page and Favorites. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "3ac56c533108956a1295be00c9658334a6e8884df2e5a2e7ec2cb72bc52e2164",
+   "sha256": "dc71108f1a807d236e545d2c6453434143a5252c3d36c82bdf279f59f526b05d",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Ask Before Close Enabled",
      "parameter": "AskBeforeCloseEnabled",
@@ -3210,18 +3010,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Sync Profile Data and Kiosk. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "006ae098fe84341da8da198335114cd71391f7842e5d9cbbd667040f8ca97df9",
+   "sha256": "2fd084ab6a8d6b828fa57967c0874e3f7f96ea89e51c61490d311b2e1a1c6408",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Force Sync",
      "parameter": "ForceSync",
@@ -3317,18 +3107,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Toolbar and Layout. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "07e793cf28572609640f8d4958160a01fe7d83165c67e2ed6d7032a86ffb3f3d",
+   "sha256": "6372cd2e8e88f94419e0af5c93cecc872eeb85f3ec4bc8e8ca68bb0e7720edbc",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Configure Keyboard Shortcuts",
      "parameter": "ConfigureKeyboardShortcuts",

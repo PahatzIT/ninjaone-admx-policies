@@ -1,6 +1,6 @@
 # Instructions for AI assistants
 
-This repository contains 986 PowerShell scripts for the NinjaOne automation library. The usual task is to import a selection of them into the NinjaOne tenant of the user.
+This repository contains 991 PowerShell scripts for the NinjaOne automation library. The usual task is to import a selection of them into the NinjaOne tenant of the user.
 
 ## Rules
 

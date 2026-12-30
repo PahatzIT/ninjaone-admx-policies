@@ -21,11 +21,6 @@
     changed. Before a change the existing policies are exported to
     C:\Windows\Logs\NinjaOne-ADMX-Policies.
 
-.PARAMETER PolicyMode
-    Mandatory:   users cannot change the setting (default).
-    Recommended: users can change the setting. Policies that are only
-                 offered in one mode always use that mode.
-
 .PARAMETER AllowBackForwardCacheForCacheControlNoStorePageEnabled
     See the field description in NinjaOne.
 
@@ -79,12 +74,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed the field PolicyMode, the Recommended scripts cover this.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -94,7 +90,6 @@
 
 [CmdletBinding()]
 param (
-    [string]$PolicyMode,
     [string]$AllowBackForwardCacheForCacheControlNoStorePageEnabled,
     [string]$BackgroundTabFreezingEnabled,
     [string]$BatterySaverModeAvailability,
@@ -303,11 +298,6 @@ $Tokens = @{
 $Problems = New-Object System.Collections.Generic.List[string]
 $Plan = New-Object System.Collections.Generic.List[object]
 
-$Mode = Get-FieldValue -Name 'PolicyMode' -BoundParameters $PSBoundParameters
-if ($Mode -notin '', 'Mandatory', 'Recommended') {
-    $Problems.Add("PolicyMode: '$Mode' is not valid. Allowed: Mandatory, Recommended.")
-}
-
 $Definition = ''
 foreach ($Entry in ($PolicyCatalogText -split '\s+' | Where-Object { $_ })) {
     if ($Entry.EndsWith(':')) { $Definition = $Entry.TrimEnd(':'); continue }
@@ -327,7 +317,7 @@ foreach ($Entry in ($PolicyCatalogText -split '\s+' | Where-Object { $_ })) {
         Remove     = $Text -eq $NotConfigured
         Value      = $null
     }
-    if ($Definition -cmatch 'o' -or ($Mode -eq 'Recommended' -and $Definition -cmatch 'r')) { $Policy.Mode = 'Recommended' }
+    if ($Definition -cmatch 'o') { $Policy.Mode = 'Recommended' }
     if (-not $Policy.Remove) { $Policy.Value = ConvertTo-PolicyValue -Policy $Policy -Text $Text }
     if ($Policy.IsFolder -and -not $Policy.Remove) { $Policy.Folder = $Text.TrimEnd('\') }
     $Plan.Add($Policy)

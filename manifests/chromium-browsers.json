@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.2",
+ "version": "26.12.3",
  "category": "Windows Policies - Chromium Browsers",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -13,18 +13,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Address Bar and Enterprise Search. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "95e77c3efa4f13b0f2e23568db94f60fa068f65b15d836e3817132152e10dd03",
+   "sha256": "910de196d7b7ce37eb81590293b7e43932d571423ed2f74a82a5c1738a2dae18",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Enterprise Search Aggregator Settings",
      "parameter": "EnterpriseSearchAggregatorSettings",
@@ -988,18 +978,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Default Search Provider. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "d5ab1d4517422790eb999864dc8435988b59034e1b757eeea2a94f4067e742d9",
+   "sha256": "4d426bc4cf2134218daf4093fcd79f13bdaa4b1a10bc9d1c6e0297dff3c51114",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Default Search Provider Alternate URLs",
      "parameter": "DefaultSearchProviderAlternateURLs",
@@ -1107,18 +1087,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Downloads and PDF. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "200a0de3b986d411480e85a2a6db8676876230bbe0ab299ca22ffe98c7fc1713",
+   "sha256": "d8ee24ed0bbb42ba6edaba17d9ae157d393c168bcd7a789b9436dbc441da8a76",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Allow File Selection Dialogs",
      "parameter": "AllowFileSelectionDialogs",
@@ -1245,18 +1215,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Enterprise Branding and Bookmarks. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "7955a229b6c29f727b6df8a632d7a005ef4a4661a89c66f8457cd6dffd3343ee",
+   "sha256": "0155ad5c1bd5a2fd466492841275bb99981b457dabb6cb9818a646f68ed5df1a",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Bookmark Bar Enabled",
      "parameter": "BookmarkBarEnabled",
@@ -1920,18 +1880,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Import. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "e029cec8f96325830d789f8f3a35c33674daa8a04787b831f51142e98f6dc6ad",
+   "sha256": "70098ee824ce4cc4a1d1253ba312ec32df6408f3d2874341e8f035a0cd27948c",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Import Autofill Form Data",
      "parameter": "ImportAutofillFormData",
@@ -2095,18 +2045,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Languages and Reading. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "731ae0c6e1b263a9b3aee979ab9ef6aaa7faf0430fdfe22a8a5997f5807c2381",
+   "sha256": "5a4a88b3221a0b7d29c0e30acdc332967d882c6feaafa393f1ccb64c7a051932",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Accessibility Image Labels Enabled",
      "parameter": "AccessibilityImageLabelsEnabled",
@@ -2548,18 +2488,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Passwords and Autofill. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "2f29e0f8e2a5794173a8c64360b027befc0c1ada3f94032c0aebf751a4e68fac",
+   "sha256": "ccccda989ea435713ef5d16306b816e267ea19fdc6207a9abd061da2df55b8c2",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Autofill Settings",
      "parameter": "AutofillSettings",
@@ -2685,18 +2615,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Performance and Memory. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "2fb3e6a1c158c671f6299510d5266a36ae574ea05cde90e3969bb3b0edf19548",
+   "sha256": "7871943598357ea9b08fb2f808d233408e97f86feccf7e17681dd573ae7c233f",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Allow Back Forward Cache For Cache Control No Store Page Enabled",
      "parameter": "AllowBackForwardCacheForCacheControlNoStorePageEnabled",
@@ -2874,18 +2794,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Printing. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "62dff603dfba50de1396ab90dfd1d43e9bcc90c12691ae0ee152a0a25e6a45ae",
+   "sha256": "16e95dfc0b128cfa65784ec80dd746a6d8426cb478725a6dbe02c53b16caf533",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Default Printer Selection",
      "parameter": "DefaultPrinterSelection",
@@ -3066,18 +2976,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Privacy and Telemetry. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "4702a2192cb74b531ad4f05f1c3d5dc038700c117e82bf12e2d2b90a3a608fc5",
+   "sha256": "d52900625c89c27aea87695d5bb6250ba92f6ef4a0c05b0dfa4ebdda86e871a5",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Allow Dinosaur Easter Egg",
      "parameter": "AllowDinosaurEasterEgg",
@@ -3259,18 +3159,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Profiles and Sign-in. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "2c92dbf619114dd449769a92d5d5de229f3853e6689ca02b7df8a35172013357",
+   "sha256": "7a0b0e8c51e04c539944c51c38b646ccba06645759ca89a7b4c82c5ef9ba0ed7",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Bound Session Credentials Enabled",
      "parameter": "BoundSessionCredentialsEnabled",
@@ -3572,18 +3462,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Safe Browsing and Site Safety. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "c05d2fea2963572766c8d516d35d9f8e01bc2005c3a6def24c988b470594cc74",
+   "sha256": "f8b68d14cd6447c45c4ad44f2c06ed86dcaaf12a737cb054c5c21d8105ceba88",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Abusive Experience Intervention Enforce",
      "parameter": "AbusiveExperienceInterventionEnforce",
@@ -3746,18 +3626,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Security Hardening. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "a4b83370562c7aea4b8a8e4afae897b92483fa587d84d2b8b19e1895b89fd7ff",
+   "sha256": "fdc002a13920b427cd5239bb0f5113bd3fa2322f514d123ff165a25bfcc6f3c6",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Application Bound Encryption Enabled",
      "parameter": "ApplicationBoundEncryptionEnabled",
@@ -4030,18 +3900,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Startup and Home Page. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "02b189d24321ca7d5e889f6f9e5cc84275012a9bf6cd90bf3d72df861c038cd7",
+   "sha256": "bee1405210e2cac046eda7024f9bf17dfeda97f93bc46610d87776c971443f12",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Background Mode Enabled",
      "parameter": "BackgroundModeEnabled",
@@ -4263,18 +4123,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Web Apps and Protocols. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "27516d79238684b51882f8e42752a2c1c4266fc867935a1deaed2628b3c55039",
+   "sha256": "f3529bdfe3df370c59629b4cb26af2dc9d79bb9850fb702ab23f7815d9f0f82d",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Auto Launch Protocols From Origins",
      "parameter": "AutoLaunchProtocolsFromOrigins",
@@ -4504,18 +4354,8 @@
    "scope": "Computer",
    "app": "Chromium Browsers",
    "description": "Sets policies for all Chromium browsers (Edge, Chrome, Chromium, Brave, Vivaldi, Helium, Yandex): Web Requests and HTTPS. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "e7266177d6f509718eab9830137db5a9106e914acea3d37c6cdfbe82f03b1bfb",
+   "sha256": "5e07aff1cfd976a3b8d216c76af6b7222f9d16a8efb171c17b86680ec5d56f0a",
    "variables": [
-    {
-     "name": "Policy Mode",
-     "parameter": "PolicyMode",
-     "type": "Dropdown",
-     "description": "Mandatory: users cannot change the settings. Recommended: users can change them, where the browser offers this. Empty = Mandatory.",
-     "options": [
-      "Mandatory",
-      "Recommended"
-     ]
-    },
     {
      "name": "Access Control Allow Methods In CORS Preflight Spec Conformant",
      "parameter": "AccessControlAllowMethodsInCORSPreflightSpecConformant",
