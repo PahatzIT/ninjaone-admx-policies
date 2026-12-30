@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.5 - 2026-12-30
+
+- Removed scripts of features that no longer exist in Windows 11 (24H2 and later): Windows To Go (Portable Operating System), Microsoft Defender Application Guard, Office Application Guard, Chat icon, News and interests
+- Removed 32 single settings from 20 scripts: Cortana, People Bar, Meet Now, Flash, Internet Explorer Maintenance, Windows Journal and others
+- Now 981 scripts with 10,960 fields in 37 categories
+
 ## 26.12.4 - 2026-12-30
 
 - Removed: HomeGroup (feature no longer exists) and Windows Media Player Legacy (4 scripts)

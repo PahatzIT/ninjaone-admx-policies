@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - Edge",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -2305,59 +2305,8 @@
    "scope": "Computer",
    "app": "Edge",
    "description": "Sets Microsoft Edge policies: Security Hardening and Connectors. Only settings that the Chromium Browsers scripts do not cover. Every field is named like the official policy. Empty = no change. Not Configured removes the policy. Lists are separated by commas and replace the existing list. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl}. Existing policies are backed up to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "e2bd307a4954419efdf47790fe7f90d1581283c5bee5a506cf419f0ef74fddd6",
+   "sha256": "846108eac3180edd31595e0e5d87bb3b2ac552d622e26fee0951d83fca5bbfee",
    "variables": [
-    {
-     "name": "Application Guard Container Proxy",
-     "parameter": "ApplicationGuardContainerProxy",
-     "type": "String/Text",
-     "description": "Application Guard Container Proxy. JSON text. Write Not Configured to remove it.",
-     "options": []
-    },
-    {
-     "name": "Application Guard Favorites Sync Enabled",
-     "parameter": "ApplicationGuardFavoritesSyncEnabled",
-     "type": "Dropdown",
-     "description": "Application Guard Favorites Sync Enabled.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Application Guard Passive Mode Enabled",
-     "parameter": "ApplicationGuardPassiveModeEnabled",
-     "type": "Dropdown",
-     "description": "Ignore Application Guard site list configuration and browse Microsoft Edge normally.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Application Guard Traffic Identification Enabled",
-     "parameter": "ApplicationGuardTrafficIdentificationEnabled",
-     "type": "Dropdown",
-     "description": "Application Guard Traffic Identification.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Application Guard Upload Blocking Enabled",
-     "parameter": "ApplicationGuardUploadBlockingEnabled",
-     "type": "Dropdown",
-     "description": "Prevents files from being uploaded while in Application Guard.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
     {
      "name": "Browser Code Integrity Setting",
      "parameter": "BrowserCodeIntegritySetting",

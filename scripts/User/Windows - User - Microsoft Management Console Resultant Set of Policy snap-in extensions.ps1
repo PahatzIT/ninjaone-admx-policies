@@ -34,9 +34,6 @@
 .PARAMETER FolderRedirection
     See the field description in NinjaOne.
 
-.PARAMETER InternetExplorerMaintenance
-    See the field description in NinjaOne.
-
 .PARAMETER ScriptsStartupShutdown
     See the field description in NinjaOne.
 
@@ -54,12 +51,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -72,7 +70,6 @@ param (
     [string]$AdministrativeTemplatesComputers,
     [string]$AdministrativeTemplatesUsers,
     [string]$FolderRedirection,
-    [string]$InternetExplorerMaintenance,
     [string]$ScriptsStartupShutdown,
     [string]$ScriptsLogonLogoff,
     [string]$SecuritySettings,
@@ -104,9 +101,6 @@ AdministrativeTemplatesUsers = Switch
 FolderRedirection = Switch
   Enable | Software\Policies\Microsoft\MMC\{c40d66a0-e90c-46c6-aa3b-473e38c72bf2} | Restrict_Run | d:0
   Disable | Software\Policies\Microsoft\MMC\{c40d66a0-e90c-46c6-aa3b-473e38c72bf2} | Restrict_Run | d:1
-InternetExplorerMaintenance = Switch
-  Enable | Software\Policies\Microsoft\MMC\{d524927d-6c08-46bf-86af-391534d779d3} | Restrict_Run | d:0
-  Disable | Software\Policies\Microsoft\MMC\{d524927d-6c08-46bf-86af-391534d779d3} | Restrict_Run | d:1
 ScriptsStartupShutdown = Switch
   Enable | Software\Policies\Microsoft\MMC\{40B66660-4972-11d1-A7CA-0000F87571E3} | Restrict_Run | d:0
   Disable | Software\Policies\Microsoft\MMC\{40B66660-4972-11d1-A7CA-0000F87571E3} | Restrict_Run | d:1

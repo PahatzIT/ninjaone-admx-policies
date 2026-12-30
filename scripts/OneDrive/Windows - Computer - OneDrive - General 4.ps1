@@ -27,9 +27,6 @@
 .PARAMETER PreventOneDriveFromGeneratingNetworkTrafficUntilTheUserSignsInTo
     See the field description in NinjaOne.
 
-.PARAMETER PreventTheUsageOfOneDriveForFileStorageOnWindows81
-    See the field description in NinjaOne.
-
 .PARAMETER PreventOneDriveFilesFromSyncingOverMeteredConnections
     See the field description in NinjaOne.
 
@@ -38,12 +35,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -55,7 +53,6 @@
 param (
     [string]$PreventTheUsageOfOneDriveForFileStorage,
     [string]$PreventOneDriveFromGeneratingNetworkTrafficUntilTheUserSignsInTo,
-    [string]$PreventTheUsageOfOneDriveForFileStorageOnWindows81,
     [string]$PreventOneDriveFilesFromSyncingOverMeteredConnections,
     [string]$SaveDocumentsToOneDriveByDefault
 )
@@ -81,9 +78,6 @@ PreventTheUsageOfOneDriveForFileStorage = Switch
 PreventOneDriveFromGeneratingNetworkTrafficUntilTheUserSignsInTo = Switch
   Enable | SOFTWARE\Microsoft\OneDrive | PreventNetworkTrafficPreUserSignIn | d:1
   Disable | SOFTWARE\Microsoft\OneDrive | PreventNetworkTrafficPreUserSignIn | d:0
-PreventTheUsageOfOneDriveForFileStorageOnWindows81 = Switch
-  Enable | Software\Policies\Microsoft\Windows\OneDrive | DisableFileSync | d:1
-  Disable | Software\Policies\Microsoft\Windows\OneDrive | DisableFileSync | d:0
 PreventOneDriveFilesFromSyncingOverMeteredConnections = Choice
   Value | Software\Policies\Microsoft\Windows\OneDrive | DisableMeteredNetworkFileSync | DWord
 SaveDocumentsToOneDriveByDefault = Switch

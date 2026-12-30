@@ -54,9 +54,6 @@
 .PARAMETER PDFMakerTextPathTagFix
     See the field description in NinjaOne.
 
-.PARAMETER FlashEditingTools
-    See the field description in NinjaOne.
-
 .PARAMETER ProtectedViewExitShortcutKey
     See the field description in NinjaOne.
 
@@ -77,12 +74,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -103,7 +101,6 @@ param (
     [string]$PDFMakerGroupedImageTagFix,
     [string]$PDFMakerTableHeaderTagFix,
     [string]$PDFMakerTextPathTagFix,
-    [string]$FlashEditingTools,
     [string]$ProtectedViewExitShortcutKey,
     [string]$AcceptEULAForUpdater,
     [string]$DisableRepairForAllUsers,
@@ -160,9 +157,6 @@ PDFMakerTableHeaderTagFix = Switch
 PDFMakerTextPathTagFix = Switch
   Enable | SOFTWARE\Adobe\Adobe Acrobat\DC\FeatureState | EnablePDFMakerSplitTextPathElemsFeature | d:1
   Disable | SOFTWARE\Adobe\Adobe Acrobat\DC\FeatureState | EnablePDFMakerSplitTextPathElemsFeature | d:0
-FlashEditingTools = Switch
-  Enable | SOFTWARE\Adobe\Adobe Acrobat\DC\FeatureState | EnableFlashEditing | d:1
-  Disable | SOFTWARE\Adobe\Adobe Acrobat\DC\FeatureState | EnableFlashEditing | d:0
 ProtectedViewExitShortcutKey = Switch
   Enable | SOFTWARE\Adobe\Adobe Acrobat\DC\Installer | bEnablePVSwitchoutShortcut | d:1
   Disable | SOFTWARE\Adobe\Adobe Acrobat\DC\Installer | bEnablePVSwitchoutShortcut | d:0

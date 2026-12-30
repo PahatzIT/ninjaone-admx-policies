@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - OneDrive",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -514,8 +514,8 @@
    "file": "scripts/OneDrive/Windows - Computer - OneDrive - General 4.ps1",
    "scope": "Computer",
    "app": "OneDrive",
-   "description": "Sets OneDrive policies for the computer. Topic: General 4. Settings: Prevent the usage of OneDrive for file storage, Prevent OneDrive from generating network traffic until the user signs in to OneDrive, Prevent the usage of OneDrive for file storage on Windows 8.1, Prevent OneDrive files from syncing over metered connections, Save documents to OneDrive by default. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "1efbcaec05a08f00a2e670e9b439f359044cb0995a0a32b05dc04e749a4ae95f",
+   "description": "Sets OneDrive policies for the computer. Topic: General 4. Settings: Prevent the usage of OneDrive for file storage, Prevent OneDrive from generating network traffic until the user signs in to OneDrive, Prevent OneDrive files from syncing over metered connections, Save documents to OneDrive by default. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "5303fb01decbd5944d44f7e8faa5510e3d9c3ae3a3271164b132cbeefe1e0858",
    "variables": [
     {
      "name": "Prevent the usage of OneDrive for file storage",
@@ -533,17 +533,6 @@
      "parameter": "PreventOneDriveFromGeneratingNetworkTrafficUntilTheUserSignsInTo",
      "type": "Dropdown",
      "description": "Prevent OneDrive from generating network traffic until the user signs in to OneDrive. Registry: PreventNetworkTrafficPreUserSignIn, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Prevent the usage of OneDrive for file storage on Windows 8 1",
-     "parameter": "PreventTheUsageOfOneDriveForFileStorageOnWindows81",
-     "type": "Dropdown",
-     "description": "Prevent the usage of OneDrive for file storage on Windows 8.1. Registry: DisableFileSync, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",

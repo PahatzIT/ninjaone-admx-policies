@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - WSL",
  "language": "PowerShell",
  "operatingSystem": "Windows",

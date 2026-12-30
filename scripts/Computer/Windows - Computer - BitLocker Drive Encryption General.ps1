@@ -24,9 +24,6 @@
 .PARAMETER ChooseDefaultFolderForRecoveryPassword
     See the field description in NinjaOne.
 
-.PARAMETER ChooseDriveEncryptionMethodAndCipherStrengthWindows8WindowsServer
-    See the field description in NinjaOne.
-
 .PARAMETER ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And
     See the field description in NinjaOne.
 
@@ -53,12 +50,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -69,7 +67,6 @@
 [CmdletBinding()]
 param (
     [string]$ChooseDefaultFolderForRecoveryPassword,
-    [string]$ChooseDriveEncryptionMethodAndCipherStrengthWindows8WindowsServer,
     [string]$ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And,
     [string]$ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And2,
     [string]$ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And3,
@@ -97,8 +94,6 @@ $LogFolder = Join-Path $env:SystemRoot 'Logs\NinjaOne-ADMX-Policies'
 $PolicyCatalogText = @'
 ChooseDefaultFolderForRecoveryPassword = Text
   Value | SOFTWARE\Policies\Microsoft\FVE | DefaultRecoveryFolderPath | ExpandString
-ChooseDriveEncryptionMethodAndCipherStrengthWindows8WindowsServer = Choice
-  Value | SOFTWARE\Policies\Microsoft\FVE | EncryptionMethodNoDiffuser | DWord
 ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And = Choice
   Value | SOFTWARE\Policies\Microsoft\FVE | EncryptionMethodWithXtsOs | DWord
 ChooseDriveEncryptionMethodAndCipherStrengthWindows10Version1511And2 = Choice

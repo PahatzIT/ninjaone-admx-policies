@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - Zoom",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -2660,7 +2660,7 @@
    "scope": "Computer",
    "app": "Zoom",
    "description": "Sets Zoom policies for the computer. Topic: Meetings 1. Settings: Turn off video camera when joining meeting, Auto connect audio with VoIP when joining meeting, Enable dual monitor if system supports, Client will enter full screen mode when viewing shared screen, Client will resize content to fit the window when viewing shared screen, Client will capture and send camera video in HD 720p format, All applications can be controlled during remote control. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "b23dab3d9ecd498020cf7c5e2fef1f6063664d0901c9b9ee489037a14783b101",
+   "sha256": "d0fe52901095819220611db7c3db5eb4f4dfbdcd74bffa8eb7e2a9ef3c5b5401",
    "variables": [
     {
      "name": "Turn off video camera when joining meeting",
@@ -2745,17 +2745,6 @@
      "type": "String/Text",
      "description": "Set path for local meeting recording files. Text. Registry: RecordingFilePath. Write Not Configured to remove it.",
      "options": []
-    },
-    {
-     "name": "Disable Aero mode when screen sharing on Windows 7 system",
-     "parameter": "DisableAeroModeWhenScreenSharingOnWindows7System",
-     "type": "Dropdown",
-     "description": "Disable Aero mode when screen sharing on Windows 7 system. Registry: DisableAeroModeDuringShareScreen, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
     },
     {
      "name": "Client will always show meeting controls",
@@ -4254,7 +4243,7 @@
    "scope": "Computer",
    "app": "Zoom",
    "description": "Sets Zoom policies for the computer. Topic: Meetings Recommended 1. Settings: Turn off video camera when joining meeting (Recommendation Setting), Auto connect audio with VoIP when joining meeting (Recommendation Setting), Enable dual monitor if system supports (Recommendation Setting), Client will enter full screen mode when viewing shared screen (Recommendation Setting), Client will resize content to fit the window when viewing shared screen (Recommendation Setting),. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "03d65df14d26146ef4c47db6ac913f62b6233e6ac12908c7eeefb36a4a2a5fd9",
+   "sha256": "1b3095414c906d9430a57a649cb5f59c9a1d47949329fcd8d32eb0aefcaa54d5",
    "variables": [
     {
      "name": "Turn off video camera when joining meeting Recommendation Setting",
@@ -4339,17 +4328,6 @@
      "type": "String/Text",
      "description": "Set path for local meeting recording files (Recommendation Setting). Text. Registry: RecordingFilePath. Write Not Configured to remove it.",
      "options": []
-    },
-    {
-     "name": "Disable Aero mode when screen sharing on Windows 7 system Recommendation",
-     "parameter": "DisableAeroModeWhenScreenSharingOnWindows7SystemRecommendation",
-     "type": "Dropdown",
-     "description": "Disable Aero mode when screen sharing on Windows 7 system (Recommendation Setting). Registry: DisableAeroModeDuringShareScreen, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
     },
     {
      "name": "Client will always show meeting controls Recommendation Setting",

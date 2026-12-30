@@ -36,12 +36,6 @@
 .PARAMETER TurnOffEventViewerEventsAspLinks
     See the field description in NinjaOne.
 
-.PARAMETER TurnOffHelpAndSupportCenterDidYouKnowContent
-    See the field description in NinjaOne.
-
-.PARAMETER TurnOffHelpAndSupportCenterMicrosoftKnowledgeBaseSearch
-    See the field description in NinjaOne.
-
 .PARAMETER TurnOffInternetConnectionWizardIfURLConnectionIsReferringTo
     See the field description in NinjaOne.
 
@@ -69,9 +63,6 @@
 .PARAMETER TurnOffThePublishToWebTaskForFilesAndFolders
     See the field description in NinjaOne.
 
-.PARAMETER TurnOffTheWindowsMessengerCustomerExperienceImprovementProgram
-    See the field description in NinjaOne.
-
 .PARAMETER TurnOffWindowsCustomerExperienceImprovementProgram
     See the field description in NinjaOne.
 
@@ -80,12 +71,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -100,8 +92,6 @@ param (
     [string]$TurnOffPrintingOverHTTP,
     [string]$TurnOffDownloadingOfPrintDriversOverHTTP,
     [string]$TurnOffEventViewerEventsAspLinks,
-    [string]$TurnOffHelpAndSupportCenterDidYouKnowContent,
-    [string]$TurnOffHelpAndSupportCenterMicrosoftKnowledgeBaseSearch,
     [string]$TurnOffInternetConnectionWizardIfURLConnectionIsReferringTo,
     [string]$TurnOffRegistrationIfURLConnectionIsReferringToMicrosoftCom,
     [string]$TurnOffWindowsErrorReporting,
@@ -111,7 +101,6 @@ param (
     [string]$TurnOffInternetDownloadForWebPublishingAndOnlineOrderingWizards,
     [string]$TurnOffTheOrderPrintsPictureTask,
     [string]$TurnOffThePublishToWebTaskForFilesAndFolders,
-    [string]$TurnOffTheWindowsMessengerCustomerExperienceImprovementProgram,
     [string]$TurnOffWindowsCustomerExperienceImprovementProgram,
     [string]$TurnOffWindowsNetworkConnectivityStatusIndicatorActiveTests
 )
@@ -201,12 +190,6 @@ TurnOffDownloadingOfPrintDriversOverHTTP = Switch
 TurnOffEventViewerEventsAspLinks = Switch
   Enable | Software\Policies\Microsoft\EventViewer | MicrosoftEventVwrDisableLinks | d:1
   Disable | Software\Policies\Microsoft\EventViewer | MicrosoftEventVwrDisableLinks | d:0
-TurnOffHelpAndSupportCenterDidYouKnowContent = Switch
-  Enable | Software\Policies\Microsoft\PCHealth\HelpSvc | Headlines | d:0
-  Disable | Software\Policies\Microsoft\PCHealth\HelpSvc | Headlines | d:1
-TurnOffHelpAndSupportCenterMicrosoftKnowledgeBaseSearch = Switch
-  Enable | Software\Policies\Microsoft\PCHealth\HelpSvc | MicrosoftKBSearch | d:0
-  Disable | Software\Policies\Microsoft\PCHealth\HelpSvc | MicrosoftKBSearch | d:1
 TurnOffInternetConnectionWizardIfURLConnectionIsReferringTo = Switch
   Enable | Software\Policies\Microsoft\Windows\Internet Connection Wizard | ExitOnMSICW | d:1
   Disable | Software\Policies\Microsoft\Windows\Internet Connection Wizard | ExitOnMSICW | d:0
@@ -236,9 +219,6 @@ TurnOffTheOrderPrintsPictureTask = Switch
 TurnOffThePublishToWebTaskForFilesAndFolders = Switch
   Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | NoPublishingWizard | d:1
   Disable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | NoPublishingWizard | d:0
-TurnOffTheWindowsMessengerCustomerExperienceImprovementProgram = Switch
-  Enable | Software\Policies\Microsoft\Messenger\Client | CEIP | d:2
-  Disable | Software\Policies\Microsoft\Messenger\Client | CEIP | d:1
 TurnOffWindowsCustomerExperienceImprovementProgram = Switch
   Enable | Software\Policies\Microsoft\SQMClient\Windows | CEIPEnable | d:0
   Disable | Software\Policies\Microsoft\SQMClient\Windows | CEIPEnable | d:1

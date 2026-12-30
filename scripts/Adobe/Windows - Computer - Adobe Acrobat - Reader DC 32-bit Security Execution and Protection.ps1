@@ -48,9 +48,6 @@
 .PARAMETER EnhancedSecurityStandalone
     See the field description in NinjaOne.
 
-.PARAMETER FlashContentInPDFs
-    See the field description in NinjaOne.
-
 .PARAMETER ProtectedModeSandbox
     See the field description in NinjaOne.
 
@@ -65,12 +62,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -89,7 +87,6 @@ param (
     [string]$CertificationStatusInProtectedView,
     [string]$EnhancedSecurityInBrowser,
     [string]$EnhancedSecurityStandalone,
-    [string]$FlashContentInPDFs,
     [string]$ProtectedModeSandbox,
     [string]$ProtectedModeWhitelistConfig,
     [string]$ProtectedViewMode,
@@ -138,9 +135,6 @@ EnhancedSecurityInBrowser = Switch
 EnhancedSecurityStandalone = Switch
   Enable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bEnhancedSecurityStandalone | d:1
   Disable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bEnhancedSecurityStandalone | d:0
-FlashContentInPDFs = Switch
-  Enable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bEnableFlash | d:1
-  Disable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bEnableFlash | d:0
 ProtectedModeSandbox = Switch
   Enable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bProtectedMode | d:1
   Disable | SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown | bProtectedMode | d:0

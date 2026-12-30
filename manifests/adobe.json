@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - Adobe",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -528,8 +528,8 @@
    "file": "scripts/Adobe/Windows - Computer - Adobe Acrobat - Acrobat and Reader DC Security Execution and Protection.ps1",
    "scope": "Computer",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for the computer. Topic: Acrobat and Reader DC Security Execution and Protection. Settings: 3D Content in PDFs, AppContainer Sandbox, Attachment Extension Blocklist in Dialogs, Block JavaScript Execution, Block non-PDF file attachments, Block PDF Link Actions, Certification Status in Protected View, Enhanced Security in Browser, Enhanced Security Standalone, Flash Content in PDFs, Protected Mode Sandbox, Protected View Mode, Unlisted Attachment Type Permissions. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "1eca3d55c5142075201980b28cce13a78be6bb1fcac32e24d1ad5e6f03c1d42d",
+   "description": "Sets Adobe Acrobat policies for the computer. Topic: Acrobat and Reader DC Security Execution and Protection. Settings: 3D Content in PDFs, AppContainer Sandbox, Attachment Extension Blocklist in Dialogs, Block JavaScript Execution, Block non-PDF file attachments, Block PDF Link Actions, Certification Status in Protected View, Enhanced Security in Browser, Enhanced Security Standalone, Protected Mode Sandbox, Protected View Mode, Unlisted Attachment Type Permissions. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7e90aa3cdd084658e5e193d30d9e0be73d6ca79f2b6a08c040e08c3934c8e88a",
    "variables": [
     {
      "name": "Set 3D Content in PDFs",
@@ -624,17 +624,6 @@
      "parameter": "EnhancedSecurityStandalone",
      "type": "Dropdown",
      "description": "Enhanced Security Standalone. Registry: bEnhancedSecurityStandalone, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Content in PDFs",
-     "parameter": "FlashContentInPDFs",
-     "type": "Dropdown",
-     "description": "Flash Content in PDFs. Registry: bEnableFlash, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -1834,8 +1823,8 @@
    "file": "scripts/Adobe/Windows - Computer - Adobe Acrobat - Non-Policy Settings Acrobat and Reader DC 64-bit.ps1",
    "scope": "Computer",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Acrobat and Reader DC 64-bit. Settings: Click-to-Edit Mode, Fill and Sign Color Picker, Legacy Protect Tool Menu, Paste in Place, Remove Form Editing Tools (2019), Block EMF to PDF Conversion, Block XPS to PDF Conversion, Disable Scanned PDF Text Recognition, PDFMaker Grouped Image Tag Fix, PDFMaker Table Header Tag Fix, PDFMaker Text Path Tag Fix, Flash Editing Tools, Protected View Exit Shortcut Key, Accept EULA for Updater,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "8fcf92f71b6277ff430f8d3c557870b913580ee0fdc8bbee5daf6eded5c3f9a7",
+   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Acrobat and Reader DC 64-bit. Settings: Click-to-Edit Mode, Fill and Sign Color Picker, Legacy Protect Tool Menu, Paste in Place, Remove Form Editing Tools (2019), Block EMF to PDF Conversion, Block XPS to PDF Conversion, Disable Scanned PDF Text Recognition, PDFMaker Grouped Image Tag Fix, PDFMaker Table Header Tag Fix, PDFMaker Text Path Tag Fix, Protected View Exit Shortcut Key, Accept EULA for Updater,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "1928a92fb5538fceb9b91c302a8e3a01224e225fda00dd6deeaec6db6ce35350",
    "variables": [
     {
      "name": "Click to Edit Mode",
@@ -1952,17 +1941,6 @@
      "parameter": "PDFMakerTextPathTagFix",
      "type": "Dropdown",
      "description": "PDFMaker Text Path Tag Fix. Registry: EnablePDFMakerSplitTextPathElemsFeature, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Editing Tools",
-     "parameter": "FlashEditingTools",
-     "type": "Dropdown",
-     "description": "Flash Editing Tools. Registry: EnableFlashEditing, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -2118,8 +2096,8 @@
    "file": "scripts/Adobe/Windows - Computer - Adobe Acrobat - Non-Policy Settings Acrobat DC 32-bit General.ps1",
    "scope": "Computer",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Acrobat DC 32-bit General. Settings: Click-to-Edit Mode, Fill and Sign Color Picker, Legacy Protect Tool Menu, Paste in Place, Remove Form Editing Tools (2019), Flash Editing Tools, Protected View Exit Shortcut Key. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "a9f34334f62da362cadcac60559ec37c83e6f0d0bc5b29f7a2222ed5ea047d14",
+   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Acrobat DC 32-bit General. Settings: Click-to-Edit Mode, Fill and Sign Color Picker, Legacy Protect Tool Menu, Paste in Place, Remove Form Editing Tools (2019), Protected View Exit Shortcut Key. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "fe3cbba6e7412fbb221195d281d002f818fcd0a015857198bd8213368c64c7a0",
    "variables": [
     {
      "name": "Click to Edit Mode",
@@ -2170,17 +2148,6 @@
      "parameter": "RemoveFormEditingTools2019",
      "type": "Dropdown",
      "description": "Remove Form Editing Tools (2019). Registry: ADC4275035, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Editing Tools",
-     "parameter": "FlashEditingTools",
-     "type": "Dropdown",
-     "description": "Flash Editing Tools. Registry: EnableFlashEditing, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -2305,8 +2272,8 @@
    "file": "scripts/Adobe/Windows - Computer - Adobe Acrobat - Non-Policy Settings Reader DC 32-bit.ps1",
    "scope": "Computer",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Reader DC 32-bit. Settings: Legacy Protect Tool Menu, Paste in Place, Disable Scanned PDF Text Recognition, Flash Editing Tools, Protected View Exit Shortcut Key, Accept EULA for Updater, Disable Repair for All Users, Disable Repair for Standard Users, Merge Title and Menu Bar. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "a233a7121337ce2b0a10c2e87462ea8382832aaa70404d9ba896f3f6306fca0a",
+   "description": "Sets Adobe Acrobat policies for the computer. Topic: Non-Policy Settings Reader DC 32-bit. Settings: Legacy Protect Tool Menu, Paste in Place, Disable Scanned PDF Text Recognition, Protected View Exit Shortcut Key, Accept EULA for Updater, Disable Repair for All Users, Disable Repair for Standard Users, Merge Title and Menu Bar. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "84755fef3b6ef8ab839fd2b101340cd5e6c0a82528fe37c0ad4d900d3dbb0133",
    "variables": [
     {
      "name": "Legacy Protect Tool Menu",
@@ -2335,17 +2302,6 @@
      "parameter": "DisableScannedPDFTextRecognition",
      "type": "Dropdown",
      "description": "Disable Scanned PDF Text Recognition. Registry: DisableScannedDocumentEditing, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Editing Tools",
-     "parameter": "FlashEditingTools",
-     "type": "Dropdown",
-     "description": "Flash Editing Tools. Registry: EnableFlashEditing, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -2815,8 +2771,8 @@
    "file": "scripts/Adobe/Windows - Computer - Adobe Acrobat - Reader DC 32-bit Security Execution and Protection.ps1",
    "scope": "Computer",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for the computer. Topic: Reader DC 32-bit Security Execution and Protection. Settings: 3D Content in PDFs, AppContainer Sandbox, Attachment Extension Blocklist in Dialogs, Block JavaScript Execution, Block non-PDF file attachments, Block PDF Link Actions, Certification Status in Protected View, Enhanced Security in Browser, Enhanced Security Standalone, Flash Content in PDFs, Protected Mode Sandbox, Protected Mode Whitelist Config, Protected View Mode, Unlisted Attachment Type. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "09e86bfde1d52886014ba72ab24c7c4b1fd8ddd0d4c1ba227ee5d0178de6403a",
+   "description": "Sets Adobe Acrobat policies for the computer. Topic: Reader DC 32-bit Security Execution and Protection. Settings: 3D Content in PDFs, AppContainer Sandbox, Attachment Extension Blocklist in Dialogs, Block JavaScript Execution, Block non-PDF file attachments, Block PDF Link Actions, Certification Status in Protected View, Enhanced Security in Browser, Enhanced Security Standalone, Protected Mode Sandbox, Protected Mode Whitelist Config, Protected View Mode, Unlisted Attachment Type. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "6760e73a52fd13f4c258413d902698a716014785ac5b9291c2d66679a1cc58d9",
    "variables": [
     {
      "name": "Set 3D Content in PDFs",
@@ -2911,17 +2867,6 @@
      "parameter": "EnhancedSecurityStandalone",
      "type": "Dropdown",
      "description": "Enhanced Security Standalone. Registry: bEnhancedSecurityStandalone, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Content in PDFs",
-     "parameter": "FlashContentInPDFs",
-     "type": "Dropdown",
-     "description": "Flash Content in PDFs. Registry: bEnableFlash, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -3900,8 +3845,8 @@
    "file": "scripts/Adobe/Windows - User - Adobe Acrobat - Acrobat DC Context Tools and Search 1.ps1",
    "scope": "User",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Acrobat DC Context Tools and Search 1. Settings: Base Folder Name (User), Column Select Halo (User), Disable Sign in Office (User), Enable Sign in Office (User), File Format Version (User), Filename as Title (User), Fixed Snapshot Resolution (User), Flash Player for 3D (User), Hand Tool Select (User), Max Recent Files (User), Modern Viewer (User), Multiple Comment Panels (User). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "9764346a5c9ae5addefbd766ee1c394217210af0afa95a8777e19848e6067beb",
+   "description": "Sets Adobe Acrobat policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Acrobat DC Context Tools and Search 1. Settings: Base Folder Name (User), Column Select Halo (User), Disable Sign in Office (User), Enable Sign in Office (User), File Format Version (User), Filename as Title (User), Fixed Snapshot Resolution (User), Hand Tool Select (User), Max Recent Files (User), Modern Viewer (User), Multiple Comment Panels (User). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "8523c462afc5311c386cceb40e53520894af9c8e025ad3ed9f76998aaa97c277",
    "variables": [
     {
      "name": "Base Folder Name User",
@@ -3966,17 +3911,6 @@
      "parameter": "FixedSnapshotResolutionUser",
      "type": "Dropdown",
      "description": "Fixed Snapshot Resolution (User). Registry: bUseFixedSnapshotResolution, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Player for 3D User",
-     "parameter": "FlashPlayerFor3DUser",
-     "type": "Dropdown",
-     "description": "Flash Player for 3D (User). Registry: ADC4318556, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",
@@ -6988,8 +6922,8 @@
    "file": "scripts/Adobe/Windows - User - Adobe Acrobat - Reader DC Context Tools and Search 1.ps1",
    "scope": "User",
    "app": "Adobe Acrobat",
-   "description": "Sets Adobe Acrobat policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Reader DC Context Tools and Search 1. Settings: Base Folder Name (User), Column Select Halo (User), File Format Version (User), Filename as Title (User), Fixed Snapshot Resolution (User), Flash Player for 3D (User), Hand Tool Select (User), Max Recent Files (User), Modern Viewer (User), Multiple Comment Panels (User), New Look Coachmark (User). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "dc0b453e7656fe5e1403833f96db8353dc1622f19035850818a43d7957c17299",
+   "description": "Sets Adobe Acrobat policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Reader DC Context Tools and Search 1. Settings: Base Folder Name (User), Column Select Halo (User), File Format Version (User), Filename as Title (User), Fixed Snapshot Resolution (User), Hand Tool Select (User), Max Recent Files (User), Modern Viewer (User), Multiple Comment Panels (User), New Look Coachmark (User). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e76451ae635d7bd1bbec949a6c15a392fcedd79d3f3c33b37e84d11823543029",
    "variables": [
     {
      "name": "Base Folder Name User",
@@ -7032,17 +6966,6 @@
      "parameter": "FixedSnapshotResolutionUser",
      "type": "Dropdown",
      "description": "Fixed Snapshot Resolution (User). Registry: bUseFixedSnapshotResolution, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Flash Player for 3D User",
-     "parameter": "FlashPlayerFor3DUser",
-     "type": "Dropdown",
-     "description": "Flash Player for 3D (User). Registry: ADC4318556, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",

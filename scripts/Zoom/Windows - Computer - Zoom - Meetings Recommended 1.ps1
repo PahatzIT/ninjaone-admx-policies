@@ -45,9 +45,6 @@
 .PARAMETER SetPathForLocalMeetingRecordingFilesRecommendationSetting
     See the field description in NinjaOne.
 
-.PARAMETER DisableAeroModeWhenScreenSharingOnWindows7SystemRecommendation
-    See the field description in NinjaOne.
-
 .PARAMETER ClientWillAlwaysShowMeetingControlsRecommendationSetting
     See the field description in NinjaOne.
 
@@ -80,12 +77,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -103,7 +101,6 @@ param (
     [string]$ClientWillCaptureAndSendCameraVideoInHD720pFormatRecommendation,
     [string]$AllApplicationsCanBeControlledDuringRemoteControlSession,
     [string]$SetPathForLocalMeetingRecordingFilesRecommendationSetting,
-    [string]$DisableAeroModeWhenScreenSharingOnWindows7SystemRecommendation,
     [string]$ClientWillAlwaysShowMeetingControlsRecommendationSetting,
     [string]$ClientWillAutomaticallyEnterFullScreenModeWhenJoiningAMeeting,
     [string]$ClientWillAutomaticallyStartMyNotesWhenJoiningAMeetingRecommendation,
@@ -154,9 +151,6 @@ AllApplicationsCanBeControlledDuringRemoteControlSession = Switch
   Disable | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | ControlAllAppsWhenRemoteControl | d:0
 SetPathForLocalMeetingRecordingFilesRecommendationSetting = Text
   Value | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | RecordingFilePath | String
-DisableAeroModeWhenScreenSharingOnWindows7SystemRecommendation = Switch
-  Enable | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | DisableAeroModeDuringShareScreen | d:1
-  Disable | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | DisableAeroModeDuringShareScreen | d:0
 ClientWillAlwaysShowMeetingControlsRecommendationSetting = Switch
   Enable | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | AlwaysShowMeetingControls | d:1
   Disable | Software\Policies\Zoom\Zoom Meetings\Recommended\Meetings | AlwaysShowMeetingControls | d:0

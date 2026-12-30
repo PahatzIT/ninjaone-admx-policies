@@ -45,9 +45,6 @@
 .PARAMETER SetPathForLocalMeetingRecordingFiles
     See the field description in NinjaOne.
 
-.PARAMETER DisableAeroModeWhenScreenSharingOnWindows7System
-    See the field description in NinjaOne.
-
 .PARAMETER ClientWillAlwaysShowMeetingControls
     See the field description in NinjaOne.
 
@@ -80,12 +77,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -103,7 +101,6 @@ param (
     [string]$ClientWillCaptureAndSendCameraVideoInHD720pFormat,
     [string]$AllApplicationsCanBeControlledDuringRemoteControlSession,
     [string]$SetPathForLocalMeetingRecordingFiles,
-    [string]$DisableAeroModeWhenScreenSharingOnWindows7System,
     [string]$ClientWillAlwaysShowMeetingControls,
     [string]$ClientWillAutomaticallyEnterFullScreenModeWhenJoiningAMeeting,
     [string]$ClientWillAutomaticallyStartMyNotesWhenJoiningAMeeting,
@@ -154,9 +151,6 @@ AllApplicationsCanBeControlledDuringRemoteControlSession = Switch
   Disable | Software\Policies\Zoom\Zoom Meetings\Meetings | ControlAllAppsWhenRemoteControl | d:0
 SetPathForLocalMeetingRecordingFiles = Text
   Value | Software\Policies\Zoom\Zoom Meetings\Meetings | RecordingFilePath | String
-DisableAeroModeWhenScreenSharingOnWindows7System = Switch
-  Enable | Software\Policies\Zoom\Zoom Meetings\Meetings | DisableAeroModeDuringShareScreen | d:1
-  Disable | Software\Policies\Zoom\Zoom Meetings\Meetings | DisableAeroModeDuringShareScreen | d:0
 ClientWillAlwaysShowMeetingControls = Switch
   Enable | Software\Policies\Zoom\Zoom Meetings\Meetings | AlwaysShowMeetingControls | d:1
   Disable | Software\Policies\Zoom\Zoom Meetings\Meetings | AlwaysShowMeetingControls | d:0

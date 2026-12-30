@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - MS Teams",
  "language": "PowerShell",
  "operatingSystem": "Windows",

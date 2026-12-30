@@ -28,9 +28,6 @@
 .PARAMETER ShowRunAsDifferentUserCommandOnStart
     See the field description in NinjaOne.
 
-.PARAMETER RemoveThePeopleBarFromTheTaskbar
-    See the field description in NinjaOne.
-
 .PARAMETER RemoveQuickSettings
     See the field description in NinjaOne.
 
@@ -44,9 +41,6 @@
     See the field description in NinjaOne.
 
 .PARAMETER RemoveTheSecurityAndMaintenanceIcon
-    See the field description in NinjaOne.
-
-.PARAMETER RemoveTheMeetNowIcon
     See the field description in NinjaOne.
 
 .PARAMETER LockAllTaskbarSettings
@@ -75,12 +69,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -91,13 +86,11 @@
 [CmdletBinding()]
 param (
     [string]$ShowRunAsDifferentUserCommandOnStart,
-    [string]$RemoveThePeopleBarFromTheTaskbar,
     [string]$RemoveQuickSettings,
     [string]$RemoveTheBatteryMeter,
     [string]$RemoveTheNetworkingIcon,
     [string]$RemoveTheVolumeControlIcon,
     [string]$RemoveTheSecurityAndMaintenanceIcon,
-    [string]$RemoveTheMeetNowIcon,
     [string]$LockAllTaskbarSettings,
     [string]$PreventUsersFromAddingOrRemovingToolbars,
     [string]$PreventUsersFromRearrangingToolbars,
@@ -126,8 +119,6 @@ $PolicyCatalogText = @'
 ShowRunAsDifferentUserCommandOnStart = Switch
   Enable | Software\Policies\Microsoft\Windows\Explorer | ShowRunAsDifferentUserInStart | d:1
   Disable | Software\Policies\Microsoft\Windows\Explorer | ShowRunAsDifferentUserInStart | d:0
-RemoveThePeopleBarFromTheTaskbar = Switch
-  Enable | Software\Policies\Microsoft\Windows\Explorer | HidePeopleBar | d:1
 RemoveQuickSettings = Switch
   Enable | Software\Policies\Microsoft\Windows\Explorer | DisableControlCenter | d:1
   Disable | Software\Policies\Microsoft\Windows\Explorer | DisableControlCenter | d:0
@@ -143,9 +134,6 @@ RemoveTheVolumeControlIcon = Switch
 RemoveTheSecurityAndMaintenanceIcon = Switch
   Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | HideSCAHealth | d:1
   Disable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | HideSCAHealth | d:0
-RemoveTheMeetNowIcon = Switch
-  Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | HideSCAMeetNow | d:1
-  Disable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | HideSCAMeetNow | d:0
 LockAllTaskbarSettings = Switch
   Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | TaskbarLockAll | d:1
   Disable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | TaskbarLockAll | d:0

@@ -18,21 +18,6 @@
     changed. Before a change the existing policies are exported to
     C:\Windows\Logs\NinjaOne-ADMX-Policies.
 
-.PARAMETER ApplicationGuardContainerProxy
-    See the field description in NinjaOne.
-
-.PARAMETER ApplicationGuardFavoritesSyncEnabled
-    See the field description in NinjaOne.
-
-.PARAMETER ApplicationGuardPassiveModeEnabled
-    See the field description in NinjaOne.
-
-.PARAMETER ApplicationGuardTrafficIdentificationEnabled
-    See the field description in NinjaOne.
-
-.PARAMETER ApplicationGuardUploadBlockingEnabled
-    See the field description in NinjaOne.
-
 .PARAMETER BrowserCodeIntegritySetting
     See the field description in NinjaOne.
 
@@ -56,26 +41,22 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
-    .\Configure-Browser.ps1 -ApplicationGuardContainerProxy "Not Configured"
-    Removes the policy ApplicationGuardContainerProxy.
+    .\Configure-Browser.ps1 -BrowserCodeIntegritySetting "Not Configured"
+    Removes the policy BrowserCodeIntegritySetting.
 #>
 
 [CmdletBinding()]
 param (
-    [string]$ApplicationGuardContainerProxy,
-    [string]$ApplicationGuardFavoritesSyncEnabled,
-    [string]$ApplicationGuardPassiveModeEnabled,
-    [string]$ApplicationGuardTrafficIdentificationEnabled,
-    [string]$ApplicationGuardUploadBlockingEnabled,
     [string]$BrowserCodeIntegritySetting,
     [string]$BrowserLegacyExtensionPointsBlockingEnabled,
     [string]$ForceBuiltInPushMessagingClient,
@@ -102,16 +83,11 @@ $PolicyKeys = @(
 #        m = needs a managed device, e = fixed values from a dropdown
 $PolicyCatalogText = @'
 J:
-  ApplicationGuardContainerProxy
   OnBulkDataEntryEnterpriseConnector
   OnFileAttachedEnterpriseConnector
   OnPrintEnterpriseConnector
   OnSecurityEventEnterpriseConnector
 B:
-  ApplicationGuardFavoritesSyncEnabled
-  ApplicationGuardPassiveModeEnabled
-  ApplicationGuardTrafficIdentificationEnabled
-  ApplicationGuardUploadBlockingEnabled
   BrowserLegacyExtensionPointsBlockingEnabled
   ForceBuiltInPushMessagingClient
 Ime:

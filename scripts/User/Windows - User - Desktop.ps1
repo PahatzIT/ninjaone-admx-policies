@@ -40,9 +40,6 @@
 .PARAMETER ProhibitUserFromManuallyRedirectingProfileFolders
     See the field description in NinjaOne.
 
-.PARAMETER HideInternetExplorerIconOnDesktop
-    See the field description in NinjaOne.
-
 .PARAMETER RemoveComputerIconOnTheDesktop
     See the field description in NinjaOne.
 
@@ -72,12 +69,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -92,7 +90,6 @@ param (
     [string]$EnableFilterInFindDialogBox,
     [string]$MaximumSizeOfActiveDirectorySearches,
     [string]$ProhibitUserFromManuallyRedirectingProfileFolders,
-    [string]$HideInternetExplorerIconOnDesktop,
     [string]$RemoveComputerIconOnTheDesktop,
     [string]$HideNetworkLocationsIconOnDesktop,
     [string]$RemovePropertiesFromTheComputerIconContextMenu,
@@ -129,8 +126,6 @@ MaximumSizeOfActiveDirectorySearches = Number
   Value | Software\Policies\Microsoft\Windows\Directory UI | QueryLimit | DWord
 ProhibitUserFromManuallyRedirectingProfileFolders = Switch
   Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | DisablePersonalDirChange | d:1
-HideInternetExplorerIconOnDesktop = Switch
-  Enable | Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | NoInternetIcon | d:1
 RemoveComputerIconOnTheDesktop = Switch
   Enable | Software\Microsoft\Windows\CurrentVersion\Policies\NonEnum | {20D04FE0-3AEA-1069-A2D8-08002B30309D} | d:1
   Disable | Software\Microsoft\Windows\CurrentVersion\Policies\NonEnum | {20D04FE0-3AEA-1069-A2D8-08002B30309D} | d:0

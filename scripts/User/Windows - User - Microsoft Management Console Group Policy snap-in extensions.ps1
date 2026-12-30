@@ -34,9 +34,6 @@
 .PARAMETER FolderRedirection
     See the field description in NinjaOne.
 
-.PARAMETER InternetExplorerMaintenance
-    See the field description in NinjaOne.
-
 .PARAMETER IPSecurityPolicyManagement
     See the field description in NinjaOne.
 
@@ -72,12 +69,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -90,7 +88,6 @@ param (
     [string]$AdministrativeTemplatesComputers,
     [string]$AdministrativeTemplatesUsers,
     [string]$FolderRedirection,
-    [string]$InternetExplorerMaintenance,
     [string]$IPSecurityPolicyManagement,
     [string]$WindowsFirewallWithAdvancedSecurity,
     [string]$NAPClientConfiguration,
@@ -136,9 +133,6 @@ AdministrativeTemplatesUsers = Switch
 FolderRedirection = Switch
   Enable | Software\Policies\Microsoft\MMC\{88E729D6-BDC1-11D1-BD2A-00C04FB9603F} | Restrict_Run | d:0
   Disable | Software\Policies\Microsoft\MMC\{88E729D6-BDC1-11D1-BD2A-00C04FB9603F} | Restrict_Run | d:1
-InternetExplorerMaintenance = Switch
-  Enable | Software\Policies\Microsoft\MMC\{FC715823-C5FB-11D1-9EEF-00A0C90347FF} | Restrict_Run | d:0
-  Disable | Software\Policies\Microsoft\MMC\{FC715823-C5FB-11D1-9EEF-00A0C90347FF} | Restrict_Run | d:1
 IPSecurityPolicyManagement = Switch
   Enable | Software\Policies\Microsoft\MMC\{DEA8AFA0-CC85-11d0-9CE2-0080C7221EBD} | Restrict_Run | d:0
   Disable | Software\Policies\Microsoft\MMC\{DEA8AFA0-CC85-11d0-9CE2-0080C7221EBD} | Restrict_Run | d:1

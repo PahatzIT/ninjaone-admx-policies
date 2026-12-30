@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26.12.4",
+  "version": "26.12.5",
   "categoryPrefix": "Windows Policies - ",
   "language": "PowerShell",
   "operatingSystem": "Windows",
@@ -17,7 +17,7 @@
       "category": "Windows Policies - Adobe",
       "manifest": "manifests/adobe.json",
       "scripts": 70,
-      "fields": 849
+      "fields": 842
     },
     {
       "category": "Windows Policies - Brave",
@@ -46,8 +46,8 @@
     {
       "category": "Windows Policies - Computer",
       "manifest": "manifests/computer.json",
-      "scripts": 282,
-      "fields": 2640
+      "scripts": 278,
+      "fields": 2612
     },
     {
       "category": "Windows Policies - Devolutions",
@@ -59,7 +59,7 @@
       "category": "Windows Policies - Edge",
       "manifest": "manifests/edge.json",
       "scripts": 39,
-      "fields": 428
+      "fields": 423
     },
     {
       "category": "Windows Policies - Firefox",
@@ -100,8 +100,8 @@
     {
       "category": "Windows Policies - MS Office User",
       "manifest": "manifests/ms-office-user.json",
-      "scripts": 95,
-      "fields": 1120
+      "scripts": 94,
+      "fields": 1108
     },
     {
       "category": "Windows Policies - MS OneNote",
@@ -155,7 +155,7 @@
       "category": "Windows Policies - OneDrive",
       "manifest": "manifests/onedrive.json",
       "scripts": 6,
-      "fields": 67
+      "fields": 66
     },
     {
       "category": "Windows Policies - PowerToys",
@@ -185,7 +185,7 @@
       "category": "Windows Policies - User",
       "manifest": "manifests/user.json",
       "scripts": 52,
-      "fields": 422
+      "fields": 417
     },
     {
       "category": "Windows Policies - Viscosity",
@@ -227,9 +227,9 @@
       "category": "Windows Policies - Zoom",
       "manifest": "manifests/zoom.json",
       "scripts": 36,
-      "fields": 645
+      "fields": 643
     }
   ],
-  "scripts": 986,
-  "fields": 11020
+  "scripts": 981,
+  "fields": 10960
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - Computer",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -5151,8 +5151,8 @@
    "file": "scripts/Computer/Windows - Computer - BitLocker Drive Encryption General.ps1",
    "scope": "Computer",
    "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: BitLocker Drive Encryption General. Settings: Choose default folder for recovery password, Choose drive encryption method and cipher strength (Windows 8, Windows Server 2012, Windows 8.1, Windows Server 2012 R2, Windows 10 [Version 1507]), Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later), Disable new DMA devices when this computer is locked, Provide the unique identifiers for your organization,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "63f6cd195c26d239f161fa37556762cf6c37d67387dc72161dab13ad162e075f",
+   "description": "Sets Windows policies for the computer. Topic: BitLocker Drive Encryption General. Settings: Choose default folder for recovery password, Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later), Disable new DMA devices when this computer is locked, Provide the unique identifiers for your organization,. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "034967d37a49a824408466e2f89742817bc819892c14925a2e8fe55355ee9816",
    "variables": [
     {
      "name": "Choose default folder for recovery password",
@@ -5160,17 +5160,6 @@
      "type": "String/Text",
      "description": "Choose default folder for recovery password. Text. Registry: DefaultRecoveryFolderPath. Write Not Configured to remove it.",
      "options": []
-    },
-    {
-     "name": "Choose drive encryption method and cipher strength Windows 8 Windows Server",
-     "parameter": "ChooseDriveEncryptionMethodAndCipherStrengthWindows8WindowsServer",
-     "type": "Dropdown",
-     "description": "Choose drive encryption method and cipher strength (Windows 8, Windows Server 2012, Windows 8.1, Windows Server 2012 R2, Windows 10 [Version 1507]). Registry: EncryptionMethodNoDiffuser.",
-     "options": [
-      "3 - AES 128-bit (default)",
-      "4 - AES 256-bit",
-      "Not Configured"
-     ]
     },
     {
      "name": "Choose drive encryption method and cipher strength Windows 10 Version 1511 and",
@@ -6684,28 +6673,6 @@
      "options": [
       "1 - AutoShare",
       "2 - SafeMode",
-      "Not Configured"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Windows - Computer - Chat",
-   "file": "scripts/Computer/Windows - Computer - Chat.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Chat. Settings: Configures the Chat icon on the taskbar. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "75eb8afaca05bedea07f95c3869bc8f790c6e4d7a738ee9a8885141fd095c09a",
-   "variables": [
-    {
-     "name": "Configures the Chat icon on the taskbar",
-     "parameter": "ConfiguresTheChatIconOnTheTaskbar",
-     "type": "Dropdown",
-     "description": "Configures the Chat icon on the taskbar. Registry: ChatIcon.",
-     "options": [
-      "1 - Show",
-      "2 - Hide",
-      "3 - Disabled",
       "Not Configured"
      ]
     }
@@ -10670,8 +10637,8 @@
    "file": "scripts/Computer/Windows - Computer - Group Policy General 2.ps1",
    "scope": "Computer",
    "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Group Policy General 2. Settings: Configure disk quota policy processing, Configure EFS recovery policy processing, Configure folder redirection policy processing, Configure Internet Explorer Maintenance policy processing, Configure IP security policy processing, Configure registry policy processing, Configure scripts policy processing. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "57a08cc34b9990bddc1ce396f1ccfcf035e9e42daa43aa29222b7c676cb38e96",
+   "description": "Sets Windows policies for the computer. Topic: Group Policy General 2. Settings: Configure disk quota policy processing, Configure EFS recovery policy processing, Configure folder redirection policy processing, Configure IP security policy processing, Configure registry policy processing, Configure scripts policy processing. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "cd34b35329ef9a99dd68d9974c805b6bc4049281a00fdc30c5358a5b4b776021",
    "variables": [
     {
      "name": "Configure disk quota policy processing Allow processing across a slow network",
@@ -10755,39 +10722,6 @@
      "parameter": "ConfigureFolderRedirectionPolicyProcessingProcessEvenIfTheGroup",
      "type": "Dropdown",
      "description": "Configure folder redirection policy processing - Process even if the Group Policy objects have not changed. Registry: NoGPOListChanges.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Configure Internet Explorer Maintenance policy processing Allow processing",
-     "parameter": "ConfigureInternetExplorerMaintenancePolicyProcessingAllowProcessing",
-     "type": "Dropdown",
-     "description": "Configure Internet Explorer Maintenance policy processing - Allow processing across a slow network connection. Registry: NoSlowLink.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Configure Internet Explorer Maintenance policy processing Do not apply during",
-     "parameter": "ConfigureInternetExplorerMaintenancePolicyProcessingDoNotApplyDuring",
-     "type": "Dropdown",
-     "description": "Configure Internet Explorer Maintenance policy processing - Do not apply during periodic background processing. Registry: NoBackgroundPolicy.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Configure Internet Explorer Maintenance policy processing Process even if the",
-     "parameter": "ConfigureInternetExplorerMaintenancePolicyProcessingProcessEvenIfThe",
-     "type": "Dropdown",
-     "description": "Configure Internet Explorer Maintenance policy processing - Process even if the Group Policy objects have not changed. Registry: NoGPOListChanges.",
      "options": [
       "Enable",
       "Disable",
@@ -13451,8 +13385,8 @@
    "file": "scripts/Computer/Windows - Computer - Internet Communication Management.ps1",
    "scope": "Computer",
    "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Internet Communication Management. Settings: Restrict Internet communication, Turn off Automatic Root Certificates Update, Turn off printing over HTTP, Turn off downloading of print drivers over HTTP, Turn off Event Viewer \"Events.asp\" links, Turn off Help and Support Center \"Did you know?\" content, Turn off Help and Support Center Microsoft Knowledge Base search, Turn off Internet Connection Wizard if URL connection is referring to. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "809639d1d8cc0dcd01de71975aba889d7ac3637afc89919be7adaf79487d5e24",
+   "description": "Sets Windows policies for the computer. Topic: Internet Communication Management. Settings: Restrict Internet communication, Turn off Automatic Root Certificates Update, Turn off printing over HTTP, Turn off downloading of print drivers over HTTP, Turn off Event Viewer \"Events.asp\" links, Turn off Internet Connection Wizard if URL connection is referring to. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e3c2b19c352a6163034f3aac459ff3e977cebb3b65e8166892a5e5a1bf05a48e",
    "variables": [
     {
      "name": "Restrict Internet communication",
@@ -13503,28 +13437,6 @@
      "parameter": "TurnOffEventViewerEventsAspLinks",
      "type": "Dropdown",
      "description": "Turn off Event Viewer \"Events.asp\" links. Registry: MicrosoftEventVwrDisableLinks, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Turn off Help and Support Center Did you know content",
-     "parameter": "TurnOffHelpAndSupportCenterDidYouKnowContent",
-     "type": "Dropdown",
-     "description": "Turn off Help and Support Center \"Did you know?\" content. Registry: Headlines, Enable = 0, Disable = 1.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Turn off Help and Support Center Microsoft Knowledge Base search",
-     "parameter": "TurnOffHelpAndSupportCenterMicrosoftKnowledgeBaseSearch",
-     "type": "Dropdown",
-     "description": "Turn off Help and Support Center Microsoft Knowledge Base search. Registry: MicrosoftKBSearch, Enable = 0, Disable = 1.",
      "options": [
       "Enable",
       "Disable",
@@ -13624,17 +13536,6 @@
      "parameter": "TurnOffThePublishToWebTaskForFilesAndFolders",
      "type": "Dropdown",
      "description": "Turn off the \"Publish to Web\" task for files and folders. Registry: NoPublishingWizard, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Turn off the Windows Messenger Customer Experience Improvement Program",
-     "parameter": "TurnOffTheWindowsMessengerCustomerExperienceImprovementProgram",
-     "type": "Dropdown",
-     "description": "Turn off the Windows Messenger Customer Experience Improvement Program. Registry: CEIP, Enable = 2, Disable = 1.",
      "options": [
       "Enable",
       "Disable",
@@ -17043,123 +16944,6 @@
    ]
   },
   {
-   "name": "Windows - Computer - Microsoft Defender Application Guard",
-   "file": "scripts/Computer/Windows - Computer - Microsoft Defender Application Guard.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Microsoft Defender Application Guard. Settings: Turn on Microsoft Defender Application Guard in Managed Mode, Configure Microsoft Defender Application Guard clipboard settings, Allow Microsoft Defender Application Guard to use Root Certificate Authorities from the user's device, Configure Microsoft Defender Application Guard print settings, Prevent enterprise websites from loading non-enterprise content in Microsoft Edge and Internet. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "484283e7d11f8adcc19dc3e8cbf1de8c224b37fc4742b1df24906c20a7baabc5",
-   "variables": [
-    {
-     "name": "Turn on Microsoft Defender Application Guard in Managed Mode",
-     "parameter": "TurnOnMicrosoftDefenderApplicationGuardInManagedMode",
-     "type": "String/Text",
-     "description": "Turn on Microsoft Defender Application Guard in Managed Mode. Whole number from 0 to 3. Registry: AllowAppHVSI_ProviderSet. Write Not Configured to remove it.",
-     "options": []
-    },
-    {
-     "name": "Configure Microsoft Defender Application Guard clipboard settings Clipboard",
-     "parameter": "ConfigureMicrosoftDefenderApplicationGuardClipboardSettingsClipboard",
-     "type": "Dropdown",
-     "description": "Configure Microsoft Defender Application Guard clipboard settings - Clipboard behavior setting. Registry: AppHVSIClipboardSettings.",
-     "options": [
-      "0 - Block clipboard operations(default)",
-      "1 - Enable clipboard operation from an isolated session to the host",
-      "2 - Enable clipboard operation from an host to the isolated session",
-      "3 - Enable clipboard operation both directions",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Configure Microsoft Defender Application Guard clipboard settings Clipboard 2",
-     "parameter": "ConfigureMicrosoftDefenderApplicationGuardClipboardSettingsClipboard2",
-     "type": "String/Text",
-     "description": "Configure Microsoft Defender Application Guard clipboard settings - Clipboard content options. Whole number from 1 to 3. Registry: AppHVSIClipboardFileType. Write Not Configured to remove it.",
-     "options": []
-    },
-    {
-     "name": "Allow Microsoft Defender Application Guard to use Root Certificate Authorities",
-     "parameter": "AllowMicrosoftDefenderApplicationGuardToUseRootCertificateAuthorities",
-     "type": "String/Text",
-     "description": "Allow Microsoft Defender Application Guard to use Root Certificate Authorities from the user's device. Text. Registry: CertificateThumbprints. Write Not Configured to remove it.",
-     "options": []
-    },
-    {
-     "name": "Configure Microsoft Defender Application Guard print settings",
-     "parameter": "ConfigureMicrosoftDefenderApplicationGuardPrintSettings",
-     "type": "String/Text",
-     "description": "Configure Microsoft Defender Application Guard print settings. Whole number from 0 to 15. Registry: AppHVSIPrintingSettings. Write Not Configured to remove it.",
-     "options": []
-    },
-    {
-     "name": "Prevent enterprise websites from loading non enterprise content in Microsoft",
-     "parameter": "PreventEnterpriseWebsitesFromLoadingNonEnterpriseContentInMicrosoft",
-     "type": "Dropdown",
-     "description": "Prevent enterprise websites from loading non-enterprise content in Microsoft Edge and Internet Explorer. Registry: BlockNonEnterpriseContent, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow camera and microphone access in Microsoft Defender Application Guard",
-     "parameter": "AllowCameraAndMicrophoneAccessInMicrosoftDefenderApplicationGuard",
-     "type": "Dropdown",
-     "description": "Allow camera and microphone access in Microsoft Defender Application Guard. Registry: AllowCameraMicrophoneRedirection, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow data persistence for Microsoft Defender Application Guard",
-     "parameter": "AllowDataPersistenceForMicrosoftDefenderApplicationGuard",
-     "type": "Dropdown",
-     "description": "Allow data persistence for Microsoft Defender Application Guard. Registry: AllowPersistence, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow hardware accelerated rendering for Microsoft Defender Application Guard",
-     "parameter": "AllowHardwareAcceleratedRenderingForMicrosoftDefenderApplicationGuard",
-     "type": "Dropdown",
-     "description": "Allow hardware-accelerated rendering for Microsoft Defender Application Guard. Registry: AllowVirtualGPU, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow auditing events in Microsoft Defender Application Guard",
-     "parameter": "AllowAuditingEventsInMicrosoftDefenderApplicationGuard",
-     "type": "Dropdown",
-     "description": "Allow auditing events in Microsoft Defender Application Guard. Registry: AuditApplicationGuard, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow files to download and save to the host operating system from Microsoft",
-     "parameter": "AllowFilesToDownloadAndSaveToTheHostOperatingSystemFromMicrosoft",
-     "type": "Dropdown",
-     "description": "Allow files to download and save to the host operating system from Microsoft Defender Application Guard. Registry: SaveFilesToHost, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    }
-   ]
-  },
-  {
    "name": "Windows - Computer - Microsoft Defender Exploit Guard",
    "file": "scripts/Computer/Windows - Computer - Microsoft Defender Exploit Guard.ps1",
    "scope": "Computer",
@@ -18580,27 +18364,6 @@
    ]
   },
   {
-   "name": "Windows - Computer - News and interests",
-   "file": "scripts/Computer/Windows - Computer - News and interests.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: News and interests. Settings: Enable news and interests on the taskbar. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "6b151eec07e8fcfa5c9006097c532ad316a3b9c027bc058a174b22d5fb1cb0b2",
-   "variables": [
-    {
-     "name": "Enable news and interests on the taskbar",
-     "parameter": "EnableNewsAndInterestsOnTheTaskbar",
-     "type": "Dropdown",
-     "description": "Enable news and interests on the taskbar. Registry: EnableFeeds, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    }
-   ]
-  },
-  {
    "name": "Windows - Computer - Notepad",
    "file": "scripts/Computer/Windows - Computer - Notepad.ps1",
    "scope": "Computer",
@@ -19129,49 +18892,6 @@
      "type": "String/Text",
      "description": "Expiration. Whole number from 0 to 730. Registry: Expiration. Write Not Configured to remove it.",
      "options": []
-    }
-   ]
-  },
-  {
-   "name": "Windows - Computer - Portable Operating System",
-   "file": "scripts/Computer/Windows - Computer - Portable Operating System.ps1",
-   "scope": "Computer",
-   "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Portable Operating System. Settings: Windows To Go Default Startup Options, Allow hibernate (S4) when starting from a Windows To Go workspace, Disallow standby sleep states (S1-S3) when starting from a Windows to Go workspace. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "83324b96368d2d10e8d538333870edbec94408613f103322f2c296ff20e66a31",
-   "variables": [
-    {
-     "name": "Windows To Go Default Startup Options",
-     "parameter": "WindowsToGoDefaultStartupOptions",
-     "type": "Dropdown",
-     "description": "Windows To Go Default Startup Options. Registry: Launcher, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow hibernate S4 when starting from a Windows To Go workspace",
-     "parameter": "AllowHibernateS4WhenStartingFromAWindowsToGoWorkspace",
-     "type": "Dropdown",
-     "description": "Allow hibernate (S4) when starting from a Windows To Go workspace. Registry: Hibernate, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Disallow standby sleep states S1 S3 when starting from a Windows to Go",
-     "parameter": "DisallowStandbySleepStatesS1S3WhenStartingFromAWindowsToGo",
-     "type": "Dropdown",
-     "description": "Disallow standby sleep states (S1-S3) when starting from a Windows to Go workspace. Registry: Sleep, Enable = 0, Disable = 1.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
     }
    ]
   },
@@ -22854,8 +22574,8 @@
    "file": "scripts/Computer/Windows - Computer - Search General 3.ps1",
    "scope": "Computer",
    "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Search General 3. Settings: Prevent indexing of certain file types, Allow Cortana, Allow Cortana above lock screen, Allow search and Cortana to use location, Allow Cloud Search, Allow Cortana Page in OOBE on an AAD account, Fully disable Search UI, Allow search highlights, Configures search on the taskbar, Select OCR language, Force TIFF IFilter to perform OCR for every page in a TIFF document. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "8c28b373b94edf3dbdc87fce6d1a6290b1360fabd896e4d40f07fc7e0de8a199",
+   "description": "Sets Windows policies for the computer. Topic: Search General 3. Settings: Prevent indexing of certain file types above lock screen, Allow Cloud Search Page in OOBE on an AAD account, Fully disable Search UI, Allow search highlights, Configures search on the taskbar, Select OCR language, Force TIFF IFilter to perform OCR for every page in a TIFF document. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "e76d503a8f3694b2347d834822a8222750c76453718cb4d807840f75be50f855",
    "variables": [
     {
      "name": "Prevent indexing of certain file types Exclude",
@@ -22886,39 +22606,6 @@
      "options": []
     },
     {
-     "name": "Allow Cortana",
-     "parameter": "AllowCortana",
-     "type": "Dropdown",
-     "description": "Allow Cortana. Registry: AllowCortana, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow Cortana above lock screen",
-     "parameter": "AllowCortanaAboveLockScreen",
-     "type": "Dropdown",
-     "description": "Allow Cortana above lock screen. Registry: AllowCortanaAboveLock, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow search and Cortana to use location",
-     "parameter": "AllowSearchAndCortanaToUseLocation",
-     "type": "Dropdown",
-     "description": "Allow search and Cortana to use location. Registry: AllowSearchToUseLocation, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
      "name": "Allow Cloud Search",
      "parameter": "AllowCloudSearch",
      "type": "Dropdown",
@@ -22927,17 +22614,6 @@
       "0 - Disable Cloud Search",
       "1 - Enable Cloud Search",
       "2 - User Selected",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Allow Cortana Page in OOBE on an AAD account",
-     "parameter": "AllowCortanaPageInOOBEOnAnAADAccount",
-     "type": "Dropdown",
-     "description": "Allow Cortana Page in OOBE on an AAD account. Registry: AllowCortanaInAADPathOOBE.",
-     "options": [
-      "0 - Disable Cortana Page in AAD",
-      "1 - Enable Cortana Page in AAD",
       "Not Configured"
      ]
     },
@@ -24589,8 +24265,8 @@
    "file": "scripts/Computer/Windows - Computer - Tablet PC.ps1",
    "scope": "Computer",
    "app": "Windows",
-   "description": "Sets Windows policies for the computer. Topic: Tablet PC. Settings: Turn off password security in Input Panel, Include rarely used Chinese, Kanji, or Hanja characters, Disable text prediction, Do not allow Windows Journal to be run, Do not allow printing to Journal Note Writer, Do not allow Snipping Tool to run, Prevent Back-ESC mapping, Prevent launch an application, Prevent press and hold, Turn off hardware buttons. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "fcd43935552bf4682883ce48d63f68bab9dba88db418b3b0360efdd135a8970a",
+   "description": "Sets Windows policies for the computer. Topic: Tablet PC. Settings: Turn off password security in Input Panel, Include rarely used Chinese, Kanji, or Hanja characters, Disable text prediction, Do not allow printing to Journal Note Writer, Do not allow Snipping Tool to run, Prevent Back-ESC mapping, Prevent launch an application, Prevent press and hold, Turn off hardware buttons. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "4a82939faa889b1a7de9b2f2528998295a431eb3d28867059fbd7b985b708bf7",
    "variables": [
     {
      "name": "Turn off password security in Input Panel",
@@ -24623,17 +24299,6 @@
      "parameter": "DisableTextPrediction",
      "type": "Dropdown",
      "description": "Disable text prediction. Registry: DisablePrediction, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Do not allow Windows Journal to be run",
-     "parameter": "DoNotAllowWindowsJournalToBeRun",
-     "type": "Dropdown",
-     "description": "Do not allow Windows Journal to be run. Registry: DisableJournal, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",

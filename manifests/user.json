@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "26.12.4",
+ "version": "26.12.5",
  "category": "Windows Policies - User",
  "language": "PowerShell",
  "operatingSystem": "Windows",
@@ -838,8 +838,8 @@
    "file": "scripts/User/Windows - User - Desktop.ps1",
    "scope": "User",
    "app": "Windows",
-   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Desktop. Settings: Desktop Wallpaper, Enable filter in Find dialog box, Maximum size of Active Directory searches, Prohibit User from manually redirecting Profile Folders, Hide Internet Explorer icon on desktop, Remove Computer icon on the desktop, Hide Network Locations icon on desktop, Remove Properties from the Computer icon context menu, Remove Recycle Bin icon from desktop, Remove Properties from the. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "4eebe65eb5207369def077870cb3ba746d1047c5d16ffbfee802ca6b564053b7",
+   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Desktop. Settings: Desktop Wallpaper, Enable filter in Find dialog box, Maximum size of Active Directory searches, Prohibit User from manually redirecting Profile Folders, Remove Computer icon on the desktop, Hide Network Locations icon on desktop, Remove Properties from the Computer icon context menu, Remove Recycle Bin icon from desktop, Remove Properties from the. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "d2b7e86bc45e25b04331c4ff6914f594787c8885c783827d86152db8a2edefbd",
    "variables": [
     {
      "name": "Desktop Wallpaper Wallpaper Name",
@@ -885,16 +885,6 @@
      "parameter": "ProhibitUserFromManuallyRedirectingProfileFolders",
      "type": "Dropdown",
      "description": "Prohibit User from manually redirecting Profile Folders. Registry: DisablePersonalDirChange, Enable = 1.",
-     "options": [
-      "Enable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Hide Internet Explorer icon on desktop",
-     "parameter": "HideInternetExplorerIconOnDesktop",
-     "type": "Dropdown",
-     "description": "Hide Internet Explorer icon on desktop. Registry: NoInternetIcon, Enable = 1.",
      "options": [
       "Enable",
       "Not Configured"
@@ -2637,8 +2627,8 @@
    "file": "scripts/User/Windows - User - Microsoft Management Console Group Policy snap-in extensions.ps1",
    "scope": "User",
    "app": "Windows",
-   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Microsoft Management Console Group Policy snap-in extensions. Settings: Administrative Templates (Computers), Administrative Templates (Users), Folder Redirection, Internet Explorer Maintenance, IP Security Policy Management, Windows Firewall with Advanced Security, NAP Client Configuration, Remote Installation Services, Scripts (Startup/Shutdown), Scripts (Logon/Logoff), Security Settings, Software Installation (Computers), Software Installation (Users), Wired. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "cd3dbe47cb64e9d87d6929bd86f27e695f5000018bb6dbcda5f6de8910cd96b7",
+   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Microsoft Management Console Group Policy snap-in extensions. Settings: Administrative Templates (Computers), Administrative Templates (Users), Folder Redirection, IP Security Policy Management, Windows Firewall with Advanced Security, NAP Client Configuration, Remote Installation Services, Scripts (Startup/Shutdown), Scripts (Logon/Logoff), Security Settings, Software Installation (Computers), Software Installation (Users), Wired. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "9843fba7a23ef1cf8a91392a443d027e9d1e99946392f0176ed0eba39c12165a",
    "variables": [
     {
      "name": "Administrative Templates Computers",
@@ -2667,17 +2657,6 @@
      "parameter": "FolderRedirection",
      "type": "Dropdown",
      "description": "Folder Redirection. Registry: Restrict_Run, Enable = 0, Disable = 1.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Internet Explorer Maintenance",
-     "parameter": "InternetExplorerMaintenance",
-     "type": "Dropdown",
-     "description": "Internet Explorer Maintenance. Registry: Restrict_Run, Enable = 0, Disable = 1.",
      "options": [
       "Enable",
       "Disable",
@@ -3709,8 +3688,8 @@
    "file": "scripts/User/Windows - User - Microsoft Management Console Resultant Set of Policy snap-in extensions.ps1",
    "scope": "User",
    "app": "Windows",
-   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Microsoft Management Console Resultant Set of Policy snap-in extensions. Settings: Administrative Templates (Computers), Administrative Templates (Users), Folder Redirection, Internet Explorer Maintenance, Scripts (Startup/Shutdown), Scripts (Logon/Logoff), Security Settings, Software Installation (Computers), Software Installation (Users). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "92c007269211f233b86640deb48cc0aa8048f494a96c04ceb536447196e65261",
+   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Microsoft Management Console Resultant Set of Policy snap-in extensions. Settings: Administrative Templates (Computers), Administrative Templates (Users), Folder Redirection, Scripts (Startup/Shutdown), Scripts (Logon/Logoff), Security Settings, Software Installation (Computers), Software Installation (Users). Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "7bc15c37c4184137725b72667b8de1257116f0a54fdcb1d7d32bdd7f7d479f41",
    "variables": [
     {
      "name": "Administrative Templates Computers",
@@ -3739,17 +3718,6 @@
      "parameter": "FolderRedirection",
      "type": "Dropdown",
      "description": "Folder Redirection. Registry: Restrict_Run, Enable = 0, Disable = 1.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Internet Explorer Maintenance",
-     "parameter": "InternetExplorerMaintenance",
-     "type": "Dropdown",
-     "description": "Internet Explorer Maintenance. Registry: Restrict_Run, Enable = 0, Disable = 1.",
      "options": [
       "Enable",
       "Disable",
@@ -4340,8 +4308,8 @@
    "file": "scripts/User/Windows - User - Start Menu and Taskbar General 2.ps1",
    "scope": "User",
    "app": "Windows",
-   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Start Menu and Taskbar General 2. Settings: Show \"Run as different user\" command on Start, Remove the People Bar from the taskbar, Remove Quick Settings, Remove the battery meter, Remove the networking icon, Remove the volume control icon, Remove the Security and Maintenance icon, Remove the Meet Now icon, Lock all taskbar settings, Prevent users from adding or removing toolbars, Prevent users from rearranging toolbars, Turn off all. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
-   "sha256": "4b638a53f1cdecc30ab1e3861f54215f8cbd0863f6ecae5eadd63b6c00a78cd0",
+   "description": "Sets Windows policies for all existing users and for new users. Runs as System, can run at every sign-in. Topic: Start Menu and Taskbar General 2. Settings: Show \"Run as different user\" command on Start, Remove Quick Settings, Remove the battery meter, Remove the networking icon, Remove the volume control icon, Remove the Security and Maintenance icon, Lock all taskbar settings, Prevent users from adding or removing toolbars, Prevent users from rearranging toolbars, Turn off all. Empty = no change. Not Configured removes the policy. Lists are separated by commas. Characters NinjaOne does not allow in text fields: write {amp} {pipe} {semicolon} {dollar} {lt} {gt} {excl} {backtick} {comma}. Old values are saved to C:\\Windows\\Logs\\NinjaOne-ADMX-Policies.",
+   "sha256": "150e21919db71272ff6ed7174f225d51805f83b12bce705fb958bf129116e6f8",
    "variables": [
     {
      "name": "Show Run as different user command on Start",
@@ -4351,16 +4319,6 @@
      "options": [
       "Enable",
       "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Remove the People Bar from the taskbar",
-     "parameter": "RemoveThePeopleBarFromTheTaskbar",
-     "type": "Dropdown",
-     "description": "Remove the People Bar from the taskbar. Registry: HidePeopleBar, Enable = 1.",
-     "options": [
-      "Enable",
       "Not Configured"
      ]
     },
@@ -4413,17 +4371,6 @@
      "parameter": "RemoveTheSecurityAndMaintenanceIcon",
      "type": "Dropdown",
      "description": "Remove the Security and Maintenance icon. Registry: HideSCAHealth, Enable = 1, Disable = 0.",
-     "options": [
-      "Enable",
-      "Disable",
-      "Not Configured"
-     ]
-    },
-    {
-     "name": "Remove the Meet Now icon",
-     "parameter": "RemoveTheMeetNowIcon",
-     "type": "Dropdown",
-     "description": "Remove the Meet Now icon. Registry: HideSCAMeetNow, Enable = 1, Disable = 0.",
      "options": [
       "Enable",
       "Disable",

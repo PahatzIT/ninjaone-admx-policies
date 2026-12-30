@@ -30,9 +30,6 @@
 .PARAMETER DisableTextPrediction
     See the field description in NinjaOne.
 
-.PARAMETER DoNotAllowWindowsJournalToBeRun
-    See the field description in NinjaOne.
-
 .PARAMETER DoNotAllowPrintingToJournalNoteWriter
     See the field description in NinjaOne.
 
@@ -53,12 +50,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -71,7 +69,6 @@ param (
     [string]$TurnOffPasswordSecurityInInputPanel,
     [string]$IncludeRarelyUsedChineseKanjiOrHanjaCharacters,
     [string]$DisableTextPrediction,
-    [string]$DoNotAllowWindowsJournalToBeRun,
     [string]$DoNotAllowPrintingToJournalNoteWriter,
     [string]$DoNotAllowSnippingToolToRun,
     [string]$PreventBackESCMapping,
@@ -105,9 +102,6 @@ IncludeRarelyUsedChineseKanjiOrHanjaCharacters = Switch
 DisableTextPrediction = Switch
   Enable | software\policies\microsoft\TabletTip\1.7 | DisablePrediction | d:1
   Disable | software\policies\microsoft\TabletTip\1.7 | DisablePrediction | d:0
-DoNotAllowWindowsJournalToBeRun = Switch
-  Enable | SOFTWARE\Policies\Microsoft\TabletPC | DisableJournal | d:1
-  Disable | SOFTWARE\Policies\Microsoft\TabletPC | DisableJournal | d:0
 DoNotAllowPrintingToJournalNoteWriter = Switch
   Enable | SOFTWARE\Policies\Microsoft\TabletPC | DisableNoteWriterPrinting | d:1
   Disable | SOFTWARE\Policies\Microsoft\TabletPC | DisableNoteWriterPrinting | d:0

@@ -45,15 +45,6 @@
 .PARAMETER ConfigureFolderRedirectionPolicyProcessingProcessEvenIfTheGroup
     See the field description in NinjaOne.
 
-.PARAMETER ConfigureInternetExplorerMaintenancePolicyProcessingAllowProcessing
-    See the field description in NinjaOne.
-
-.PARAMETER ConfigureInternetExplorerMaintenancePolicyProcessingDoNotApplyDuring
-    See the field description in NinjaOne.
-
-.PARAMETER ConfigureInternetExplorerMaintenancePolicyProcessingProcessEvenIfThe
-    See the field description in NinjaOne.
-
 .PARAMETER ConfigureIPSecurityPolicyProcessingAllowProcessingAcrossASlowNetwork
     See the field description in NinjaOne.
 
@@ -80,12 +71,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -103,9 +95,6 @@ param (
     [string]$ConfigureEFSRecoveryPolicyProcessingProcessEvenIfTheGroupPolicy,
     [string]$ConfigureFolderRedirectionPolicyProcessingAllowProcessingAcrossASlow,
     [string]$ConfigureFolderRedirectionPolicyProcessingProcessEvenIfTheGroup,
-    [string]$ConfigureInternetExplorerMaintenancePolicyProcessingAllowProcessing,
-    [string]$ConfigureInternetExplorerMaintenancePolicyProcessingDoNotApplyDuring,
-    [string]$ConfigureInternetExplorerMaintenancePolicyProcessingProcessEvenIfThe,
     [string]$ConfigureIPSecurityPolicyProcessingAllowProcessingAcrossASlowNetwork,
     [string]$ConfigureIPSecurityPolicyProcessingDoNotApplyDuringPeriodic,
     [string]$ConfigureIPSecurityPolicyProcessingProcessEvenIfTheGroupPolicy,
@@ -155,15 +144,6 @@ ConfigureFolderRedirectionPolicyProcessingAllowProcessingAcrossASlow = Switch
 ConfigureFolderRedirectionPolicyProcessingProcessEvenIfTheGroup = Switch
   Enable | Software\Policies\Microsoft\Windows\Group Policy\{25537BA6-77A8-11D2-9B6C-0000F8080861} | NoGPOListChanges | d:0
   Disable | Software\Policies\Microsoft\Windows\Group Policy\{25537BA6-77A8-11D2-9B6C-0000F8080861} | NoGPOListChanges | d:1
-ConfigureInternetExplorerMaintenancePolicyProcessingAllowProcessing = Switch
-  Enable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoSlowLink | d:0
-  Disable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoSlowLink | d:1
-ConfigureInternetExplorerMaintenancePolicyProcessingDoNotApplyDuring = Switch
-  Enable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoBackgroundPolicy | d:1
-  Disable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoBackgroundPolicy | d:0
-ConfigureInternetExplorerMaintenancePolicyProcessingProcessEvenIfThe = Switch
-  Enable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoGPOListChanges | d:0
-  Disable | Software\Policies\Microsoft\Windows\Group Policy\{A2E30F80-D7DE-11d2-BBDE-00C04F86AE3B} | NoGPOListChanges | d:1
 ConfigureIPSecurityPolicyProcessingAllowProcessingAcrossASlowNetwork = Switch
   Enable | Software\Policies\Microsoft\Windows\Group Policy\{e437bc1c-aa7d-11d2-a382-00c04f991e27} | NoSlowLink | d:0
   Disable | Software\Policies\Microsoft\Windows\Group Policy\{e437bc1c-aa7d-11d2-a382-00c04f991e27} | NoSlowLink | d:1

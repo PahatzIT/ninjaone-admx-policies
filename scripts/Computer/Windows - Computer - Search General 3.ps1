@@ -33,19 +33,7 @@
 .PARAMETER PreventIndexingOfCertainFileTypesAnd3
     See the field description in NinjaOne.
 
-.PARAMETER AllowCortana
-    See the field description in NinjaOne.
-
-.PARAMETER AllowCortanaAboveLockScreen
-    See the field description in NinjaOne.
-
-.PARAMETER AllowSearchAndCortanaToUseLocation
-    See the field description in NinjaOne.
-
 .PARAMETER AllowCloudSearch
-    See the field description in NinjaOne.
-
-.PARAMETER AllowCortanaPageInOOBEOnAnAADAccount
     See the field description in NinjaOne.
 
 .PARAMETER FullyDisableSearchUI
@@ -65,12 +53,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -84,11 +73,7 @@ param (
     [string]$PreventIndexingOfCertainFileTypesAnd,
     [string]$PreventIndexingOfCertainFileTypesAnd2,
     [string]$PreventIndexingOfCertainFileTypesAnd3,
-    [string]$AllowCortana,
-    [string]$AllowCortanaAboveLockScreen,
-    [string]$AllowSearchAndCortanaToUseLocation,
     [string]$AllowCloudSearch,
-    [string]$AllowCortanaPageInOOBEOnAnAADAccount,
     [string]$FullyDisableSearchUI,
     [string]$AllowSearchHighlights,
     [string]$ConfiguresSearchOnTheTaskbar,
@@ -119,21 +104,9 @@ PreventIndexingOfCertainFileTypesAnd2 = Text
   Value | SOFTWARE\Policies\Microsoft\Windows\Windows Search | ExcludedExtensionsMultiline2 | String
 PreventIndexingOfCertainFileTypesAnd3 = Text
   Value | SOFTWARE\Policies\Microsoft\Windows\Windows Search | ExcludedExtensionsMultiline3 | String
-AllowCortana = Switch
-  Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortana | d:1
-  Disable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortana | d:0
-AllowCortanaAboveLockScreen = Switch
-  Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortanaAboveLock | d:1
-  Disable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortanaAboveLock | d:0
-AllowSearchAndCortanaToUseLocation = Switch
-  Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowSearchToUseLocation | d:1
-  Disable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowSearchToUseLocation | d:0
 AllowCloudSearch = Choice
   Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCloudSearch | d:1
   Value | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCloudSearch | DWord
-AllowCortanaPageInOOBEOnAnAADAccount = Choice
-  Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortanaInAAD | d:1
-  Value | SOFTWARE\Policies\Microsoft\Windows\Windows Search | AllowCortanaInAADPathOOBE | DWord
 FullyDisableSearchUI = Switch
   Enable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | DisableSearch | d:1
   Disable | SOFTWARE\Policies\Microsoft\Windows\Windows Search | DisableSearch | d:0

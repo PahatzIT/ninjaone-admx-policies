@@ -46,9 +46,6 @@
 .PARAMETER FixedSnapshotResolutionUser
     See the field description in NinjaOne.
 
-.PARAMETER FlashPlayerFor3DUser
-    See the field description in NinjaOne.
-
 .PARAMETER HandToolSelectUser
     See the field description in NinjaOne.
 
@@ -63,12 +60,13 @@
 
 .NOTES
     Author:     Nico Pahatz (gipahani)
-    Version:    26.12.1
+    Version:    26.12.2
     Created:    2026-12-29
-    Updated:    2026-12-29
+    Updated:    2026-12-30
     Company:    PahatzIT e.U.
 
 .CHANGELOG
+    2026-12-30 - 26.12.2 - Removed settings of features that no longer exist in Windows 11.
     2026-12-29 - 26.12.1 - Initial version of the script.
 
 .EXAMPLES
@@ -85,7 +83,6 @@ param (
     [string]$FileFormatVersionUser,
     [string]$FilenameAsTitleUser,
     [string]$FixedSnapshotResolutionUser,
-    [string]$FlashPlayerFor3DUser,
     [string]$HandToolSelectUser,
     [string]$MaxRecentFilesUser,
     [string]$ModernViewerUser,
@@ -126,9 +123,6 @@ FilenameAsTitleUser = Switch
 FixedSnapshotResolutionUser = Switch
   Enable | Software\Adobe\Adobe Acrobat\DC\Selection | bUseFixedSnapshotResolution | d:1
   Disable | Software\Adobe\Adobe Acrobat\DC\Selection | bUseFixedSnapshotResolution | d:0
-FlashPlayerFor3DUser = Switch
-  Enable | Software\Adobe\Adobe Acrobat\DC\FeatureState | ADC4318556 | d:1
-  Disable | Software\Adobe\Adobe Acrobat\DC\FeatureState | ADC4318556 | d:0
 HandToolSelectUser = Switch
   Enable | Software\Adobe\Adobe Acrobat\DC\Selection | bHandSelects | d:1
   Disable | Software\Adobe\Adobe Acrobat\DC\Selection | bHandSelects | d:0
